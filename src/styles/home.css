@@ -1,0 +1,165 @@
+
+/* ==============================
+   HERO SEKCIJA
+================================= */
+
+.hero-naslovna {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  min-height: 650px;
+  padding: 60px 8%;
+  background-color: #20232B;
+}
+
+.hero-sadrzaj {
+  width: 45%;
+  max-width: 550px;
+}
+
+.hero-sadrzaj h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #F4F0E8;
+  margin-bottom: 25px;
+}
+
+.hero-podnaslov {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #DCE8F2;
+  margin-bottom: 30px;
+}
+
+.hero-gumb {
+  display: inline-block;
+  padding: 14px 30px;
+  color: #FFFFFF;
+  background-color: #267FC5;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.hero-gumb:hover {
+  background-color: #36B8DC;
+  color: #101B2B;
+}
+
+.hero-fotografija {
+  width: 50%;
+}
+
+.hero-fotografija img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  object-fit: contain;
+  border: 2px solid #36B8DC;
+  border-radius: 0;
+}
+
+.hero-gumb:hover {
+  background-color: #36B8DC;
+  color: #101B2B;
+}
+
+
+/* ==============================
+   DOBRODOŠLICA
+================================= */
+
+.dobrodoslica {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #20232B;
+  color: #DCE8F2;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.dobrodoslica .container {
+  max-width: 950px;
+}
+
+.dobrodoslica h2 {
+  color: #36B8DC;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+.dobrodoslica p {
+  max-width: 850px;
+  margin: 0 auto;
+  color: #F4F0E8;
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.hero-nadnaslov {
+  color: #36B8DC;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+
+/* ==============================
+   PRILAGODBA MOBITELIMA
+================================= */
+
+@media (max-width: 991px) {
+  .hero-naslovna {
+    min-height: 650px;
+    padding: 40px 7%;
+  }
+
+  .hero-naslovna h1 {
+    font-size: clamp(40px, 7vw, 52px);
+    white-space: normal;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-podnaslov {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-naslovna {
+    min-height: 740px;
+    align-items: flex-start;
+    padding: 40px 7% 300px;
+  }
+
+  .hero-naslovna::before {
+    top: auto;
+    right: 50%;
+    bottom: 25px;
+    transform: translateX(50%);
+    width: 86%;
+    max-width: 360px;
+    height: 260px;
+    background-size: contain;
+    background-position: center bottom;
+  }
+
+  .hero-naslovna h1 {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .hero-podnaslov {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+}
