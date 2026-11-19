@@ -93,6 +93,66 @@ function Home() {
   </div>
 </section>
 
+{/* SEKCIJA NOVOSTI */}
+<section className="novosti-naslovnica">
+  <div className="container">
+    <p className="novosti-nadnaslov">OSTANIMO POVEZANI</p>
+
+    <h2>Novosti i događanja</h2>
+
+    <p className="novosti-opis">
+      Pratite aktualnosti, glazbene susrete i događanja
+      koja donose nove priče iz svijeta glazbe.
+    </p>
+
+    <div className="novosti-sadrzaj">
+      <div className="novosti-glavna">
+        <div className="novosti-slika">
+          <img
+            src="/slike/domagoj-naslovna.jpg"
+            alt="Domagoj Rojko na glazbenom događanju"
+          />
+        </div>
+
+        <div className="novosti-tekst">
+          <span>AKTUALNOSTI</span>
+          <h3>Glazba koja okuplja i povezuje</h3>
+          <p>
+            Upoznajte novosti, nastupe i događanja
+            iz svijeta tradicionalne i zabavne glazbe.
+          </p>
+          <a href="/blog">Pročitaj više</a>
+        </div>
+      </div>
+
+      <div className="novosti-desna">
+        <h3>Pratite moj rad</h3>
+        <p>
+          Otkrijte nove emisije, zanimljive susrete
+          i nadolazeća događanja.
+        </p>
+        <a href="/dogadjanja">Sva događanja</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* KONTAKT */}
+<section className="kontakt-poziv">
+  <div className="container">
+    <p>IMATE PITANJE ILI PRIJEDLOG?</p>
+
+    <h2>
+      Povežimo se kroz
+      <span> glazbu i priče.</span>
+    </h2>
+
+    <a href="/kontakt" className="kontakt-gumb">
+      Kontaktirajte me
+    </a>
+  </div>
+</section>
+
       </main>
     </>
   );
