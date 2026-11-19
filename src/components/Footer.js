@@ -3,35 +3,48 @@ import "../styles/footer.css";
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className="glavni-footer">
       <div className="container">
-        <div className="footer-sadrzaj">
-          <div className="footer-o-meni">
-            <h3>Domagoj Rojko</h3>
-            <p>
-              Televizijski i radijski voditelj
-              tradicionalne, narodne i zabavne glazbe.
-            </p>
-          </div>
+        <p className="footer-naslov">
+          Pratimo se na društvenim mrežama:
+        </p>
 
-          <div className="footer-linkovi">
-            <h4>Brzi linkovi</h4>
-            <a href="/">Početna</a>
-            <a href="/o-meni">O meni</a>
-            <a href="/emisije">Emisije</a>
-            <a href="/blog">Blog</a>
-            <a href="/kontakt">Kontakt</a>
-          </div>
+        <div className="footer-mreze">
+          <a
+            href="https://www.facebook.com/profile.php?id=61586498910299"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
+            <i className="bi bi-facebook"></i>
+          </a>
 
-          <div className="footer-kontakt">
-            <h4>Kontakt</h4>
-            <p>Za upite i suradnju posjetite kontakt stranicu.</p>
-            <a href="/kontakt">Pošaljite upit</a>
-          </div>
+          <a
+            href="https://www.youtube.com/@uhvati-ritam"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+          >
+            <i className="bi bi-youtube"></i>
+          </a>
         </div>
 
         <div className="footer-dno">
-          <p>© {new Date().getFullYear()} Domagoj Rojko. Sva prava pridržana.</p>
+          <div className="footer-pravne-poveznice">
+            <a href="/pravne-informacije/privatnost">
+              Politika privatnosti
+            </a>
+
+            <a href="/pravne-informacije/kolacici">
+              Politika kolačića
+            </a>
+
+            <a href="/pravne-informacije/uvjeti-koristenja">
+              Uvjeti korištenja
+            </a>
+          </div>
+
+          <p>© 2026. Sva prava pridržana.</p>
         </div>
       </div>
     </footer>
