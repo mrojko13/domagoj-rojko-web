@@ -1,0 +1,136 @@
+
+/* UVODNI DIO KONTAKT STRANICE */
+.emisije-uvod {
+  padding: 90px 8%;
+  background-color: #20232B;
+  text-align: center;
+}
+
+.emisije-uvod .nadnaslov {
+  margin-bottom: 15px;
+  color: #36B8DC;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.emisije-uvod h1 {
+  margin-bottom: 20px;
+  color: #F4F0E8;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+}
+
+.emisije-uvod p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #DCE8F2;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* SADRŽAJ KONTAKT STRANICE */
+.kontakt-sadrzaj {
+  padding: 100px 8%;
+  background-color: #F4F0E8;
+}
+
+/* KARTICA S OBRASCEM */
+.kontakt-kartica {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 45px;
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* NASLOV I OPIS OBRASCA */
+.kontakt-uvod-tekst {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.kontakt-uvod-tekst h2 {
+  margin-bottom: 15px;
+  color: #20232B;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+}
+
+.kontakt-uvod-tekst p {
+  color: #555B65;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* POLJA OBRASCA */
+.kontakt-kartica .form-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #20232B;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kontakt-kartica .form-control {
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1px solid #D5D5D0;
+  border-radius: 0;
+  background-color: #FFFFFF;
+  color: #20232B;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+}
+
+.kontakt-kartica textarea.form-control {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.kontakt-kartica .form-control:focus {
+  border-color: #267FC5;
+  box-shadow: 0 0 0 3px rgba(38, 127, 197, 0.12);
+}
+
+/* GUMB ZA SLANJE */
+.kontakt-kartica .kontakt-gumb {
+  display: inline-block;
+  padding: 15px 32px;
+  border: none;
+  border-radius: 0;
+  background-color: #267FC5;
+  color: #FFFFFF;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.kontakt-kartica .kontakt-gumb:hover {
+  background-color: #36B8DC;
+  color: #20232B;
+}
+
+/* PRILAGODBA ZA MOBITELE */
+@media (max-width: 576px) {
+  .emisije-uvod {
+    padding: 65px 6%;
+  }
+
+  .kontakt-sadrzaj {
+    padding: 60px 6%;
+  }
+
+  .kontakt-kartica {
+    padding: 25px 20px;
+  }
+
+  .kontakt-kartica .kontakt-gumb {
+    width: 100%;
+  }
+}

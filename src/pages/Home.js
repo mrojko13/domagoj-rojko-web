@@ -138,6 +138,8 @@ function Home() {
 </section>
 
 {/* KONTAKT */}
+
+{/* KONTAKTNA FORMA */}
 <section className="kontakt-poziv">
   <div className="container">
     <p>IMATE PITANJE ILI PRIJEDLOG?</p>
@@ -152,6 +154,7 @@ function Home() {
     </a>
   </div>
 </section>
+
 
       </main>
     </>
