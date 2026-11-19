@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Domagoj Rojko | Službena stranica</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- GLAVNI IZBORNIK -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#glavniIzbornik"
+            aria-controls="glavniIzbornik"
+            aria-expanded="false"
+            aria-label="Otvori izbornik">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="glavniIzbornik">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">POČETNA</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="o-meni/o-meni.html">O MENI</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="emisije/emisije.html">EMISIJE</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="karta/karta.html">GLAZBENA KARTA</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="galerija/galerija.html">GALERIJA</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="blog/blog.html">BLOG</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="dogadjanja/dogadjanja.html">DOGAĐANJA</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="kontakt/kontakt.html">KONTAKT</a>
+                </li>
+
+                <li class="nav-item">
+                    <button class="btn btn-outline-light ms-lg-2" type="button"
+                        aria-label="Otvori tražilicu"
+                        title="Pretraži">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<!-- GLOBALNA TRAŽILICA -->
+<div id="globalnaTražilica" class="container py-3" style="display: none;">
+    <div class="input-group">
+        <input
+            type="text"
+            id="globalniUnos"
+            class="form-control"
+            placeholder="Pretraži emisije, epizode, članke..."
+        >
+        <button class="btn btn-dark" type="button">Traži</button>
+    </div>
+
+    <div id="rezultatiPretrage" class="mt-3"></div>
+</div>
+
+<!-- UVOD -->
+<header class="hero-naslovna">
+    <div class="hero-sadrzaj">
+
+        <h1>Domagoj Rojko</h1>
+
+        <p class="hero-podnaslov">
+            Televizijski i radijski voditelj<br>
+            tradicionalne, narodne i zabavne glazbe. 
+        </p>
+
+        <a href="o-meni/o-meni.html" class="hero-gumb">
+            Upoznajmo se
+        </a>
+    </div>
+</header>
+
+<main>
+
+    <!-- DOBRODOŠLICA -->
+    <section class="dobrodoslica">
+        <div class="container">
+            <p class="hero-nadnaslov">DOBRO DOŠLI</p>
+
+            <h2>Glazba koja povezuje ljude</h2>
+
+            <p>
+                Dobro došli na službenu stranicu Domagoja Rojka.
+                Ovdje možete upoznati moj rad, televizijske i radijske
+                emisije, glazbene priče, događanja i ljude koji čuvaju
+                bogatstvo hrvatske glazbene tradicije.
+            </p>
+        </div>
+    </section>
+
+
+<!-- EMISIJE -->
+<section class="emisije py-5">
+    <div class="container">
+
+     <h2 class="text-center mb-4">Emisije i projekti</h2>
+
+        <div class="row g-4">
+
+            <!-- UHVATI RITAM -->
+            <div class="col-12 col-md-6 col-lg-3" data-kategorija="glazba">
+                <div class="card h-100">
+                    <img src="slike/emisija-1.jpg" class="card-img-top" alt="Uhvati ritam">
+
+                    <div class="card-body">
+                        <h3 class="card-title">Uhvati ritam</h3>
+                        <p class="card-text">Nedjeljom od 19:55h na Z1 televiziji.</p>
+                        <a href="emisije/uhvati-ritam.html" class="btn btn-dark">Saznaj više</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GLAZBENA ORDINACIJA -->
+            <div class="col-12 col-md-6 col-lg-3" data-kategorija="glazba">
+                <div class="card h-100">
+                    <img src="slike/emisija-2.jpg" class="card-img-top" alt="Glazbena Ordinacija">
+
+                    <div class="card-body">
+                        <h3 class="card-title">Glazbena Ordinacija</h3>
+                        <p class="card-text">Subotom od 20h na Z1 televiziji.</p>
+                        <a href="emisije/glazbena-ordinacija.html" class="btn btn-dark">Saznaj više</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GLAZBENI RINGIŠPIL -->
+            <div class="col-12 col-md-6 col-lg-3" data-kategorija="glazba">
+                <div class="card h-100">
+                    <img src="slike/emisija-3.jpg" class="card-img-top" alt="Glazbeni ringišpil">
+
+                    <div class="card-body">
+                        <h3 class="card-title">Glazbeni ringišpil</h3>
+                        <p class="card-text">Utorkom od 20h na DMC televiziji.</p>
+                        <a href="emisije/glazbeni-ringispil.html" class="btn btn-dark">Saznaj više</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZVUCI MOGA KRAJA -->
+            <div class="col-12 col-md-6 col-lg-3" data-kategorija="intervjui">
+                <div class="card h-100">
+                    <img src="slike/emisija-4.jpg" class="card-img-top" alt="Zvuci moga kraja">
+
+                    <div class="card-body">
+                        <h3 class="card-title">Zvuci moga kraja</h3>
+                        <p class="card-text">Petkom od 20h na Radio Banovini.</p>
+                        <a href="emisije/zvuci-moga-kraja.html" class="btn btn-dark">Saznaj više</a>
+                    </div>
+                </div>
+            </div>
+</section>
+
+<!-- NOVOSTI I DOGAĐANJA -->
+<section class="novosti-dogadanja">
+    <div class="container">
+
+        <h2>Novosti i događanja</h2>
+        <p class="novosti-uvod">
+            Glazbene priče, zanimljivosti i najave događanja.
+        </p>
+
+        <div id="sliderNovosti"
+             class="carousel slide"
+             data-bs-ride="carousel"
+             data-bs-interval="5000">
+
+            <div class="carousel-inner">
+
+                <!-- PRVI SLIDE -->
+                <div class="carousel-item active">
+                    <div class="novost-kartica">
+                        <div class="novost-slika">
+                            <img src="10-SLIKE/novost-1.jpg"
+                                 alt="Fotografija blog objave">
+                        </div>
+                        <div class="novost-sadrzaj">
+                            <span class="novost-oznaka">BLOG</span>
+                            <h3>Naslov prve blog objave</h3>
+                            <p>Kratki uvod u glazbenu priču ili novost.</p>
+                            <a href="08-BLOG/blog.html" class="btn btn-dark">
+                                Pročitaj više
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRUGI SLIDE -->
+                <div class="carousel-item">
+                    <div class="novost-kartica">
+                        <div class="novost-slika">
+                            <img src="10-SLIKE/dogadanje-1.jpg"
+                                 alt="Fotografija događanja">
+                        </div>
+                        <div class="novost-sadrzaj">
+                            <span class="novost-oznaka">DOGAĐANJE</span>
+                            <h3>Naziv najavljenog događanja</h3>
+                            <p>Ovdje će biti kratka najava događanja.</p>
+                            <a href="09-DOGADANJA/dogadanja.html"
+                               class="btn btn-dark">
+                                Saznaj više
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TREĆI SLIDE -->
+                <div class="carousel-item">
+                    <div class="novost-kartica">
+                        <div class="novost-slika">
+                            <img src="10-SLIKE/novost-2.jpg"
+                                 alt="Fotografija glazbene priče">
+                        </div>
+                        <div class="novost-sadrzaj">
+                            <span class="novost-oznaka">BLOG</span>
+                            <h3>Naslov druge blog objave</h3>
+                            <p>Kratki opis članka koji želimo istaknuti.</p>
+                            <a href="08-BLOG/blog.html" class="btn btn-dark">
+                                Pročitaj više
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STRELICE -->
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#sliderNovosti"
+                    data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#sliderNovosti"
+                    data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<!-- KONTAKT FORMA -->
+<section class="kontakt-sekcija">
+    <div class="container">
+
+        <h2>Kontakt</h2>
+        <p class="kontakt-uvod">
+            Imate pitanje, prijedlog ili želite ostvariti suradnju?
+            Slobodno mi se javite.
+        </p>
+
+        <form id="kontaktForma" class="kontakt-forma">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <label for="ime">IME I PREZIME</label>
+                    <input type="text" id="ime" name="ime"
+                           class="form-control"
+                           placeholder="Vaše ime i prezime" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="email">E-MAIL ADRESA</label>
+                    <input type="email" id="email" name="email"
+                           class="form-control"
+                           placeholder="vas@email.com" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="predmet">PREDMET PORUKE</label>
+                    <input type="text" id="predmet" name="predmet"
+                           class="form-control"
+                           placeholder="O čemu želite razgovarati?" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="poruka">VAŠA PORUKA</label>
+                    <textarea id="poruka" name="poruka"
+                              class="form-control"
+                              rows="6"
+                              placeholder="Napišite svoju poruku..."
+                              required></textarea>
+                </div>
+
+                <div class="col-12">
+                    <div class="kontakt-suglasnost">
+                        <input type="checkbox" id="privatnost"
+                               name="privatnost" required>
+                        <label for="privatnost">
+                            Pročitao/la sam
+                            <a href="12-PRAVNE-INFORMACIJE/privatnost.html">
+                                Politiku privatnosti
+                            </a>
+                            i razumijem kako se moji podaci obrađuju.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn kontakt-gumb">
+                        POŠALJI PORUKU
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</section>
+
+
+<!-- PODNOŽJE STRANICE -->
+
+<footer class="glavni-footer">
+    <div class="container">
+
+        <p class="footer-naslov">Pratimo se na društvenim mrežama:</p>
+
+        <div class="footer-mreze">
+            <a href="https://www.facebook.com/profile.php?id=61586498910299"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Facebook">
+                <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@uhvati-ritam"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="YouTube">
+                <i class="bi bi-youtube"></i>
+            </a>
+        </div>
+
+        <div class="footer-dno">
+            
+            <div class="footer-pravne-poveznice">
+                <a href="pravne-informacije/privatnost.html">Politika privatnosti</a>
+                <a href="pravne-informacije/kolacici.html">Politika kolačića</a>
+                <a href="pravne-informacije/uvjeti-koristenja.html">Uvjeti korištenja</a>
+            </div>
+            <p>© 2026. Sva prava pridržana.</p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

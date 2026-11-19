@@ -1,0 +1,2386 @@
+
+   /* =========================================
+   1. GLOBALNE POSTAVKE I PALETA
+========================================= */
+
+:root {
+    --grafitna: #20232B;
+    --elektricno-plava: #36B8DC;
+    --srednje-plava: #267FC5;
+    --svijetloplava: #DCE8F2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #DCE8F2;
+    background-color: #20232B;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: #36B8DC;
+}
+
+img {
+    max-width: 100%;
+}
+
+main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+footer {
+    background-color: var(--grafitna);
+    color: var(--svijetloplava);
+    text-align: center;
+    padding: 25px;
+}
+
+/* =========================================
+   2. NAVIGACIJA
+========================================= */
+
+/* Starija samostalna navigacija, ako se koristi na nekoj stranici */
+
+.navigacija {
+    background-color: #101B2B;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.logo {
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navigacija ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.navigacija a {
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.navigacija a:hover {
+    color: #36B8DC;
+}
+
+/* Bootstrap navigacija */
+
+.navbar.bg-dark {
+    background-color: #101B2B !important;
+    padding: 17px 0;
+}
+
+.navbar .navbar-brand {
+    color: #FFFFFF !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.navbar .navbar-nav {
+    gap: 8px;
+}
+
+@media (min-width: 992px) {
+    .navbar .navbar-nav {
+        transform: none;
+    }
+}
+.navbar .nav-link {
+    position: relative;
+    color: #FFFFFF !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    padding: 10px 8px !important;
+    margin: 0 1px;
+    transition: color 0.25s ease;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background-color: #36B8DC;
+    transition: width 0.25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #36B8DC !important;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    width: calc(100% - 16px);
+}
+
+.navbar .btn-outline-light {
+    color: #FFFFFF !important;
+    border: 2px solid #36B8DC !important;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    padding: 8px 17px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #36B8DC !important;
+    border-color: #36B8DC !important;
+    color: #101B2B !important;
+}
+
+/* =========================================
+   3. NASLOVNA STRANICA
+========================================= */
+
+.hero-naslovna {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 600px;
+    padding: 60px 8%;
+    overflow: hidden;
+    background-color: #20232B;
+}
+
+.hero-naslovna::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    right: 14%;
+    width: 42%;
+    height: 80%;
+    background-image: url("slike/domagoj-naslovna.jpg");
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    border: 2px solid #36B8DC;
+    z-index: 1;
+}
+
+
+.hero-naslovna h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(48px, 5.2vw, 76px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    color: #F4F0E8;
+    margin-bottom: 25px;
+    white-space: nowrap;
+}
+
+.hero-podnaslov {
+    font-size: 22px;
+    line-height: 1.6;
+    color: #DCE8F2;
+    margin: 0 0 30px 6px;
+    text-align: center;
+}
+
+.hero-gumb {
+    display: table;
+    padding: 13px 28px;
+    color: #FFFFFF;
+    background-color: #267FC5;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.hero-gumb:hover {
+    background-color: #36B8DC;
+    color: #101B2B;
+}
+
+/* Dobrodošlica */
+
+.dobrodoslica {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #20232B;
+    color: #DCE8F2;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.dobrodoslica .container {
+    max-width: 950px;
+}
+
+.dobrodoslica h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.dobrodoslica p {
+    max-width: 850px;
+    margin: 0 auto;
+    color: #F4F0E8;
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   4. EMISIJE I PROJEKTI NA NASLOVNICI
+========================================= */
+
+.emisije {
+    position: relative;
+    background-color: #20232B;
+    padding: 75px 0 85px;
+}
+
+.emisije h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* Filter kategorija */
+
+.emisije .form-select {
+    max-width: 320px;
+    margin: 0 auto;
+    border-radius: 0;
+}
+
+/* Raspored kartica */
+
+.emisije .row.g-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px !important;
+    width: 100%;
+    margin: 0;
+}
+
+.emisije .row.g-4 > [data-kategorija] {
+    width: 100%;
+    padding: 0;
+}
+
+/* Izgled kartica */
+
+.emisije .card {
+    height: 100%;
+    background-color: #303640;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.emisije .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.emisije .card-img-top {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 0 !important;
+    border: 1px solid #36B8DC;
+}
+
+.emisije .card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.emisije .card-title {
+    color: #F4F0E8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.emisije .card-text {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.emisije .card .btn-dark {
+    margin-top: auto;
+    align-self: center;
+    background-color: #267FC5;
+    border: 1px solid #267FC5;
+    border-radius: 0;
+    color: #FFFFFF;
+    padding: 10px 18px;
+}
+
+.emisije .card .btn-dark:hover {
+    background-color: #36B8DC;
+    border-color: #36B8DC;
+    color: #20232B;
+}
+
+/* Prilagodba manjim ekranima */
+
+/* Glazbeni razdjelnik između dobrodošlice i emisija */
+
+/* =========================================
+   12. TABLETI I MOBITELI
+========================================= */
+
+/* Prilagodba karte manjim ekranima */
+
+/* Mobiteli i manji tableti */
+
+/* Uži mobiteli */
+
+/* Vrlo uski mobiteli */
+
+/* Glazbeni razdjelnik između uvoda i emisija */
+.emisije {
+    position: relative;
+}
+
+.emisije::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 360px;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #36B8DC,
+        transparent
+    );
+}
+
+.emisije::after {
+    content: "♫";
+    position: absolute;
+    top: -82px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 22px;
+    background: #20232B;
+    color: #36B8DC;
+    font-size: 52px;
+    line-height: 1;
+}
+
+/* =========================================
+   6. STRANICA O MENI
+========================================= */
+
+.o-meni-naslov {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 75px 0;
+}
+
+.o-meni-naslov h1 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.o-meni-naslov p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-size: 19px;
+}
+
+.nadnaslov {
+    color: #36B8DC;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Uvodna biografija */
+
+.biografija {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 85px 0;
+}
+
+.biografija h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.biografija p:not(.nadnaslov),
+.moja-prica p,
+.rad-red p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0;
+    color: #DCE8F2;
+}
+
+.fotografija-okvir {
+    width: 100%;
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: 0;
+    background-color: #20232B;
+}
+
+.fotografija-okvir img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #36B8DC;
+    border-radius: 0;
+}
+
+/* Moja priča */
+
+.moja-prica {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 85px 0;
+    line-height: 1.9;
+    border-top: 1px solid #36B8DC;
+}
+
+.moja-prica h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.moja-prica p {
+    color: #DCE8F2;
+    font-size: 17px;
+}
+
+/* Profesionalni rad */
+
+.profesionalni-rad {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 85px 0;
+    border-top: 1px solid #36B8DC;
+}
+
+.profesionalni-rad h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+}
+
+.rad-red {
+    padding: 25px 0;
+    border-bottom: 1px solid #267FC5;
+}
+
+.rad-red h3 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.rad-red p {
+    color: #DCE8F2;
+    margin-bottom: 0;
+    line-height: 1.8;
+}
+
+/* =========================================
+   7. PODNOŽJE STRANICE
+========================================= */
+
+.glavni-footer {
+    background-color: #171A21;
+    color: #DCE8F2;
+    padding: 45px 20px 20px;
+    text-align: center;
+}
+
+/* DRUŠTVENE MREŽE */
+
+.footer-mreze {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.glavni-footer .footer-mreze a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    background-color: transparent;
+    color: #36B8DC;
+    font-size: 35px;
+    transition: 0.3s ease;
+}
+
+.glavni-footer .footer-mreze a:hover {
+    background-color: transparent;
+    color: #F4F0E8;
+}
+
+/* PRAVNE INFORMACIJE */
+
+.footer-pravno h4 {
+    color: #F4F0E8;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-pravne-poveznice {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+}
+
+.glavni-footer .footer-pravne-poveznice a {
+    color: #DCE8F2;
+    text-decoration: none;
+    margin: 0;
+    font-size: 14px;
+}
+
+.glavni-footer .footer-pravne-poveznice a:hover {
+    color: #36B8DC;
+}
+
+/* AUTORSKA PRAVA */
+
+.footer-dno {
+    border-top: 1px solid #414751;
+    padding-top: 20px;
+    margin-top: 35px;
+}
+
+.footer-dno p {
+    margin-top: 25px;
+    font-size: 16px;
+    color: #AEBBC8;
+}
+
+/* Naslov iznad ikona društvenih mreža */
+
+.footer-naslov {
+    color: #F4F0E8;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+
+/* =========================================
+   8. STRANICA EMISIJE
+========================================= */
+
+
+/* UVOD STRANICE EMISIJE */
+
+.emisije-uvod {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 85px 0 65px;
+    text-align: center;
+}
+
+.emisije-uvod .nadnaslov {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.emisije-uvod h1 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.emisije-uvod p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    line-height: 1.8;
+}
+/* POPIS EMISIJA */
+
+.popis-emisija {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 30px 0 80px;
+}
+
+.emisija-red {
+    padding: 65px 0;
+    border-bottom: 1px solid #267FC5;
+}
+
+.emisija-red:last-child {
+    border-bottom: none;
+}
+
+.emisija-red h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+.emisija-red p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.emisija-red .nadnaslov {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+
+/* PROSTOR ZA LOGOTIP ILI FOTOGRAFIJU */
+
+/* FOTOGRAFIJE EMISIJA */
+
+.emisija-vizual {
+    width: 100%;
+    height: 350px;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    border: 3px solid rgba(54, 184, 220, 0.45);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.emisija-vizual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Okomita fotografija */
+.emisija-vizual-okomita img {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* LINK */
+
+.emisija-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.emisija-link:hover {
+    color: #DCE8F2;
+}
+
+
+/* MOBITELI */
+
+@media (max-width: 767px) {
+    .emisije-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .emisija-red {
+        padding: 40px 0;
+    }
+
+    .emisija-vizual,
+    .emisija-red:first-child .emisija-vizual {
+        min-height: 230px;
+    }
+}
+
+/* =========================================
+   9. EMISIJA UHVATI RITAM
+========================================= */
+
+.uhvati-uvod,
+.ringispil-uvod,
+.zvuci-moga-kraja-uvod,
+.glazbena-ordinacija-uvod {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 45px 0;
+}
+
+.uhvati-uvod h1,
+.ringispil-uvod h1,
+.zvuci-moga-kraja-uvod h1
+.glazbena-ordinacija-uvod h1 {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 850px;
+    margin-bottom: 20px;
+}
+
+.uhvati-opis,
+.ringispil-opis,
+.zvuci-moga-kraja-opis,
+.glazbena-ordinacija-opis {
+    max-width: 700px;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.uhvati-uvod .nadnaslov,
+.ringispil-uvod .nadnaslov,
+.zvuci-moga-kraja-uvod .nadnaslov,
+.glazbena-ordinacija-uvod .nadnaslov {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+/* =========================================
+   10. GLAZBENA HRVATSKA – UVOD
+========================================= */
+
+.glazbena-hrvatska-uvod {
+    background-color: #101B2B;
+    color: #FFFFFF;
+    padding: 45px 0;
+    text-align: center;
+}
+
+.glazbena-hrvatska-uvod h1 {
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.glazbena-hrvatska-uvod p {
+    max-width: 700px;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.8;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================
+   11. GLAZBENA HRVATSKA – KARTA
+========================================= */
+
+
+.karta-hrvatske {
+    width: 100%;
+    min-height: 450px;
+    background-color: #20232B;
+    color: #DCE8F2;
+}
+
+.karta-hrvatske h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+}
+
+.karta-hrvatske > .container-fluid {
+    width: 100%;
+    max-width: none;
+    padding-left: clamp(18px, 3vw, 55px);
+    padding-right: clamp(18px, 3vw, 55px);
+}
+
+.karta-hrvatske .row {
+    --bs-gutter-x: 1.5rem;
+}
+
+.uvod-karta-centrirano {
+    text-align: center;
+    color: #DCE8F2;
+    font-size: 17px;
+    margin-bottom: 30px !important;
+}
+
+
+/* Tri stupca */
+
+.karta-hrvatske .redoslijed-objasnjenje {
+    flex: 0 0 30%;
+    max-width: 30%;
+}
+
+.karta-hrvatske .redoslijed-karta {
+    flex: 0 0 40%;
+    max-width: 40%;
+    min-width: 0;
+}
+
+.karta-hrvatske .redoslijed-regije {
+    flex: 0 0 30%;
+    max-width: 30%;
+}
+
+/* Lijevi stupac */
+
+
+/* Lijevi stupac */
+
+.redoslijed-objasnjenje .opis-podrucja {
+    margin: 0;
+    padding: 24px 20px;
+    background: #29313D;
+    color: #DCE8F2;
+    border: 1px solid #46515E;
+    min-height: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.opis-podrucja .nadnaslov {
+    color: #36B8DC;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.opis-podrucja h2,
+.opis-podrucja h4 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    text-align: center;
+}
+
+.opis-podrucja h2 {
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.opis-podrucja h4 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.opis-podrucja p {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.opis-podrucja a {
+    color: #36B8DC;
+}
+
+.opis-podrucja a:hover {
+    color: #FFFFFF;
+}
+
+/* Srednji stupac - karta */
+
+
+/* Srednji stupac - karta */
+
+.karta-velika-okvir {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    background-color: #29313D;
+    border: 1px solid #46515E;
+}
+
+.karta-naslov {
+    text-align: center;
+    color: #36B8DC;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #46515E;
+    padding-bottom: 14px;
+}
+
+.karta-naslov h3 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 5px 0;
+}
+
+.glazbena-svg {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    overflow: visible;
+}
+
+.karta-velika-okvir svg {
+    width: 85%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Boje regija - svaka regija zadržava svoju boju */
+
+.glazbena-regija {
+    stroke: #FFFFFF;
+    stroke-width: 5;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: filter 0.2s ease, stroke-width 0.2s ease;
+}
+
+.regija-medimurje {
+    fill: #A6B985;
+}
+
+.regija-zagorje {
+    fill: #E9C66D;
+}
+
+.regija-sredisnja {
+    fill: #8FA77C;
+}
+
+.regija-slavonija {
+    fill: #D98255;
+}
+
+.regija-istra {
+    fill: #79AFC0;
+}
+
+.regija-lika {
+    fill: #A0AD70;
+}
+
+.regija-dalmacija {
+    fill: #DDAA58;
+}
+
+.glazbena-regija:hover,
+.glazbena-regija:focus,
+.glazbena-regija.aktivna {
+    filter: brightness(1.08) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
+    stroke: #303943;
+    stroke-width: 6;
+    outline: none;
+}
+
+.glazbena-regija:focus-visible {
+    stroke: #303943;
+    stroke-width: 7;
+}
+
+/* Nazivi regija */
+
+.naziv-regije {
+    fill: #303943;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Dekorativne note */
+
+.ukrasne-note {
+    fill: #8CA7BE;
+    opacity: 0.45;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 45px;
+    pointer-events: none;
+}
+
+/* Potpis karte */
+
+.karta-potpis {
+    color: #AEBBC8;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    margin: 12px 0 0;
+}
+
+/* Desni stupac */
+
+
+/* Desni stupac */
+
+.regije-izbornik {
+    padding-left: 8px;
+    padding-top: 28px;
+}
+
+.karta-hrvatske .redoslijed-regije .regije-izbornik > .nadnaslov-regije {
+    display: block;
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    margin: 0 0 20px;
+}
+
+.popis-regija {
+    display: flex;
+    flex-direction: column;
+}
+
+.regija-izbornik {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #46515E;
+    text-align: left;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.regija-izbornik:hover,
+.regija-izbornik.aktivna {
+    color: #36B8DC;
+    padding-left: 8px;
+}
+
+/* =========================================
+   NOVOSTI I DOGAĐANJA - SLIDER
+========================================= */
+
+.novosti-dogadanja {
+    background-color: #20232B;
+    padding: 85px 20px;
+    color: #F4F0E8;
+}
+
+.novosti-dogadanja h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.novosti-uvod {
+    color: #DCE8F2;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.novost-kartica {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1150px;
+    min-height: 460px;
+    margin: 0 auto;
+    background-color: #303640;
+}
+
+.novost-slika img {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    object-fit: cover;
+    display: block;
+}
+
+.novost-sadrzaj {
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.novost-oznaka {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.novost-sadrzaj h3 {
+    color: #F4F0E8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.novost-sadrzaj p {
+    color: #DCE8F2;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.novost-sadrzaj .btn {
+    background-color: #267FC5;
+    border: none;
+    border-radius: 0;
+    padding: 11px 22px;
+}
+
+.novost-sadrzaj .btn:hover {
+    background-color: #36B8DC;
+    color: #20232B;
+}
+
+
+/* =========================================
+   KONTAKT FORMA
+========================================= */
+
+.kontakt-sekcija {
+    position: relative;
+    background-color: #20232B;
+    padding: 85px 20px 100px;
+    color: #F4F0E8;
+}
+
+.kontakt-sekcija h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.kontakt-uvod {
+    color: #DCE8F2;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.kontakt-forma {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.kontakt-forma label {
+    display: block;
+    color: #F4F0E8;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.kontakt-forma .form-control {
+    background-color: #303640;
+    color: #F4F0E8;
+    border: 1px solid #59616D;
+    border-radius: 0;
+    padding: 13px 15px;
+}
+
+.kontakt-forma .form-control::placeholder {
+    color: #AEBBC8;
+}
+
+.kontakt-forma .form-control:focus {
+    border-color: #36B8DC;
+    box-shadow: 0 0 0 0.15rem rgba(54, 184, 220, 0.2);
+}
+
+.kontakt-suglasnost {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.kontakt-suglasnost input {
+    margin-top: 5px;
+    accent-color: #36B8DC;
+}
+
+.kontakt-suglasnost label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.kontakt-suglasnost a {
+    color: #36B8DC;
+    text-decoration: none;
+}
+
+.kontakt-suglasnost a:hover {
+    text-decoration: underline;
+}
+
+.kontakt-gumb {
+    background-color: #267FC5;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 0;
+    padding: 13px 35px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.kontakt-gumb:hover {
+    background-color: #36B8DC;
+    color: #20232B;
+}
+/* Glazbeni razdjelnik ispod slidera */
+
+.kontakt-sekcija::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 360px;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #36B8DC,
+        transparent
+    );
+}
+
+.kontakt-sekcija::after {
+    content: "♫";
+    position: absolute;
+    top: -42px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 22px;
+    background: #20232B;
+    color: #36B8DC;
+    font-size: 52px;
+    line-height: 1;
+}
+
+
+
+/* =========================================
+   14. TABLETI I MOBITELI
+   Sve prilagodbe manjim ekranima na jednom mjestu
+========================================= */
+
+/* Tableti i manji prijenosnici */
+@media (max-width: 991px) {
+    .karta-hrvatske .redoslijed-objasnjenje,
+    .karta-hrvatske .redoslijed-karta,
+    .karta-hrvatske .redoslijed-regije {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .redoslijed-karta {
+        order: 1;
+    }
+
+    .redoslijed-objasnjenje {
+        order: 2;
+    }
+
+    .redoslijed-regije {
+        order: 3;
+    }
+
+    .karta-velika-okvir {
+        padding: 18px;
+    }
+
+    .regije-izbornik {
+    padding-left: 8px;
+    padding-top: 28px;
+}
+}
+
+/* Tableti i mobiteli */
+@media (max-width: 768px) {
+    .o-meni-naslov {
+        padding: 45px 0;
+    }
+
+    .biografija,
+    .moja-prica,
+    .profesionalni-rad {
+        padding: 45px 0;
+    }
+
+    .fotografija-okvir {
+        min-height: 300px;
+    }
+
+    .hero-naslovna {
+        min-height: 650px;
+        padding: 40px 7%;
+        background-size: auto 55%;
+        background-position: center bottom;
+    }
+
+    .hero-sadrzaj {
+        width: 100%;
+        max-width: none;
+        align-self: flex-start;
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+    }
+
+    .hero-naslovna h1 {
+        font-size: clamp(40px, 7vw, 52px);
+        white-space: normal;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-podnaslov {
+        font-size: 20px;
+    }
+
+    .glazbena-hrvatska-uvod {
+        padding: 30px 15px;
+    }
+
+    .redoslijed-objasnjenje .opis-podrucja {
+        padding: 20px;
+        min-height: 0;
+    }
+
+    .navigacija {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navigacija ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .emisije-uvod {
+        padding: 55px 0;
+    }
+
+    .novost-kartica {
+        grid-template-columns: 1fr;
+    }
+
+    .novost-slika img {
+        height: 230px;
+        min-height: 230px;
+    }
+
+    .novost-sadrzaj {
+        padding: 25px;
+    }
+
+    .novost-sadrzaj h3 {
+        font-size: 22px;
+    }
+}
+
+/* Uži mobiteli */
+@media (max-width: 600px) {
+    .hero-naslovna {
+        min-height: 600px;
+        background-size: auto 45%;
+        background-position: center bottom;
+    }
+
+    .hero-naslovna h1 {
+        font-size: clamp(38px, 11vw, 52px);
+    }
+
+    .hero-podnaslov {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .karta-velika-okvir {
+        padding: 8px;
+    }
+
+    .karta-velika-okvir svg {
+        width: 100%;
+    }
+
+    .naziv-regije {
+        font-size: 14px;
+    }
+
+    .glazbena-regija {
+        stroke-width: 3;
+    }
+
+    .ukrasne-note {
+        display: none;
+    }
+
+    .sve-epizode {
+        padding: 35px 0;
+    }
+
+    .footer-pravne-poveznice a {
+        display: inline-block;
+        margin: 5px 7px;
+    }
+
+    .footer-dno p {
+        margin-top: 25px;
+    }
+}
+
+/* Vrlo uski mobiteli */
+@media (max-width: 576px) {
+    .kartica-epizode .card-body {
+        width: 100%;
+    }
+
+    .footer-mreze {
+        gap: 20px;
+    }
+}
+
+/* Kartice emisija – dva stupca na tabletima */
+@media (max-width: 991px) {
+    .emisije .row.g-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Kartice emisija – jedan stupac na mobitelima */
+@media (max-width: 575px) {
+    .emisije .row.g-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* SUptILNA ANIMACIJA VIDEO KARTICA */
+
+.kartica-epizode {
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    animation: pojavljivanje 0.7s ease both;
+}
+
+.kartica-epizode:hover {
+    transform: translateY(-6px);
+    border-color: #36B8DC;
+}
+
+.kartica-epizode::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #36B8DC;
+    transition: width 0.3s ease;
+    z-index: 2;
+}
+
+.kartica-epizode:hover::before {
+    width: 100%;
+}
+
+@keyframes pojavljivanje {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kartica-epizode {
+        animation: none;
+        transition: none;
+    }
+}
+/* IZDVOJENA EPIZODA */
+.istaknuta-epizoda {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 55px 0 75px;
+}
+
+.istaknuti-video {
+    border: 1px solid #267FC5;
+}
+
+.istaknuti-opis h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.istaknuti-opis p {
+    color: #DCE8F2;
+    line-height: 1.8;
+}
+
+.broj-epizode {
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* NASLOV ARHIVE */
+.sve-epizode {
+    background-color: #20232B;
+    color: #DCE8F2;
+}
+
+.arhiva-naslov {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.arhiva-naslov h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(42px, 5.5vw, 62px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.arhiva-naslov p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* KARTICE EPIZODA */
+.kartica-epizode {
+    background-color: #20232B;
+    color: #DCE8F2;
+    border: 1px solid #267FC5;
+    border-radius: 0;
+    overflow: hidden;
+    transition: transform .3s ease, border-color .3s ease;
+    animation: pojavljivanje .7s ease both;
+}
+
+.kartica-epizode:hover {
+    transform: translateY(-6px);
+    border-color: #36B8DC;
+}
+
+.kartica-epizode .card-body {
+    padding: 24px;
+}
+
+.kartica-epizode h3 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.kartica-epizode p {
+    color: #DCE8F2;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.kartica-epizode strong {
+    color: #36B8DC;
+}
+
+/* MJESTO ZA VIDEO KOJI JOŠ NIJE DODAN */
+.video-ceka {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #267FC5;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* SUptILNA ANIMACIJA */
+@keyframes pojavljivanje {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kartica-epizode {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* MOBITELI */
+@media (max-width: 768px) {
+    .istaknuta-epizoda {
+        padding: 40px 0 55px;
+    }
+
+    .istaknuti-opis {
+        padding-top: 10px;
+    }
+
+    .arhiva-naslov {
+        margin-bottom: 25px;
+    }
+}
+.ordinacija-livestream {
+    background-color: #20232B;
+    padding: 80px 0;
+    color: #DCE8F2;
+}
+
+.ordinacija-livestream h2 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+.ordinacija-kartica {
+    max-width: 950px;
+    min-height: 400px;
+    margin: 0 auto;
+    background-color: #20232B;
+    border: 1px solid #267FC5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px;
+    text-align: center;
+}
+
+.ordinacija-sadrzaj {
+    max-width: 650px;
+}
+
+.ordinacija-oznaka {
+    color: #36B8DC;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.ordinacija-sadrzaj h3 {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.ordinacija-sadrzaj p {
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.ordinacija-gumb {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 28px;
+    background-color: #267FC5;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.ordinacija-gumb:hover {
+    background-color: #36B8DC;
+    color: #20232B;
+}
+
+/* GLAZBENI RINGIŠPIL – VIDEO ARHIVA */
+
+.ringispil-playlista {
+  background-color: #20232B;
+  color: #DCE8F2;
+  padding: 75px 0;
+  text-align: center;
+}
+
+.ringispil-playlista h2 {
+  color: #36B8DC;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.ringispil-opis {
+  color: #DCE8F2;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.ringispil-video {
+  max-width: 950px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+
+.ringispil-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #267FC5;
+}
+
+/* ZVUCI MOGA KRAJA – UVOD */
+
+.zvuci-moga-kraja-uvod {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 45px 0;
+}
+
+.zvuci-moga-kraja-uvod h1 {
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 850px;
+    margin-bottom: 20px;
+}
+
+.zvuci-moga-kraja-uvod .nadnaslov {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* OPIS I TERMIN EMISIJE */
+
+.zvuci-kraja-detalji {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 25px 0 45px;
+}
+
+.zvuci-kraja-detalji .zvuci-moga-kraja-opis {
+    max-width: 700px;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.zvuci-kraja-detalji .termin-emisije {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+
+/* MODERNI GALERIJA SLIDER */
+
+.galerija-slider {
+    position: relative;
+    max-width: 1050px;
+    margin: 45px auto 0;
+    padding: 0 65px 45px;
+}
+
+.galerija-slajdovi {
+    position: relative;
+    height: 560px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.galerija-slika {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.galerija-slika.aktivna {
+    display: block;
+    animation: galerijaPojava .4s ease;
+}
+
+@keyframes galerijaPojava {
+    from { opacity: 0; transform: scale(.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.galerija-strelica {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #267FC5;
+    border-radius: 50%;
+    background: #20232B;
+    color: #36B8DC;
+    font-size: 22px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.galerija-strelica:hover {
+    background: #267FC5;
+    color: #DCE8F2;
+}
+
+.galerija-lijevo { left: 0; }
+.galerija-desno { right: 0; }
+
+.galerija-broj {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+    .galerija-slider {
+        padding: 0 45px 45px;
+    }
+
+    .galerija-slajdovi {
+        height: 380px;
+    }
+
+    .galerija-strelica {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   GALERIJA – UVOD I SADRŽAJ
+========================================= */
+
+.galerija-uvod {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 85px 0 65px;
+    text-align: center;
+}
+
+.galerija-uvod .nadnaslov {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.galerija-uvod h1 {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.galerija-uvod p:not(.nadnaslov) {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.galerija-sadrzaj {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 30px 0 80px;
+    text-align: center;
+}
+
+.galerija-sadrzaj h2 {
+    color: #36B8DC;
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.galerija-sadrzaj > .container > p {
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .galerija-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .galerija-sadrzaj {
+        padding: 25px 0 55px;
+    }
+}
+
+/* Animirano pojavljivanje lijevog panela */
+.opis-podrucja {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-150px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 1s;
+    will-change: transform, opacity;
+}
+
+.opis-podrucja.vidljivo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+.emisija-vizual-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.emisija-naslov-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.emisija-naslov-link:hover {
+    color: #36B8DC;
+}
+
+.emisija-vizual-link:hover .emisija-vizual {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+}
+
+/* BLOG – PREGLED OBJAVA */
+
+.blog-objave {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 65px 0 90px;
+}
+
+.blog-naslov-sekcije {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.blog-naslov-sekcije h2 {
+    color: #36B8DC;
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.blog-naslov-sekcije p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.blog-istaknuto {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background-color: #29313D;
+    border-radius: 0px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.blog-istaknuto-slika img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+}
+
+.blog-istaknuto-tekst {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.blog-kategorija {
+    color: #36B8DC;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.blog-istaknuto h3,
+.blog-kartica h3 {
+    color: #DCE8F2;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 15px;
+}
+
+.blog-istaknuto h3 {
+    font-size: 28px;
+}
+
+.blog-istaknuto p,
+.blog-kartica p {
+    color: #DCE8F2;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.blog-link {
+    display: inline-block;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.blog-link:hover {
+    color: #ffffff;
+}
+
+.blog-mreza {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.blog-kartica {
+    background-color: #29313D;
+    border-radius: 0px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.blog-kartica:hover {
+    transform: translateY(-5px);
+}
+
+.blog-kartica img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.blog-kartica-tekst {
+    padding: 25px;
+}
+
+.blog-kartica h3 {
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .blog-objave {
+        padding: 45px 0 60px;
+    }
+
+    .blog-istaknuto {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-istaknuto-slika img {
+        min-height: 230px;
+        height: 230px;
+    }
+
+    .blog-istaknuto-tekst {
+        padding: 25px;
+    }
+
+    .blog-mreza {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* KONTAKT */
+
+.kontakt-sadrzaj {
+    background-color: #20232B;
+    color: #DCE8F2;
+    padding: 65px 0 90px;
+}
+
+.kontakt-kartica {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 45px;
+    background-color: #29313D;
+    border-radius: 12px;
+}
+
+.kontakt-uvod-tekst {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.kontakt-uvod-tekst h2 {
+    color: #36B8DC;
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.kontakt-uvod-tekst p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.kontakt-kartica .form-label {
+    color: #DCE8F2;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.kontakt-kartica .form-control {
+    background-color: #20232B;
+    color: #DCE8F2;
+    border: 1px solid #536171;
+    border-radius: 6px;
+    padding: 13px 15px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.kontakt-kartica .form-control::placeholder {
+    color: #9CAAB8;
+}
+
+.kontakt-kartica .form-control:focus {
+    background-color: #20232B;
+    color: #DCE8F2;
+    border-color: #36B8DC;
+    box-shadow: 0 0 0 0.2rem rgba(54, 184, 220, 0.15);
+}
+
+.kontakt-gumb {
+    background-color: #36B8DC;
+    color: #20232B;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 25px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.kontakt-gumb:hover {
+    background-color: #DCE8F2;
+}
+
+@media (max-width: 576px) {
+    .kontakt-sadrzaj {
+        padding: 45px 0 60px;
+    }
+
+    .kontakt-kartica {
+        padding: 25px 20px;
+    }
+
+    .kontakt-gumb {
+        width: 100%;
+    }
+}
+/* NASLOVNICA – PRILAGODBA FOTOGRAFIJE MOBITELIMA */
+
+@media (max-width: 768px) {
+
+    .hero-naslovna {
+        min-height: 780px;
+        align-items: flex-start;
+        padding: 40px 7% 330px;
+    }
+
+    .hero-naslovna::before {
+        top: auto;
+        right: 50%;
+        bottom: 30px;
+        transform: translateX(50%);
+        width: 82%;
+        max-width: 360px;
+        height: 290px;
+        background-size: contain;
+        background-position: center bottom;
+    }
+
+    .hero-sadrzaj {
+        position: relative;
+        z-index: 2;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero-naslovna {
+        min-height: 740px;
+        padding-bottom: 300px;
+    }
+
+    .hero-naslovna::before {
+        width: 86%;
+        height: 260px;
+        bottom: 25px;
+    }
+}
