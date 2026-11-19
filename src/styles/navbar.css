@@ -1,0 +1,18 @@
+
+.navbar {
+  padding: 15px 0;
+}
+
+.navbar .nav-link {
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 10px;
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #d6b36a;
+}
