@@ -347,8 +347,11 @@
   }
 }
 
-/* KONTAKTNI POZIV NA AKCIJU */
 
+/* KONTAKTNA SEKCIJA */
+
+
+/* KRATKI KONTAKTNI POZIV NA NASLOVNICI */
 .kontakt-poziv {
   padding: 100px 8%;
   background-color: #20232B;
@@ -376,9 +379,11 @@
   color: #36B8DC;
 }
 
-.kontakt-gumb {
+.kontakt-poziv .kontakt-gumb {
   display: inline-block;
   padding: 15px 32px;
+  border: none;
+  border-radius: 0;
   background-color: #267FC5;
   color: #FFFFFF;
   font-weight: 700;
@@ -386,7 +391,18 @@
   transition: background-color 0.3s ease;
 }
 
-.kontakt-gumb:hover {
+.kontakt-poziv .kontakt-gumb:hover {
   background-color: #36B8DC;
   color: #20232B;
+}
+
+/* PRILAGODBA ZA MOBITELE */
+@media (max-width: 576px) {
+  .kontakt-poziv {
+    padding: 70px 6%;
+  }
+
+  .kontakt-poziv h2 {
+    font-size: 32px;
+  }
 }
