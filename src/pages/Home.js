@@ -32,20 +32,67 @@ function Home() {
 
       <main>
         {/* SEKCIJA DOBRODOŠLICE */}
-        <section className="dobrodoslica">
-          <div className="container">
-            <p className="hero-nadnaslov">DOBRO DOŠLI</p>
+        
+<section className="dobrodoslica">
+  <div className="container">
+    <p className="hero-nadnaslov">DOBRO DOŠLI</p>
 
-            <h2>Glazba koja povezuje ljude</h2>
+    <h2>
+      Glazba koja <span>povezuje ljude.</span>
+    </h2>
 
-            <p>
-              Dobro došli na službenu stranicu Domagoja Rojka.
-              Ovdje možete upoznati moj rad, televizijske i radijske
-              emisije, glazbene priče, događanja i ljude koji čuvaju
-              bogatstvo hrvatske glazbene tradicije.
-            </p>
-          </div>
-        </section>
+    <p className="dobrodoslica-tekst">
+      Dobro došli na službenu stranicu Domagoja Rojka.
+      Ovdje možete upoznati moj rad, televizijske i radijske
+      emisije, glazbene priče, događanja i ljude koji čuvaju
+      bogatstvo hrvatske glazbene tradicije.
+    </p>
+  </div>
+</section>
+
+{/* SEKCIJA EMISIJA */}
+<section className="emisije-naslovnica">
+  <div className="container">
+    <p className="emisije-nadnaslov">MOJ RAD</p>
+
+    <h2>Emisije koje povezujemo glazbom</h2>
+
+    <div className="emisije-grid">
+      <article className="emisija-kartica">
+        <img src="/slike/emisija-1.jpg" alt="Uhvati ritam" />
+        <div className="emisija-info">
+          <h3>Uhvati ritam</h3>
+          <a href="/emisije/uhvati-ritam">Saznaj više</a>
+        </div>
+      </article>
+
+      <article className="emisija-kartica">
+        <img src="/slike/emisija-2.jpg" alt="Glazbena Ordinacija" />
+        <div className="emisija-info">
+          <h3>Glazbena Ordinacija</h3>
+          <a href="/emisije/glazbena-ordinacija">Saznaj više</a>
+        </div>
+      </article>
+
+      <article className="emisija-kartica">
+        <img src="/slike/emisija-3.jpg" alt="Glazbeni ringišpil" />
+        <div className="emisija-info">
+          <h3>Glazbeni ringišpil</h3>
+          <a href="/emisije/glazbeni-ringispil">Saznaj više</a>
+        </div>
+      </article>
+
+      <article className="emisija-kartica">
+        <img src="/slike/emisija-4.jpg" alt="Zvuci moga kraja" />
+        <div className="emisija-info">
+          <h3>Zvuci moga kraja</h3>
+          <a href="/emisije/zvuci-moga-kraja">Saznaj više</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
       </main>
     </>
   );
