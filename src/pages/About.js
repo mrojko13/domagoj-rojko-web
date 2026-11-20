@@ -1,3 +1,4 @@
+
 import Timeline from "../components/Timeline";
 
 import "../styles/about.css";
@@ -5,6 +6,7 @@ import "../styles/about.css";
 function About() {
   return (
     <>
+      {/* NASLOV STRANICE */}
       <header className="o-meni-naslov">
         <div className="container">
           <p className="nadnaslov">DOBRO DOŠLI</p>
@@ -13,12 +15,15 @@ function About() {
         </div>
       </header>
 
+      {/* UVODNA BIOGRAFIJA */}
       <section className="biografija">
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-12 col-md-6">
               <p className="nadnaslov">MOJA PRIČA</p>
-              <h2 className="display-3 fw-bold">Domagoj Rojko</h2>
+              <h2 className="display-3 fw-bold">
+                Domagoj Rojko
+              </h2>
               <p>
                 Ovdje ćemo predstaviti tvoju biografiju,
                 profesionalni put i ljubav prema medijima.
@@ -29,7 +34,8 @@ function About() {
               <div className="fotografija-okvir">
                 <img
                   src="/slike/domagoj-naslovna2.jpg"
-                  alt="Domagoj Rojko"
+                  alt="Domagoj Rojko – televizijski i radijski voditelj"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -37,6 +43,7 @@ function About() {
         </div>
       </section>
 
+      {/* DETALJNIJA PRIČA */}
       <section className="moja-prica">
         <div className="container">
           <div className="row">
@@ -49,6 +56,7 @@ function About() {
                 Ovdje ćemo napisati tvoju stvarnu biografiju
                 i predstaviti važne dijelove tvoga puta.
               </p>
+
               <p>
                 Posebno ćemo istaknuti iskustvo, projekte
                 i profesionalni rad.
@@ -58,6 +66,7 @@ function About() {
         </div>
       </section>
 
+      {/* VREMENSKA CRTA PROFESIONALNOG PUTA */}
       <Timeline />
     </>
   );
