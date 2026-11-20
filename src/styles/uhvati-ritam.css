@@ -1,0 +1,53 @@
+
+/* UVOD EMISIJE */
+
+.uhvati-uvod {
+    padding: 85px 0 65px;
+    background-color: #20232B;
+    color: #DCE8F2;
+    text-align: center;
+}
+
+.uhvati-uvod .nadnaslov {
+    margin-bottom: 18px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.uhvati-uvod h1 {
+    margin-bottom: 22px;
+    color: #36B8DC;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+}
+
+.uhvati-opis {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.termin-emisije {
+    color: #36B8DC;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.termin-emisije i {
+    margin-right: 9px;
+}
+
+@media (max-width: 576px) {
+    .uhvati-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .uhvati-opis {
+        font-size: 15px;
+    }
+}
