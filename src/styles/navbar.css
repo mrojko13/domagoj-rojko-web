@@ -16,3 +16,70 @@
 .navbar .nav-link.active {
   color: #d6b36a;
 }
+
+/* PADAJUĆI IZBORNIK EMISIJE */
+.emisije-dropdown {
+    position: relative;
+}
+
+.emisije-dropdown-gumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.emisije-dropdown-gumb i {
+    font-size: 11px;
+}
+
+.emisije-dropdown-izbornik {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    min-width: 230px;
+    margin: 0;
+    padding: 10px 0;
+    list-style: none;
+    background-color: #20232B;
+    border: 1px solid #414751;
+}
+
+.emisije-dropdown-izbornik.show {
+    display: block;
+}
+
+.emisije-dropdown-izbornik a {
+    display: block;
+    padding: 11px 18px;
+    color: #DCE8F2;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.emisije-dropdown-izbornik a:hover,
+.emisije-dropdown-izbornik a.active {
+    color: #36B8DC;
+    background-color: #292E38;
+}
+
+/* MOBITELI */
+@media (max-width: 991px) {
+    .emisije-dropdown-izbornik {
+        position: static;
+        width: 100%;
+        border: none;
+        padding-left: 15px;
+        background-color: transparent;
+    }
+
+    .emisije-dropdown-gumb {
+        width: 100%;
+        text-align: left;
+    }
+}

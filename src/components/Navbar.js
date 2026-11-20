@@ -5,9 +5,11 @@ import "../styles/navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [emisijeOpen, setEmisijeOpen] = useState(false);
 
   const closeMenu = () => {
     setMenuOpen(false);
+    setEmisijeOpen(false);
   };
 
   return (
@@ -26,20 +28,13 @@ function Navbar() {
         </button>
 
         <div
-          className={`collapse navbar-collapse ${
-            menuOpen ? "show" : ""
-          }`}
+          className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`}
           id="glavniIzbornik"
         >
           <ul className="navbar-nav ms-auto">
 
             <li className="nav-item">
-              <NavLink
-                to="/"
-                end
-                className="nav-link"
-                onClick={closeMenu}
-              >
+              <NavLink to="/" end className="nav-link" onClick={closeMenu}>
                 POČETNA
               </NavLink>
             </li>
@@ -50,10 +45,46 @@ function Navbar() {
               </NavLink>
             </li>
 
-            <li className="nav-item">
-              <NavLink to="/emisije" className="nav-link" onClick={closeMenu}>
+            {/* PADAJUĆI IZBORNIK EMISIJE */}
+            <li className="nav-item emisije-dropdown">
+
+              <button
+                type="button"
+                className="nav-link emisije-dropdown-gumb"
+                onClick={() => setEmisijeOpen(!emisijeOpen)}
+                aria-expanded={emisijeOpen}
+              >
                 EMISIJE
-              </NavLink>
+                <i className="bi bi-chevron-down"></i>
+              </button>
+
+              <ul className={`emisije-dropdown-izbornik ${emisijeOpen ? "show" : ""}`}>
+
+                <li>
+                  <NavLink to="/emisije/uhvati-ritam" onClick={closeMenu}>
+                    Uhvati ritam
+                  </NavLink>
+                </li>
+
+                <li>
+                  <NavLink to="/emisije/glazbena-ordinacija" onClick={closeMenu}>
+                    Glazbena ordinacija
+                  </NavLink>
+                </li>
+
+                <li>
+                  <NavLink to="/emisije/glazbeni-ringispil" onClick={closeMenu}>
+                    Glazbeni ringišpil
+                  </NavLink>
+                </li>
+
+                <li>
+                  <NavLink to="/emisije/zvuci-moga-kraja" onClick={closeMenu}>
+                    Zvuci moga kraja
+                  </NavLink>
+                </li>
+
+              </ul>
             </li>
 
             <li className="nav-item">
