@@ -1,23 +1,31 @@
 
+/* ========================================
+   GLAVNA NAVIGACIJA
+======================================== */
+
 .navbar {
-  padding: 15px 0;
+    padding: 15px 0;
 }
 
 .navbar .nav-link {
-  color: #ffffff;
-  font-family: "Montserrat", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  margin-left: 10px;
-  transition: color 0.3s ease;
+    margin-left: 10px;
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-  color: #d6b36a;
+    color: #d6b36a;
 }
 
-/* PADAJUĆI IZBORNIK EMISIJE */
+
+/* ========================================
+   PADAJUĆI IZBORNIK EMISIJE
+======================================== */
+
 .emisije-dropdown {
     position: relative;
 }
@@ -26,8 +34,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 8px;
     border: none;
     background: transparent;
+    font: inherit;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -44,9 +55,9 @@
     min-width: 230px;
     margin: 0;
     padding: 10px 0;
-    list-style: none;
-    background-color: #20232B;
     border: 1px solid #414751;
+    background-color: #20232B;
+    list-style: none;
 }
 
 .emisije-dropdown-izbornik.show {
@@ -59,7 +70,9 @@
     color: #DCE8F2;
     font-size: 13px;
     text-decoration: none;
-    transition: color 0.3s ease, background-color 0.3s ease;
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease;
 }
 
 .emisije-dropdown-izbornik a:hover,
@@ -68,18 +81,33 @@
     background-color: #292E38;
 }
 
-/* MOBITELI */
-@media (max-width: 991px) {
-    .emisije-dropdown-izbornik {
-        position: static;
-        width: 100%;
-        border: none;
-        padding-left: 15px;
-        background-color: transparent;
-    }
 
+/* ========================================
+   PRISTUPAČNOST
+======================================== */
+
+.navbar .nav-link:focus-visible,
+.emisije-dropdown-izbornik a:focus-visible {
+    outline: 2px solid #d6b36a;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILNA NAVIGACIJA
+======================================== */
+
+@media (max-width: 991px) {
     .emisije-dropdown-gumb {
         width: 100%;
         text-align: left;
+    }
+
+    .emisije-dropdown-izbornik {
+        position: static;
+        width: 100%;
+        padding-left: 15px;
+        border: none;
+        background-color: transparent;
     }
 }
