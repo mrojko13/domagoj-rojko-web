@@ -1,0 +1,117 @@
+
+/* UVOD */
+
+.glazbena-ordinacija-uvod {
+    padding: 85px 0 65px;
+    background-color: #20232B;
+    text-align: center;
+}
+
+.glazbena-ordinacija-uvod .nadnaslov {
+    margin-bottom: 18px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.glazbena-ordinacija-uvod h1 {
+    margin-bottom: 20px;
+    color: #36B8DC;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+}
+
+.glazbena-ordinacija-opis {
+    margin: 0;
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* GLEDANJE UŽIVO */
+
+.ordinacija-livestream {
+    padding: 65px 0 80px;
+    background-color: #20232B;
+}
+
+.ordinacija-kartica {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 55px 25px;
+    background-color: #292E38;
+    border: 1px solid #414751;
+    text-align: center;
+}
+
+.ordinacija-kartica h2 {
+    margin-bottom: 12px;
+    color: #F4F0E8;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.ordinacija-kartica p {
+    margin-bottom: 28px;
+    color: #AEBBC8;
+    font-size: 16px;
+}
+
+.ordinacija-gumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background-color: #267FC5;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.ordinacija-gumb:hover {
+    background-color: #36B8DC;
+    color: #20232B;
+}
+
+
+/* POVRATAK */
+
+.ordinacija-povratak {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.ordinacija-povratak a {
+    color: #36B8DC;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ordinacija-povratak a:hover {
+    color: #F4F0E8;
+}
+
+
+/* MOBITELI */
+
+@media (max-width: 576px) {
+    .glazbena-ordinacija-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .glazbena-ordinacija-opis {
+        font-size: 15px;
+    }
+
+    .ordinacija-livestream {
+        padding: 45px 0 60px;
+    }
+
+    .ordinacija-kartica {
+        padding: 40px 20px;
+    }
+}
