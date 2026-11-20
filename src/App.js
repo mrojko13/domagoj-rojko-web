@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
 import Home from "./pages/Home";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
@@ -27,15 +28,26 @@ function App() {
           <Route path="/kontakt" element={<Contact />} />
           <Route path="/o-meni" element={<About />} />
           <Route path="/emisije" element={<Shows />} />
+
           <Route path="/emisije/uhvati-ritam" element={<UhvatiRitam />} />
-          <Route path="/emisije/glazbena-ordinacija"element={<GlazbenaOrdinacija />} />
-          <Route path="/emisije/glazbeni-ringispil" element={<GlazbeniRingispil />}/>
-          <Route path="/emisije/zvuci-moga-kraja" element={<ZvuciMogaKraja />}/>
+          <Route
+            path="/emisije/glazbena-ordinacija"
+            element={<GlazbenaOrdinacija />}
+          />
+          <Route
+            path="/emisije/glazbeni-ringispil"
+            element={<GlazbeniRingispil />}
+          />
+          <Route
+            path="/emisije/zvuci-moga-kraja"
+            element={<ZvuciMogaKraja />}
+          />
+
           <Route path="/karta" element={<GlazbenaKarta />} />
           <Route path="/galerija" element={<Galerija />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/dogadjanja" element={<Dogadjanja />} />
-          </Routes>
+        </Routes>
       </main>
 
       <Footer />
