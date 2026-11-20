@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import "../styles/home.css";
 
 function Home() {
@@ -30,7 +31,6 @@ function Home() {
 
       </header>
 
-      <main>
         {/* SEKCIJA DOBRODOŠLICE */}
         
 <section className="dobrodoslica">
@@ -137,8 +137,6 @@ function Home() {
   </div>
 </section>
 
-{/* KONTAKT */}
-
 {/* KONTAKTNA FORMA */}
 <section className="kontakt-poziv">
   <div className="container">
@@ -149,14 +147,12 @@ function Home() {
       <span> glazbu i priče.</span>
     </h2>
 
-    <a href="/kontakt" className="kontakt-gumb">
-      Kontaktirajte me
-    </a>
+    <Link to="/kontakt" className="kontakt-gumb">
+  Kontaktirajte me
+</Link>
   </div>
 </section>
 
-
-      </main>
     </>
   );
 }
