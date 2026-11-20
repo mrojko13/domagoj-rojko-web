@@ -42,6 +42,303 @@
     margin-right: 9px;
 }
 
+
+/* IZDVOJENA EPIZODA */
+
+.istaknuta-epizoda {
+    padding: 80px 0;
+    background-color: #20232B;
+}
+
+.istaknuta-epizoda > .container > .nadnaslov {
+    margin-bottom: 35px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.istaknuti-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #171A21;
+}
+
+.istaknuti-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.istaknuti-pokreni {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.istaknuti-pokreni img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.istaknuti-pokreni:hover img {
+    transform: scale(1.04);
+    opacity: 0.75;
+}
+
+.istaknuti-pokreni .play-gumb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background-color: #267FC5;
+    color: #FFFFFF;
+    font-size: 36px;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.istaknuti-pokreni:hover .play-gumb {
+    background-color: #36B8DC;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.istaknuti-opis .broj-epizode {
+    margin-bottom: 12px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.istaknuti-opis h2 {
+    margin-bottom: 20px;
+    color: #F4F0E8;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.istaknuti-opis p {
+    color: #DCE8F2;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* VIDEO ARHIVA */
+
+.sve-epizode {
+    padding: 100px 0;
+    background-color: #20232B;
+}
+
+.arhiva-naslov {
+    margin-bottom: 50px;
+}
+
+.arhiva-naslov .nadnaslov {
+    margin-bottom: 15px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.arhiva-naslov h2 {
+    margin-bottom: 18px;
+    color: #F4F0E8;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+}
+
+.arhiva-naslov > p:last-child {
+    color: #AEBBC8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* RASPORED KARTICA */
+
+.arhiva-mreza {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+
+/* KARTICA EPIZODE */
+
+.epizoda-kartica {
+    overflow: hidden;
+    background-color: #292E38;
+    border: 1px solid #414751;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.epizoda-kartica:hover {
+    border-color: #36B8DC;
+    transform: translateY(-5px);
+}
+
+
+/* VIDEO U KARTICI */
+
+.epizoda-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #171A21;
+}
+
+.epizoda-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.epizoda-pokreni {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.epizoda-pokreni img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.epizoda-pokreni:hover img {
+    transform: scale(1.05);
+    opacity: 0.75;
+}
+
+.play-gumb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background-color: #267FC5;
+    color: #FFFFFF;
+    font-size: 32px;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.epizoda-pokreni:hover .play-gumb {
+    background-color: #36B8DC;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+/* INFORMACIJE O EPIZODI */
+
+.epizoda-info {
+    padding: 25px;
+}
+
+.epizoda-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #36B8DC;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.epizoda-info h3 {
+    margin-bottom: 13px;
+    color: #F4F0E8;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.epizoda-info p {
+    min-height: 75px;
+    margin-bottom: 22px;
+    color: #AEBBC8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.epizoda-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #36B8DC;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.epizoda-link:hover {
+    color: #F4F0E8;
+}
+
+
+/* POVRATAK NA EMISIJE */
+
+.arhiva-povratak {
+    margin-top: 55px;
+    text-align: center;
+}
+
+
+/* PRILAGODBA EKRANU */
+
+@media (max-width: 991px) {
+    .istaknuta-epizoda {
+        padding: 60px 0;
+    }
+
+    .arhiva-mreza {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
 @media (max-width: 576px) {
     .uhvati-uvod {
         padding: 55px 0 40px;
@@ -49,5 +346,26 @@
 
     .uhvati-opis {
         font-size: 15px;
+    }
+
+    .sve-epizode {
+        padding: 65px 0;
+    }
+
+    .arhiva-mreza {
+        grid-template-columns: 1fr;
+    }
+
+    .epizoda-info {
+        padding: 22px;
+    }
+
+    .epizoda-info p {
+        min-height: auto;
+    }
+
+    .play-gumb {
+        width: 54px;
+        height: 54px;
     }
 }
