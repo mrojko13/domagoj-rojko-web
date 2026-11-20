@@ -13,6 +13,7 @@ import GlazbeniRingispil from "./pages/GlazbeniRingispil";
 import ZvuciMogaKraja from "./pages/ZvuciMogaKraja";
 import GlazbenaKarta from "./pages/GlazbenaKarta";
 import Galerija from "./pages/Galerija";
+import Blog from "./pages/Blog";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path="/emisije/zvuci-moga-kraja" element={<ZvuciMogaKraja />}/>
           <Route path="/karta" element={<GlazbenaKarta />} />
           <Route path="/galerija" element={<Galerija />} />
+          <Route path="/blog" element={<Blog />} />
           </Routes>
       </main>
 
