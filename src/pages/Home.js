@@ -59,7 +59,7 @@ function Home() {
 
     <div className="emisije-grid">
       <article className="emisija-kartica">
-        <img src="/slike/emisija-1.jpg" alt="Uhvati ritam" />
+        <img src="/slike/uhvati-ritam.jpg" alt="Uhvati ritam" />
         <div className="emisija-info">
           <h3>Uhvati ritam</h3>
           <a href="/emisije/uhvati-ritam">Saznaj više</a>
@@ -67,7 +67,7 @@ function Home() {
       </article>
 
       <article className="emisija-kartica">
-        <img src="/slike/emisija-2.jpg" alt="Glazbena Ordinacija" />
+        <img src="/slike/glazbena-ordinacija.jpg" alt="Glazbena Ordinacija" />
         <div className="emisija-info">
           <h3>Glazbena Ordinacija</h3>
           <a href="/emisije/glazbena-ordinacija">Saznaj više</a>
@@ -75,7 +75,7 @@ function Home() {
       </article>
 
       <article className="emisija-kartica">
-        <img src="/slike/emisija-3.jpg" alt="Glazbeni ringišpil" />
+        <img src="/slike/glazbeni-ringispil.jpg" alt="Glazbeni ringišpil" />
         <div className="emisija-info">
           <h3>Glazbeni ringišpil</h3>
           <a href="/emisije/glazbeni-ringispil">Saznaj više</a>
@@ -83,7 +83,7 @@ function Home() {
       </article>
 
       <article className="emisija-kartica">
-        <img src="/slike/emisija-4.jpg" alt="Zvuci moga kraja" />
+        <img src="/slike/zvuci-moga-kraja.jpg" alt="Zvuci moga kraja" />
         <div className="emisija-info">
           <h3>Zvuci moga kraja</h3>
           <a href="/emisije/zvuci-moga-kraja">Saznaj više</a>
