@@ -1,0 +1,94 @@
+
+/* =========================================
+   UVODNI DIO
+========================================= */
+
+.dogadjanja-uvod {
+    padding: 85px 0 65px;
+    background-color: #20232B;
+    color: #DCE8F2;
+    text-align: center;
+}
+
+.dogadjanja-uvod .nadnaslov {
+    margin-bottom: 18px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.dogadjanja-uvod h1 {
+    margin-bottom: 22px;
+    color: #36B8DC;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+}
+
+.dogadjanja-uvod p:not(.nadnaslov) {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #DCE8F2;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   SADRŽAJ DOGAĐANJA
+========================================= */
+
+.dogadjanja-sadrzaj {
+    min-height: 350px;
+    padding: 65px 0 85px;
+    background-color: #20232B;
+    color: #DCE8F2;
+}
+
+.dogadjanja-naslov {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.dogadjanja-naslov .nadnaslov {
+    margin-bottom: 15px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.dogadjanja-naslov h2 {
+    margin-bottom: 20px;
+    color: #F4F0E8;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.dogadjanja-naslov p:not(.nadnaslov) {
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   MOBITELI
+========================================= */
+
+@media (max-width: 768px) {
+    .dogadjanja-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .dogadjanja-uvod p:not(.nadnaslov) {
+        font-size: 16px;
+    }
+
+    .dogadjanja-sadrzaj {
+        min-height: 300px;
+        padding: 45px 0 60px;
+    }
+}
