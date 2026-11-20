@@ -15,7 +15,6 @@ function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
-
         <button
           className="navbar-toggler"
           type="button"
@@ -32,7 +31,6 @@ function Navbar() {
           id="glavniIzbornik"
         >
           <ul className="navbar-nav ms-auto">
-
             <li className="nav-item">
               <NavLink to="/" end className="nav-link" onClick={closeMenu}>
                 POČETNA
@@ -45,22 +43,26 @@ function Navbar() {
               </NavLink>
             </li>
 
-            {/* PADAJUĆI IZBORNIK EMISIJE */}
             <li className="nav-item emisije-dropdown">
-
               <button
                 type="button"
                 className="nav-link emisije-dropdown-gumb"
                 onClick={() => setEmisijeOpen(!emisijeOpen)}
                 aria-expanded={emisijeOpen}
+                aria-controls="podizbornik-emisije"
               >
                 EMISIJE
                 <i className="bi bi-chevron-down"></i>
               </button>
 
-              <ul className={`emisije-dropdown-izbornik ${emisijeOpen ? "show" : ""}`}>
-              <li>
-                <NavLink to="/emisije" onClick={() => setEmisijeOpen(false)}>
+              <ul
+                id="podizbornik-emisije"
+                className={`emisije-dropdown-izbornik ${
+                  emisijeOpen ? "show" : ""
+                }`}
+              >
+                <li>
+                  <NavLink to="/emisije" onClick={closeMenu}>
                     SVE EMISIJE
                   </NavLink>
                 </li>
@@ -72,23 +74,31 @@ function Navbar() {
                 </li>
 
                 <li>
-                  <NavLink to="/emisije/glazbena-ordinacija" onClick={closeMenu}>
+                  <NavLink
+                    to="/emisije/glazbena-ordinacija"
+                    onClick={closeMenu}
+                  >
                     Glazbena ordinacija
                   </NavLink>
                 </li>
 
                 <li>
-                  <NavLink to="/emisije/glazbeni-ringispil" onClick={closeMenu}>
+                  <NavLink
+                    to="/emisije/glazbeni-ringispil"
+                    onClick={closeMenu}
+                  >
                     Glazbeni ringišpil
                   </NavLink>
                 </li>
 
                 <li>
-                  <NavLink to="/emisije/zvuci-moga-kraja" onClick={closeMenu}>
+                  <NavLink
+                    to="/emisije/zvuci-moga-kraja"
+                    onClick={closeMenu}
+                  >
                     Zvuci moga kraja
                   </NavLink>
                 </li>
-
               </ul>
             </li>
 
@@ -121,7 +131,6 @@ function Navbar() {
                 KONTAKT
               </NavLink>
             </li>
-
           </ul>
         </div>
       </div>
