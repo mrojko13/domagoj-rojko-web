@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
+import Shows from "./pages/Shows";
 
 function App() {
   return (
@@ -17,7 +18,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/kontakt" element={<Contact />} />
           <Route path="/o-meni" element={<About />} />
-       </Routes>
+          <Route path="/emisije" element={<Shows />} />       </Routes>
       </main>
 
       <Footer />
