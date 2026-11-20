@@ -41,7 +41,7 @@ function Footer() {
             </a>
           </div>
 
-          <p>© 2026. Sva prava pridržana.</p>
+          <p>© {new Date().getFullYear()}. Sva prava pridržana.</p>
         </div>
       </div>
     </footer>
