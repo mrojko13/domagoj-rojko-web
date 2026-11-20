@@ -1,0 +1,119 @@
+
+/* UVOD */
+.zvuci-moga-kraja-uvod {
+    padding: 85px 0 65px;
+    background-color: #20232B;
+    text-align: center;
+}
+
+.zvuci-moga-kraja-uvod .nadnaslov {
+    margin-bottom: 18px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.zvuci-moga-kraja-uvod h1 {
+    margin: 0;
+    color: #36B8DC;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+}
+
+/* OPIS I TERMIN */
+.zvuci-kraja-detalji {
+    padding: 35px 0 45px;
+    background-color: #20232B;
+    text-align: center;
+}
+
+.zvuci-moga-kraja-opis {
+    max-width: 750px;
+    margin: 0 auto 18px;
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.zvuci-kraja-detalji .termin-emisije {
+    margin: 0;
+    color: #36B8DC;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.zvuci-kraja-detalji .termin-emisije i {
+    margin-right: 9px;
+}
+
+/* SLUŠANJE UŽIVO */
+.zvuci-kraja-uzivo {
+    padding: 65px 0 80px;
+    background-color: #20232B;
+}
+
+
+.zvuci-kraja-kartica {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 55px 25px;
+    background-color: #292E38;
+    border: 1px solid #414751;
+    text-align: center;
+}
+
+.zvuci-kraja-gumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background-color: #267FC5;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.zvuci-kraja-gumb:hover {
+    background-color: #36B8DC;
+    color: #20232B;
+}
+
+
+/* POVRATAK */
+.zvuci-kraja-povratak {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.zvuci-kraja-povratak a {
+    color: #36B8DC;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.zvuci-kraja-povratak a:hover {
+    color: #F4F0E8;
+}
+
+/* MOBITELI */
+@media (max-width: 576px) {
+    .zvuci-moga-kraja-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .zvuci-moga-kraja-opis {
+        font-size: 15px;
+    }
+
+    .zvuci-kraja-uzivo {
+        padding: 45px 0 60px;
+    }
+
+    .zvuci-kraja-kartica {
+    min-height: 190px;
+    padding: 55px 25px;
+}
+}

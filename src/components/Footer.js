@@ -5,9 +5,6 @@ function Footer() {
   return (
     <footer className="glavni-footer">
       <div className="container">
-        <p className="footer-naslov">
-          Pratimo se na društvenim mrežama:
-        </p>
 
         <div className="footer-mreze">
           <a
