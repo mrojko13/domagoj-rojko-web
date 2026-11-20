@@ -12,11 +12,14 @@ function Timeline() {
         const apiUrl = process.env.REACT_APP_WORDPRESS_API_URL;
 
         if (!apiUrl) {
-          throw new Error("WordPress API adresa još nije postavljena.");
+          throw new Error("WordPress API adresa nije postavljena.");
         }
 
+        // Uklanjamo eventualnu kosu crtu na kraju adrese.
+        const osnovnaAdresa = apiUrl.replace(/\/+$/, "");
+
         const odgovor = await fetch(
-          `${apiUrl}/wp-json/wp/v2/profesionalni_dogadaj?acf_format=standard&per_page=100`
+          `${osnovnaAdresa}/wp-json/wp/v2/profesionalni_dogadaj?acf_format=standard&per_page=100`
         );
 
         if (!odgovor.ok) {
@@ -25,12 +28,21 @@ function Timeline() {
 
         const podaci = await odgovor.json();
 
-        const sortiraniDogadaji = podaci.sort((a, b) => {
-          return Number(a.acf.godina) - Number(b.acf.godina);
+        if (!Array.isArray(podaci)) {
+          throw new Error("Podaci s WordPressa nisu u očekivanom obliku.");
+        }
+
+        // Sortiramo događaje kronološki, od najstarijeg prema najnovijem.
+        const sortiraniDogadaji = [...podaci].sort((a, b) => {
+          const godinaA = Number(a.acf?.godina ?? 0);
+          const godinaB = Number(b.acf?.godina ?? 0);
+
+          return godinaA - godinaB;
         });
 
         setDogadaji(sortiraniDogadaji);
       } catch (error) {
+        console.error("Greška pri dohvaćanju vremenske crte:", error);
         setGreska(error.message);
       } finally {
         setUcitavanje(false);
@@ -44,7 +56,9 @@ function Timeline() {
     return (
       <section className="vremenska-crta">
         <div className="container">
-          <p className="timeline-status">Učitavanje događaja...</p>
+          <p className="timeline-status">
+            Učitavanje događaja...
+          </p>
         </div>
       </section>
     );
@@ -79,7 +93,9 @@ function Timeline() {
       <div className="container">
         <div className="vremenska-crta-naslov">
           <p className="nadnaslov">MOJ PROFESIONALNI PUT</p>
+
           <h2>Priča kroz godine</h2>
+
           <p>
             Važni trenuci, projekti i iskustva koji su
             oblikovali moj profesionalni put.
@@ -92,6 +108,7 @@ function Timeline() {
             const kategorija = dogadaj.acf?.kategorija;
             const opis = dogadaj.acf?.kratki_opis;
             const fotografija = dogadaj.acf?.fotografija;
+            const naslov = dogadaj.title?.rendered || "Profesionalni događaj";
 
             return (
               <article
@@ -107,25 +124,26 @@ function Timeline() {
                     </span>
                   )}
 
-                  <p className="timeline-razdoblje">
-                    {godina}
-                  </p>
+                  {godina && (
+                    <p className="timeline-razdoblje">
+                      {godina}
+                    </p>
+                  )}
 
-                  <h3
-                    dangerouslySetInnerHTML={{
-                      __html: dogadaj.title.rendered
-                    }}
-                  />
+                  <h3>{naslov}</h3>
 
                   {opis && (
-                    <p className="timeline-opis">{opis}</p>
+                    <p className="timeline-opis">
+                      {opis}
+                    </p>
                   )}
 
                   {fotografija && (
                     <img
                       className="timeline-fotografija"
                       src={fotografija}
-                      alt={dogadaj.title.rendered}
+                      alt={naslov}
+                      loading="lazy"
                     />
                   )}
                 </div>
