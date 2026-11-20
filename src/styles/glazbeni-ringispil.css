@@ -1,0 +1,109 @@
+
+/* UVOD */
+
+.ringispil-uvod {
+    padding: 85px 0 65px;
+    background-color: #20232B;
+    text-align: center;
+}
+
+.ringispil-uvod .nadnaslov {
+    margin-bottom: 18px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ringispil-uvod h1 {
+    margin: 0;
+    color: #36B8DC;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+}
+
+
+/* OPIS I TERMIN */
+
+.ringispil-detalji {
+    padding: 35px 0 45px;
+    background-color: #20232B;
+    text-align: center;
+}
+
+.ringispil-opis {
+    max-width: 750px;
+    margin: 0 auto 18px;
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.ringispil-detalji .termin-emisije {
+    margin: 0;
+    color: #36B8DC;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ringispil-detalji .termin-emisije i {
+    margin-right: 9px;
+}
+
+
+/* VIDEO ARHIVA */
+
+.ringispil-playlista {
+    padding: 75px 0 80px;
+    background-color: #20232B;
+    text-align: center;
+}
+
+.ringispil-playlista .nadnaslov {
+    margin-bottom: 15px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ringispil-playlista h2 {
+    margin-bottom: 35px;
+    color: #F4F0E8;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+}
+
+.ringispil-video {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #171A21;
+}
+
+.ringispil-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* MOBITELI */
+
+@media (max-width: 576px) {
+    .ringispil-uvod {
+        padding: 55px 0 40px;
+    }
+
+    .ringispil-opis {
+        font-size: 15px;
+    }
+
+    .ringispil-playlista {
+        padding: 55px 0 60px;
+    }
+}
