@@ -1,0 +1,319 @@
+
+/* UVOD */
+.glazbena-hrvatska-uvod {
+    padding: 45px 15px;
+    background-color: #101B2B;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.glazbena-hrvatska-uvod p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #DCE8F2;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* GLAVNA SEKCIJA KARTE */
+.karta-hrvatske {
+    width: 100%;
+    min-height: 450px;
+    padding: 35px 0 65px;
+    background-color: #20232B;
+    color: #DCE8F2;
+}
+
+.karta-hrvatske h2 {
+    color: #36B8DC;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.karta-hrvatske > .container-fluid {
+    width: 100%;
+    max-width: none;
+    padding-left: clamp(18px, 3vw, 55px);
+    padding-right: clamp(18px, 3vw, 55px);
+}
+
+.uvod-karta-centrirano {
+    margin-bottom: 30px !important;
+    color: #DCE8F2;
+    font-size: 17px;
+    text-align: center;
+}
+
+/* RASPORED TRI STUPCA */
+.karta-hrvatske .redoslijed-objasnjenje {
+    flex: 0 0 30%;
+    max-width: 30%;
+}
+
+.karta-hrvatske .redoslijed-karta {
+    flex: 0 0 40%;
+    max-width: 40%;
+    min-width: 0;
+}
+
+.karta-hrvatske .redoslijed-regije {
+    flex: 0 0 30%;
+    max-width: 30%;
+}
+
+/* LIJEVI STUPAC – OPIS PODRUČJA */
+.redoslijed-objasnjenje .opis-podrucja {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 24px 20px;
+    background-color: #29313D;
+    border: 1px solid #46515E;
+    color: #DCE8F2;
+    text-align: center;
+}
+
+.opis-podrucja .nadnaslov {
+    margin-bottom: 12px;
+    color: #36B8DC;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.opis-podrucja h2,
+.opis-podrucja h4 {
+    color: #36B8DC;
+    font-weight: 800;
+    text-align: center;
+}
+
+.opis-podrucja h2 {
+    margin-bottom: 18px;
+    font-size: 26px;
+}
+
+.opis-podrucja h4 {
+    margin-top: 22px;
+    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.opis-podrucja p {
+    color: #DCE8F2;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ANIMACIJA LIJEVOG PANELA */
+.opis-podrucja {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-150px);
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 1s;
+    will-change: transform, opacity;
+}
+
+.opis-podrucja.vidljivo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* SREDNJI STUPAC – KARTA */
+.karta-velika-okvir {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    background-color: #29313D;
+    border: 1px solid #46515E;
+}
+
+.karta-naslov {
+    margin-bottom: 15px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #46515E;
+    color: #36B8DC;
+    text-align: center;
+}
+
+.karta-naslov h3 {
+    margin: 5px 0;
+    color: #36B8DC;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.glazbena-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.karta-velika-okvir svg {
+    display: block;
+    width: 85%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* BOJE REGIJA */
+.glazbena-regija {
+    stroke: #FFFFFF;
+    stroke-width: 5;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: filter 0.2s ease, stroke-width 0.2s ease;
+}
+
+.regija-medimurje { fill: #A6B985; }
+.regija-zagorje { fill: #E9C66D; }
+.regija-sredisnja { fill: #8FA77C; }
+.regija-slavonija { fill: #D98255; }
+.regija-istra { fill: #79AFC0; }
+.regija-lika { fill: #A0AD70; }
+.regija-dalmacija { fill: #DDAA58; }
+
+.glazbena-regija:hover,
+.glazbena-regija:focus,
+.glazbena-regija.aktivna {
+    filter: brightness(1.08) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
+    stroke: #303943;
+    stroke-width: 6;
+    outline: none;
+}
+
+.glazbena-regija:focus-visible {
+    stroke: #303943;
+    stroke-width: 7;
+}
+
+/* NAZIVI REGIJA */
+.naziv-regije {
+    fill: #303943;
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* DEKORATIVNE NOTE */
+.ukrasne-note {
+    fill: #8CA7BE;
+    opacity: 0.45;
+    font-size: 45px;
+    pointer-events: none;
+}
+
+/* POTPIS KARTE */
+.karta-potpis {
+    margin: 12px 0 0;
+    color: #AEBBC8;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* DESNI STUPAC – POPIS REGIJA */
+.regije-izbornik {
+    padding-top: 28px;
+    padding-left: 8px;
+}
+
+.nadnaslov-regije {
+    display: block;
+    margin: 0 0 20px;
+    color: #36B8DC;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 2px;
+}
+
+.popis-regija {
+    display: flex;
+    flex-direction: column;
+}
+
+.regija-izbornik {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #46515E;
+    color: #DCE8F2;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.regija-izbornik:hover,
+.regija-izbornik.aktivna {
+    padding-left: 8px;
+    color: #36B8DC;
+}
+
+/* TABLETI */
+@media (max-width: 991px) {
+    .karta-hrvatske .redoslijed-objasnjenje,
+    .karta-hrvatske .redoslijed-karta,
+    .karta-hrvatske .redoslijed-regije {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .redoslijed-karta { order: 1; }
+    .redoslijed-objasnjenje { order: 2; }
+    .redoslijed-regije { order: 3; }
+
+    .karta-velika-okvir {
+        padding: 18px;
+    }
+
+    .redoslijed-objasnjenje .opis-podrucja {
+        min-height: 0;
+    }
+}
+
+/* MOBITELI */
+@media (max-width: 600px) {
+    .glazbena-hrvatska-uvod {
+        padding: 30px 15px;
+    }
+
+    .karta-velika-okvir {
+        padding: 8px;
+    }
+
+    .karta-velika-okvir svg {
+        width: 100%;
+    }
+
+    .naziv-regije {
+        font-size: 14px;
+    }
+
+    .glazbena-regija {
+        stroke-width: 3;
+    }
+
+    .ukrasne-note {
+        display: none;
+    }
+
+    .redoslijed-objasnjenje .opis-podrucja {
+        padding: 20px;
+    }
+}

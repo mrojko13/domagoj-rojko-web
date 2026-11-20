@@ -11,6 +11,7 @@ import UhvatiRitam from "./pages/UhvatiRitam";
 import GlazbenaOrdinacija from "./pages/GlazbenaOrdinacija";
 import GlazbeniRingispil from "./pages/GlazbeniRingispil";
 import ZvuciMogaKraja from "./pages/ZvuciMogaKraja";
+import GlazbenaKarta from "./pages/GlazbenaKarta";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="/emisije/glazbena-ordinacija"element={<GlazbenaOrdinacija />} />
           <Route path="/emisije/glazbeni-ringispil" element={<GlazbeniRingispil />}/>
           <Route path="/emisije/zvuci-moga-kraja" element={<ZvuciMogaKraja />}/>
+          <Route path="/karta" element={<GlazbenaKarta />} />
           </Routes>
       </main>
 
