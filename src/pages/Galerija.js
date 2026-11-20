@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import "../styles/galerija.css";
 
 const fotografije = Array.from(
@@ -8,6 +9,7 @@ const fotografije = Array.from(
 
 function Galerija() {
   const [aktivnaFotografija, setAktivnaFotografija] = useState(0);
+  const [lightboxOtvoren, setLightboxOtvoren] = useState(false);
 
   function prikaziPrethodnu() {
     setAktivnaFotografija((trenutna) =>
@@ -20,6 +22,34 @@ function Galerija() {
       (trenutna + 1) % fotografije.length
     );
   }
+
+  function zatvoriLightbox() {
+    setLightboxOtvoren(false);
+  }
+
+  useEffect(() => {
+    function obradiTipku(event) {
+      if (!lightboxOtvoren) return;
+
+      if (event.key === "Escape") {
+        zatvoriLightbox();
+      }
+
+      if (event.key === "ArrowLeft") {
+        prikaziPrethodnu();
+      }
+
+      if (event.key === "ArrowRight") {
+        prikaziSljedecu();
+      }
+    }
+
+    window.addEventListener("keydown", obradiTipku);
+
+    return () => {
+      window.removeEventListener("keydown", obradiTipku);
+    };
+  }, [lightboxOtvoren]);
 
   return (
     <>
@@ -52,6 +82,7 @@ function Galerija() {
                 className="galerija-slika aktivna"
                 src={fotografije[aktivnaFotografija]}
                 alt={`Domagoj Rojko – fotografija ${aktivnaFotografija + 1}`}
+                onClick={() => setLightboxOtvoren(true)}
               />
             </div>
 
@@ -70,6 +101,56 @@ function Galerija() {
           </div>
         </div>
       </section>
+
+      {lightboxOtvoren && (
+        <div
+          className="galerija-lightbox"
+          onClick={zatvoriLightbox}
+        >
+          <button
+            className="lightbox-zatvori"
+            type="button"
+            aria-label="Zatvori uvećanu fotografiju"
+            onClick={zatvoriLightbox}
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
+
+          <button
+            className="lightbox-strelica lightbox-lijevo"
+            type="button"
+            aria-label="Prethodna fotografija"
+            onClick={(event) => {
+              event.stopPropagation();
+              prikaziPrethodnu();
+            }}
+          >
+            <i className="bi bi-chevron-left"></i>
+          </button>
+
+          <img
+            src={fotografije[aktivnaFotografija]}
+            alt={`Domagoj Rojko – fotografija ${aktivnaFotografija + 1}`}
+            onClick={(event) => event.stopPropagation()}
+          />
+
+          <button
+            className="lightbox-strelica lightbox-desno"
+            type="button"
+            aria-label="Sljedeća fotografija"
+            onClick={(event) => {
+              event.stopPropagation();
+              prikaziSljedecu();
+            }}
+          >
+            <i className="bi bi-chevron-right"></i>
+          </button>
+
+          <p className="lightbox-broj">
+            {aktivnaFotografija + 1} / {fotografije.length}
+          </p>
+        </div>
+      )}
     </>
   );
 }
