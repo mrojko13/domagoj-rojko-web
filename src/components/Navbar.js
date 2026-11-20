@@ -59,6 +59,11 @@ function Navbar() {
               </button>
 
               <ul className={`emisije-dropdown-izbornik ${emisijeOpen ? "show" : ""}`}>
+              <li>
+                <NavLink to="/emisije" onClick={() => setEmisijeOpen(false)}>
+                    SVE EMISIJE
+                  </NavLink>
+                </li>
 
                 <li>
                   <NavLink to="/emisije/uhvati-ritam" onClick={closeMenu}>
