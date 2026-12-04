@@ -1,5 +1,6 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Helmet } from "react-helmet";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -19,7 +20,7 @@ import Dogadjanja from "./pages/Dogadjanja";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/mrojko">
       <Navbar />
 
       <main>

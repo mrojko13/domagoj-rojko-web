@@ -1,10 +1,19 @@
 
 import { Link } from "react-router-dom";
 import "../styles/home.css";
+import { Helmet } from "react-helmet";
 
 function Home() {
   return (
     <>
+    <Helmet>
+        <title>Domagoj Rojko | Početna</title>
+        <meta
+          name="description"
+          content="Osobni portfolio Domagoja Rojka. Pogledajte moje projekte, vještine i iskustvo."
+        />
+      </Helmet>
+
       {/* UVODNA HERO SEKCIJA */}
       <header className="hero-naslovna">
 
