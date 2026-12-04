@@ -2,11 +2,19 @@
 import "../styles/blog.css";
 
 function Blog() {
-  return (
-    <section className="blog-objave">
-      <div className="container">
+  const [posts, setPosts] = useState([]);
 
-        <div className="blog-naslov-sekcije">
+  useEffect(() => { 
+      fetch("https://front6.edukacija.online/backend/wp-json/wp/v2/posts")
+      .then(res => res.json())
+      .then(data => setPosts(data))
+      .catch(err => console.error(err));
+  }, []);
+
+
+  return (
+  
+      <div className="container">
           <p className="nadnaslov">IZ SVIJETA GLAZBE I MEDIJA</p>
           <h2>Najnovije objave</h2>
           <p>Priče, susreti i zanimljivosti koje vrijedi podijeliti.</p>
