@@ -1,0 +1,96 @@
+
+.blog-single {
+    padding: 65px 0 90px;
+    background-color: #20232B;
+    color: #DCE8F2;
+    min-height: 70vh;
+}
+
+.blog-povratak {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.blog-single-zaglavlje {
+    max-width: 900px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.blog-single-zaglavlje h1 {
+    margin: 15px 0;
+    color: #DCE8F2;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.blog-datum {
+    margin-top: 15px;
+    color: #AAB7C4;
+    font-size: 13px;
+}
+
+.blog-single-slika {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+}
+
+.blog-single-slika img {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+}
+
+.blog-single-sadrzaj {
+    max-width: 800px;
+    margin: 0 auto;
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.blog-single-sadrzaj h2,
+.blog-single-sadrzaj h3 {
+    margin: 35px 0 15px;
+    color: #36B8DC;
+}
+
+.blog-single-sadrzaj p {
+    margin-bottom: 22px;
+}
+
+.blog-single-sadrzaj img {
+    max-width: 100%;
+    height: auto;
+}
+
+.blog-single-sadrzaj a {
+    color: #36B8DC;
+}
+
+.blog-single-dno {
+    max-width: 800px;
+    margin: 45px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid #394451;
+}
+
+@media (max-width: 768px) {
+    .blog-single {
+        padding: 40px 0 60px;
+    }
+
+    .blog-single-zaglavlje h1 {
+        font-size: 30px;
+    }
+
+    .blog-single-sadrzaj {
+        font-size: 16px;
+    }
+}
