@@ -16,6 +16,7 @@ import ZvuciMogaKraja from "./pages/ZvuciMogaKraja";
 import GlazbenaKarta from "./pages/GlazbenaKarta";
 import Galerija from "./pages/Galerija";
 import Blog from "./pages/Blog";
+import BlogSingle from "./pages/BlogSingle";
 import Dogadjanja from "./pages/Dogadjanja";
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
           <Route path="/karta" element={<GlazbenaKarta />} />
           <Route path="/galerija" element={<Galerija />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<BlogSingle />} />
           <Route path="/dogadjanja" element={<Dogadjanja />} />
         </Routes>
       </main>
