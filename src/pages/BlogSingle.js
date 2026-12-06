@@ -6,6 +6,16 @@ import "../styles/blog-single.css";
 const API_URL =
   "https://front6.edukacija.online/backend/wp-json/wp/v2/posts";
 
+const AUTHOR_NAME = "Mateja Rojko";
+
+function normalizeName(name) {
+  return (name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
 function BlogSingle() {
   const { id } = useParams();
   const [post, setPost] = useState(null);
@@ -25,11 +35,19 @@ function BlogSingle() {
         return res.json();
       })
       .then((data) => {
-        if (!data.length) {
+        const matchingPost = data.find((item) => {
+          const authorName = item._embedded?.author?.[0]?.name;
+
+          return (
+            normalizeName(authorName) === normalizeName(AUTHOR_NAME)
+          );
+        });
+
+        if (!matchingPost) {
           throw new Error("Traženi članak nije pronađen.");
         }
 
-        setPost(data[0]);
+        setPost(matchingPost);
         setLoading(false);
       })
       .catch((err) => {
@@ -67,6 +85,7 @@ function BlogSingle() {
     post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
   const terms = post._embedded?.["wp:term"]?.flat() || [];
+
   const category = terms.find(
     (term) => term.taxonomy === "category"
   );
@@ -74,7 +93,6 @@ function BlogSingle() {
   return (
     <article className="blog-single">
       <div className="container">
-
         <Link to="/blog" className="blog-povratak">
           ← POVRATAK NA BLOG
         </Link>
@@ -113,7 +131,6 @@ function BlogSingle() {
             POVRATAK NA SVE OBJAVE
           </Link>
         </div>
-
       </div>
     </article>
   );
