@@ -118,23 +118,32 @@ function Blog() {
           <>
             {/* ISTAKNUTA OBJAVA */}
             <article className="blog-istaknuto">
-              <div className="blog-istaknuto-slika">
-                <img
-                  src={getImage(featuredPost)}
-                  alt={getTitle(featuredPost)}
-                />
-              </div>
+              <Link
+  to={`/blog/${featuredPost.slug}`}
+  className="blog-slika-link"
+>
+  <div className="blog-istaknuto-slika">
+    <img
+      src={getImage(featuredPost)}
+      alt={getTitle(featuredPost)}
+    />
+  </div>
+</Link>
 
               <div className="blog-istaknuto-tekst">
                 <span className="blog-kategorija">
                   {getCategory(featuredPost)}
                 </span>
 
-                <h3
-                  dangerouslySetInnerHTML={{
-                    __html: featuredPost.title.rendered,
-                  }}
-                />
+                <h3>
+  <Link to={`/blog/${featuredPost.slug}`}>
+    <span
+      dangerouslySetInnerHTML={{
+        __html: featuredPost.title.rendered,
+      }}
+    />
+  </Link>
+</h3>
 
                 <div
                   className="blog-izvadak"
@@ -157,21 +166,30 @@ function Blog() {
               <div className="blog-mreza">
                 {otherPosts.map((post) => (
                   <article className="blog-kartica" key={post.id}>
-                    <img
-                      src={getImage(post)}
-                      alt={getTitle(post)}
-                    />
+                    <Link
+  to={`/blog/${post.slug}`}
+  className="blog-slika-link"
+>
+  <img
+    src={getImage(post)}
+    alt={getTitle(post)}
+  />
+</Link>
 
                     <div className="blog-kartica-tekst">
                       <span className="blog-kategorija">
                         {getCategory(post)}
                       </span>
 
-                      <h3
-                        dangerouslySetInnerHTML={{
-                          __html: post.title.rendered,
-                        }}
-                      />
+                      <h3>
+  <Link to={`/blog/${post.slug}`}>
+    <span
+      dangerouslySetInnerHTML={{
+        __html: post.title.rendered,
+      }}
+    />
+  </Link>
+</h3>
 
                       <div
                         className="blog-izvadak"

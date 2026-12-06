@@ -223,7 +223,33 @@
     padding: 25px;
 }
 
+/* KLIKABILNE FOTOGRAFIJE I NASLOVI */
 
+.blog-slika-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.blog-slika-link img {
+    transition: opacity 0.3s ease;
+}
+
+.blog-slika-link:hover img {
+    opacity: 0.85;
+}
+
+.blog-kartica h3 a,
+.blog-istaknuto h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.blog-kartica h3 a:hover,
+.blog-istaknuto h3 a:hover {
+    color: #36B8DC;
+}
 /* =========================================
    PRILAGODBA ZA TABLETE
 ========================================= */
