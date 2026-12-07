@@ -1,6 +1,5 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Helmet } from "react-helmet";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -19,10 +18,28 @@ import Blog from "./pages/Blog";
 import BlogSingle from "./pages/BlogSingle";
 import Dogadjanja from "./pages/Dogadjanja";
 
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter basename="/mrojko">
-      <Navbar />
+  <ScrollToTop />
+  <Navbar />
 
       <main>
         <Routes>
@@ -31,17 +48,23 @@ function App() {
           <Route path="/o-meni" element={<About />} />
           <Route path="/emisije" element={<Shows />} />
 
-          <Route path="/emisije/uhvati-ritam" element={<UhvatiRitam />} />
           <Route
-            path="/emisije/glazbena-ordinacija"
+            path="/emisije/uhvati-ritam-uz-domagoja-rojka"
+            element={<UhvatiRitam />}
+          />
+
+          <Route
+            path="/emisije/glazbena-ordinacija-domagoj-rojko"
             element={<GlazbenaOrdinacija />}
           />
+
           <Route
-            path="/emisije/glazbeni-ringispil"
+            path="/emisije/glazbeni-ringispil-domagoj-rojko"
             element={<GlazbeniRingispil />}
           />
+
           <Route
-            path="/emisije/zvuci-moga-kraja"
+            path="/emisije/zvuci-moga-kraja-radio-banovina-domagoj-rojko"
             element={<ZvuciMogaKraja />}
           />
 
