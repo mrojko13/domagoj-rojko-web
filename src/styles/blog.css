@@ -1,17 +1,16 @@
 
 /* =========================================
-   BLOG – PREGLED OBJAVA
+   BLOG – GLAVNA STRANICA
 ========================================= */
 
 .blog-objave {
-    padding: 65px 0 90px;
+    padding: 75px 0 90px;
     background-color: #20232B;
     color: #DCE8F2;
 }
 
-
 /* =========================================
-   NASLOV SEKCIJE
+   NASLOVI SEKCIJA
 ========================================= */
 
 .blog-naslov-sekcije {
@@ -21,25 +20,27 @@
 
 .blog-naslov-sekcije .nadnaslov {
     margin-bottom: 18px;
-    color: #36B8DC;
+    color: #267FC5;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
 }
 
 .blog-naslov-sekcije h2 {
-    margin-bottom: 15px;
-    color: #36B8DC;
-    font-size: clamp(32px, 4vw, 42px);
+    margin-bottom: 18px;
+    color: #F4F0E8;
+    font-size: clamp(32px, 4vw, 46px);
     font-weight: 800;
+    line-height: 1.2;
 }
 
 .blog-naslov-sekcije p:not(.nadnaslov) {
+    max-width: 750px;
+    margin: 0 auto;
     color: #DCE8F2;
     font-size: 17px;
     line-height: 1.8;
 }
-
 
 /* =========================================
    STATUS – UČITAVANJE I PORUKE
@@ -52,7 +53,6 @@
     font-size: 16px;
 }
 
-
 /* =========================================
    ISTAKNUTA OBJAVA
 ========================================= */
@@ -63,6 +63,7 @@
     margin-bottom: 35px;
     overflow: hidden;
     background-color: #29313D;
+    border: 1px solid #46515E;
 }
 
 .blog-istaknuto-slika {
@@ -85,7 +86,6 @@
     padding: 40px;
 }
 
-
 /* =========================================
    KATEGORIJE
 ========================================= */
@@ -100,7 +100,6 @@
     text-transform: uppercase;
 }
 
-
 /* =========================================
    NASLOVI OBJAVA
 ========================================= */
@@ -109,7 +108,7 @@
 .blog-kartica h3 {
     margin-top: 0;
     margin-bottom: 15px;
-    color: #DCE8F2;
+    color: #F4F0E8;
     font-weight: 800;
     line-height: 1.35;
 }
@@ -126,7 +125,6 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 }
-
 
 /* =========================================
    KRATKI UVODI
@@ -157,9 +155,8 @@
     -webkit-box-orient: vertical;
 }
 
-
 /* =========================================
-   POVEZNICA ZA ČITANJE
+   POVEZNICE ZA ČITANJE
 ========================================= */
 
 .blog-link {
@@ -174,14 +171,13 @@
 }
 
 .blog-link:hover {
-    color: #FFFFFF;
+    color: #F4F0E8;
 }
 
 .blog-kartica-tekst .blog-link {
     margin-top: auto;
     padding-top: 20px;
 }
-
 
 /* =========================================
    MREŽA BLOG OBJAVA
@@ -200,20 +196,25 @@
     height: 100%;
     overflow: hidden;
     background-color: #29313D;
-    transition: transform 0.3s ease;
+    border: 1px solid #46515E;
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .blog-kartica:hover {
     transform: translateY(-5px);
+    border-color: #36B8DC;
 }
 
-.blog-kartica > img {
+.blog-kartica > img,
+.blog-kartica > .blog-slika-link img {
     display: block;
     width: 100%;
     height: 220px;
     flex-shrink: 0;
     object-fit: cover;
 }
+
+/* KARTICA – TEKST */
 
 .blog-kartica-tekst {
     display: flex;
@@ -227,16 +228,18 @@
 
 .blog-slika-link {
     display: block;
+    overflow: hidden;
     text-decoration: none;
     cursor: pointer;
 }
 
 .blog-slika-link img {
-    transition: opacity 0.3s ease;
+    transition: transform 0.4s ease, opacity 0.3s ease;
 }
 
 .blog-slika-link:hover img {
-    opacity: 0.85;
+    transform: scale(1.04);
+    opacity: 0.9;
 }
 
 .blog-kartica h3 a,
@@ -250,6 +253,121 @@
 .blog-istaknuto h3 a:hover {
     color: #36B8DC;
 }
+
+/* =========================================
+   GLAZBENA KARTA HRVATSKE
+   SVIJETLA SEKCIJA
+========================================= */
+
+.blog-posebna-sekcija {
+    position: relative;
+    margin-top: 85px;
+    padding: 75px 45px 80px;
+    background-color: #F4F0E8;
+    color: #20232B;
+}
+
+/* NASLOV GLAZBENE KARTE */
+
+.blog-posebna-sekcija .blog-naslov-sekcije {
+    margin-bottom: 45px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #D5D0C6;
+}
+
+.blog-posebna-sekcija .blog-naslov-sekcije .nadnaslov {
+    color: #267FC5;
+}
+
+.blog-posebna-sekcija .blog-naslov-sekcije h2 {
+    color: #20232B;
+}
+
+.blog-posebna-sekcija .blog-naslov-sekcije p:not(.nadnaslov) {
+    color: #555B65;
+}
+
+/* KARTICE GLAZBENE KARTE */
+
+.blog-posebna-sekcija .blog-kartica {
+    background-color: #FFFFFF;
+    border: 1px solid #E1DDD5;
+}
+
+.blog-posebna-sekcija .blog-kartica h3 {
+    color: #20232B;
+}
+
+.blog-posebna-sekcija .blog-kartica .blog-izvadak {
+    color: #555B65;
+}
+
+.blog-posebna-sekcija .blog-kartica .blog-kategorija {
+    color: #267FC5;
+}
+
+.blog-posebna-sekcija .blog-kartica .blog-link {
+    color: #267FC5;
+}
+
+.blog-posebna-sekcija .blog-kartica .blog-link:hover {
+    color: #36B8DC;
+}
+
+.blog-posebna-sekcija .blog-kartica:hover {
+    border-color: #267FC5;
+}
+
+/* =========================================
+   GLAZBENI KVIZ
+   TAMNA SEKCIJA
+========================================= */
+
+.blog-posebna-sekcija + .blog-posebna-sekcija {
+    margin-top: 0;
+    padding-top: 75px;
+    padding-bottom: 80px;
+    background-color: #20232B;
+    color: #DCE8F2;
+}
+
+/* NASLOV KVIZA */
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-naslov-sekcije {
+    border-bottom-color: #46515E;
+}
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-naslov-sekcije .nadnaslov {
+    color: #36B8DC;
+}
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-naslov-sekcije h2 {
+    color: #F4F0E8;
+}
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-naslov-sekcije p:not(.nadnaslov) {
+    color: #DCE8F2;
+}
+
+/* KARTICE KVIZA */
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-kartica {
+    background-color: #29313D;
+    border-color: #46515E;
+}
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-kartica h3 {
+    color: #F4F0E8;
+}
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-kartica .blog-izvadak {
+    color: #DCE8F2;
+}
+
+.blog-posebna-sekcija + .blog-posebna-sekcija .blog-kartica:hover {
+    border-color: #36B8DC;
+}
+
 /* =========================================
    PRILAGODBA ZA TABLETE
 ========================================= */
@@ -266,8 +384,11 @@
     .blog-istaknuto-tekst {
         padding: 30px;
     }
-}
 
+    .blog-posebna-sekcija {
+        padding: 60px 30px;
+    }
+}
 
 /* =========================================
    PRILAGODBA ZA MOBITELE
@@ -275,11 +396,15 @@
 
 @media (max-width: 768px) {
     .blog-objave {
-        padding: 45px 0 60px;
+        padding: 50px 0 60px;
     }
 
     .blog-naslov-sekcije {
         margin-bottom: 30px;
+    }
+
+    .blog-naslov-sekcije h2 {
+        font-size: 32px;
     }
 
     .blog-istaknuto {
@@ -300,11 +425,27 @@
         gap: 20px;
     }
 
-    .blog-kartica > img {
+    .blog-kartica > img,
+    .blog-kartica > .blog-slika-link img {
         height: 220px;
     }
 
     .blog-kartica-tekst {
         padding: 22px;
+    }
+
+    .blog-posebna-sekcija {
+        margin-top: 55px;
+        padding: 50px 20px;
+    }
+
+    .blog-posebna-sekcija .blog-naslov-sekcije {
+        margin-bottom: 30px;
+        padding-bottom: 22px;
+    }
+
+    .blog-posebna-sekcija + .blog-posebna-sekcija {
+        padding-top: 50px;
+        padding-bottom: 55px;
     }
 }

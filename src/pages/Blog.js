@@ -8,12 +8,92 @@ const API_URL =
 
 const AUTHOR_NAME = "Mateja Rojko";
 
+const MAP_CATEGORY_SLUG = "glazbena-karta-hrvatske";
+const QUIZ_CATEGORY_SLUG = "glazbeni-kviz";
+
 function normalizeName(name) {
   return (name || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .toLowerCase();
+}
+
+function getCategories(post) {
+  const terms = post._embedded?.["wp:term"]?.flat() || [];
+
+  return terms.filter((term) => term.taxonomy === "category");
+}
+
+function hasCategory(post, slug) {
+  return getCategories(post).some(
+    (category) => category.slug === slug
+  );
+}
+
+function getCategory(post) {
+  return getCategories(post)[0]?.name || "Glazba";
+}
+
+function getImage(post) {
+  return (
+    post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+    "/slike/galerija1.jpg"
+  );
+}
+
+function getTitle(post) {
+  return post.title?.rendered?.replace(/<[^>]*>/g, "") || "Bez naslova";
+}
+
+function BlogCards({ posts }) {
+  return (
+    <div className="blog-mreza">
+      {posts.map((post) => (
+        <article className="blog-kartica" key={post.id}>
+          <Link
+            to={`/blog/${post.slug}`}
+            className="blog-slika-link"
+          >
+            <img
+              src={getImage(post)}
+              alt={getTitle(post)}
+            />
+          </Link>
+
+          <div className="blog-kartica-tekst">
+            <span className="blog-kategorija">
+              {getCategory(post)}
+            </span>
+
+            <h3>
+              <Link to={`/blog/${post.slug}`}>
+                <span
+                  dangerouslySetInnerHTML={{
+                    __html: post.title.rendered,
+                  }}
+                />
+              </Link>
+            </h3>
+
+            <div
+              className="blog-izvadak"
+              dangerouslySetInnerHTML={{
+                __html: post.excerpt?.rendered || "",
+              }}
+            />
+
+            <Link
+              to={`/blog/${post.slug}`}
+              className="blog-link"
+            >
+              PROČITAJ VIŠE
+            </Link>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
 }
 
 function Blog() {
@@ -27,6 +107,7 @@ function Blog() {
         if (!res.ok) {
           throw new Error("Objave trenutačno nisu dostupne.");
         }
+
         return res.json();
       })
       .then((data) => {
@@ -50,30 +131,6 @@ function Blog() {
       });
   }, []);
 
-  const getCategory = (post) => {
-    const terms = post._embedded?.["wp:term"]?.flat() || [];
-    const category = terms.find(
-      (term) => term.taxonomy === "category"
-    );
-
-    return category?.name || "Glazba";
-  };
-
-  const getImage = (post) => {
-    return (
-      post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-      "/slike/galerija1.jpg"
-    );
-  };
-
-  const getTitle = (post) => {
-    return post.title?.rendered?.replace(/<[^>]*>/g, "") || "Bez naslova";
-  };
-
-  const formatDate = (date) => {
-    return new Date(date).toLocaleDateString("hr-HR");
-  };
-
   if (loading) {
     return (
       <section className="blog-objave">
@@ -94,12 +151,30 @@ function Blog() {
     );
   }
 
-  const featuredPost = posts[0];
-  const otherPosts = posts.slice(1);
+  // Članci razvrstani prema WordPress kategorijama
+  const mapPosts = posts.filter((post) =>
+    hasCategory(post, MAP_CATEGORY_SLUG)
+  );
+
+  const quizPosts = posts.filter((post) =>
+    hasCategory(post, QUIZ_CATEGORY_SLUG)
+  );
+
+  // Redovni blog ne prikazuje članke karte i kviza
+  const regularPosts = posts.filter(
+    (post) =>
+      !hasCategory(post, MAP_CATEGORY_SLUG) &&
+      !hasCategory(post, QUIZ_CATEGORY_SLUG)
+  );
+
+  const featuredPost = regularPosts[0];
+  const otherPosts = regularPosts.slice(1);
 
   return (
     <section className="blog-objave">
       <div className="container">
+
+        {/* PRVA CJELINA – REDOVNI BLOG */}
         <div className="blog-naslov-sekcije">
           <p className="nadnaslov">IZ SVIJETA GLAZBE I MEDIJA</p>
 
@@ -110,25 +185,25 @@ function Blog() {
           </p>
         </div>
 
-        {posts.length === 0 ? (
+        {regularPosts.length === 0 ? (
           <p className="blog-status">
-            Trenutačno nema objavljenih članaka autorice Mateje Rojko.
+            Trenutačno nema objavljenih članaka.
           </p>
         ) : (
           <>
             {/* ISTAKNUTA OBJAVA */}
             <article className="blog-istaknuto">
               <Link
-  to={`/blog/${featuredPost.slug}`}
-  className="blog-slika-link"
->
-  <div className="blog-istaknuto-slika">
-    <img
-      src={getImage(featuredPost)}
-      alt={getTitle(featuredPost)}
-    />
-  </div>
-</Link>
+                to={`/blog/${featuredPost.slug}`}
+                className="blog-slika-link"
+              >
+                <div className="blog-istaknuto-slika">
+                  <img
+                    src={getImage(featuredPost)}
+                    alt={getTitle(featuredPost)}
+                  />
+                </div>
+              </Link>
 
               <div className="blog-istaknuto-tekst">
                 <span className="blog-kategorija">
@@ -136,14 +211,14 @@ function Blog() {
                 </span>
 
                 <h3>
-  <Link to={`/blog/${featuredPost.slug}`}>
-    <span
-      dangerouslySetInnerHTML={{
-        __html: featuredPost.title.rendered,
-      }}
-    />
-  </Link>
-</h3>
+                  <Link to={`/blog/${featuredPost.slug}`}>
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: featuredPost.title.rendered,
+                      }}
+                    />
+                  </Link>
+                </h3>
 
                 <div
                   className="blog-izvadak"
@@ -161,57 +236,59 @@ function Blog() {
               </div>
             </article>
 
-            {/* OSTALE OBJAVE */}
+            {/* OSTALE BLOG OBJAVE */}
             {otherPosts.length > 0 && (
-              <div className="blog-mreza">
-                {otherPosts.map((post) => (
-                  <article className="blog-kartica" key={post.id}>
-                    <Link
-  to={`/blog/${post.slug}`}
-  className="blog-slika-link"
->
-  <img
-    src={getImage(post)}
-    alt={getTitle(post)}
-  />
-</Link>
-
-                    <div className="blog-kartica-tekst">
-                      <span className="blog-kategorija">
-                        {getCategory(post)}
-                      </span>
-
-                      <h3>
-  <Link to={`/blog/${post.slug}`}>
-    <span
-      dangerouslySetInnerHTML={{
-        __html: post.title.rendered,
-      }}
-    />
-  </Link>
-</h3>
-
-                      <div
-                        className="blog-izvadak"
-                        dangerouslySetInnerHTML={{
-                          __html: post.excerpt?.rendered || "",
-                        }}
-                      />
-
-
-                      <Link
-                        to={`/blog/${post.slug}`}
-                        className="blog-link"
-                      >
-                        PROČITAJ VIŠE
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <BlogCards posts={otherPosts} />
             )}
           </>
         )}
+
+        {/* DRUGA CJELINA – GLAZBENA KARTA HRVATSKE */}
+        <div className="blog-posebna-sekcija">
+          <div className="blog-naslov-sekcije">
+            <p className="nadnaslov">GLAZBENA BAŠTINA</p>
+
+            <h2>Glazbena karta Hrvatske</h2>
+
+            <p>
+              Upoznajte glazbenu tradiciju hrvatskih krajeva,
+              njihove instrumente, pjesme i običaje.
+            </p>
+          </div>
+
+          {mapPosts.length > 0 ? (
+            <BlogCards posts={mapPosts} />
+          ) : (
+            <p className="blog-status">
+              Regionalni članci trenutačno nisu dostupni.
+            </p>
+          )}
+        </div>
+
+        {/* TREĆA CJELINA – GLAZBENI KVIZ */}
+        <div className="blog-posebna-sekcija">
+          <div className="blog-naslov-sekcije">
+            <p className="nadnaslov">UČI I PROVJERI ZNANJE</p>
+
+            <h2>Glazbeni kviz</h2>
+
+            <p>
+              Koliko poznajete glazbu, njezinu povijest,
+              instrumente i zanimljivosti? Otkrijte kroz
+              edukativne tekstove i glazbeni kviz.
+            </p>
+          </div>
+
+          {quizPosts.length > 0 ? (
+            <BlogCards posts={quizPosts} />
+          ) : (
+            <p className="blog-status">
+              Uskoro donosimo zanimljive glazbene teme,
+              pitanja i izazove za sve ljubitelje glazbe.
+            </p>
+          )}
+        </div>
+
       </div>
     </section>
   );
