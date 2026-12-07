@@ -83,26 +83,63 @@
     text-align: center;
 }
 
-.opis-podrucja h2,
-.opis-podrucja h4 {
+.opis-podrucja h2 {
+    margin-bottom: 18px;
     color: #36B8DC;
+    font-size: 26px;
     font-weight: 800;
     text-align: center;
 }
 
-.opis-podrucja h2 {
-    margin-bottom: 18px;
-    font-size: 26px;
-}
-
+.opis-podrucja h3,
 .opis-podrucja h4 {
     margin-top: 22px;
     margin-bottom: 8px;
+    color: #36B8DC;
     font-size: 17px;
+    font-weight: 800;
     line-height: 1.4;
+    text-align: center;
 }
 
 .opis-podrucja p {
+    color: #DCE8F2;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* FOTOGRAFIJA REGIJE */
+.regionalna-fotografija {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 12px 0 18px;
+}
+
+/* SADRŽAJ PREUZET IZ WORDPRESSA */
+.regionalni-sadrzaj {
+    text-align: left;
+}
+
+.regionalni-sadrzaj h2 {
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: #36B8DC;
+    font-size: 19px;
+}
+
+.regionalni-sadrzaj h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #36B8DC;
+    font-size: 17px;
+}
+
+.regionalni-sadrzaj p {
+    margin-bottom: 12px;
     color: #DCE8F2;
     font-size: 15px;
     line-height: 1.8;

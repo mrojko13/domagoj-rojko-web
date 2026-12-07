@@ -1,6 +1,11 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../styles/glazbena-karta.css";
+
+const API_URL =
+  "https://front6.edukacija.online/backend/wp-json/wp/v2";
+
+const kategorijaSlug = "glazbena-karta-hrvatske";
 
 const regije = [
   { id: "sredisnja", naziv: "Središnja Hrvatska" },
@@ -12,8 +17,92 @@ const regije = [
   { id: "dalmacija", naziv: "Dalmacija" },
 ];
 
+function prepoznajRegiju(post) {
+  const slug = (post.slug || "").toLowerCase();
+
+  const naslov = (post.title?.rendered || "")
+    .replace(/<[^>]*>/g, "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  if (slug.includes("sredisnja") || naslov.includes("sredisnja hrvatska"))
+    return "sredisnja";
+
+  if (slug.includes("slavonija") || naslov.includes("slavonija"))
+    return "slavonija";
+
+  if (slug.includes("medimurje") || naslov.includes("medimurje"))
+    return "medimurje";
+
+  if (slug.includes("zagorje") || naslov.includes("zagorje"))
+    return "zagorje";
+
+  if (slug.includes("lika") || naslov.includes("lika"))
+    return "lika";
+
+  if (slug.includes("istra") || naslov.includes("istra"))
+    return "istra";
+
+  if (slug.includes("dalmacija") || naslov.includes("dalmacija"))
+    return "dalmacija";
+
+  return null;
+}
+
 function GlazbenaKarta() {
   const [aktivnaRegija, setAktivnaRegija] = useState(null);
+  const [objave, setObjave] = useState([]);
+  const [ucitavanje, setUcitavanje] = useState(true);
+  const [greska, setGreska] = useState("");
+
+  useEffect(() => {
+    async function dohvatiObjave() {
+      try {
+        setUcitavanje(true);
+        setGreska("");
+
+        // Pronalazimo WordPress kategoriju
+        const kategorijeResponse = await fetch(
+          `${API_URL}/categories?slug=${kategorijaSlug}`
+        );
+
+        if (!kategorijeResponse.ok) {
+          throw new Error("Nije moguće dohvatiti WordPress kategoriju.");
+        }
+
+        const kategorije = await kategorijeResponse.json();
+
+        if (!kategorije.length) {
+          throw new Error(
+            "Kategorija Glazbena karta Hrvatske nije pronađena."
+          );
+        }
+
+        const kategorijaId = kategorije[0].id;
+
+        // Dohvaćamo objave iz te kategorije, zajedno s fotografijama
+        const objaveResponse = await fetch(
+          `${API_URL}/posts?categories=${kategorijaId}&_embed&per_page=100`
+        );
+
+        if (!objaveResponse.ok) {
+          throw new Error("Nije moguće dohvatiti regionalne objave.");
+        }
+
+        const podaci = await objaveResponse.json();
+
+        setObjave(podaci);
+      } catch (error) {
+        console.error("Greška pri dohvaćanju Glazbene karte:", error);
+        setGreska(error.message);
+      } finally {
+        setUcitavanje(false);
+      }
+    }
+
+    dohvatiObjave();
+  }, []);
 
   function odaberiRegiju(id) {
     setAktivnaRegija((trenutnaRegija) =>
@@ -25,22 +114,46 @@ function GlazbenaKarta() {
     (regija) => regija.id === aktivnaRegija
   );
 
+  const objavaRegije = objave.find(
+    (post) => prepoznajRegiju(post) === aktivnaRegija
+  );
+
+  const fotografija =
+    objavaRegije?._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+
+  const altFotografije =
+    objavaRegije?._embedded?.["wp:featuredmedia"]?.[0]?.alt_text ||
+    odabranaRegija?.naziv ||
+    "";
+
+  const naslovObjave = objavaRegije?.title?.rendered || "";
+
+  // Uklanjamo ponovljeni glavni naslov iz sadržaja objave
+  const sadrzajObjave = objavaRegije?.content?.rendered
+    ? objavaRegije.content.rendered.replace(
+        /<h1\b[^>]*>[\s\S]*?<\/h1>/i,
+        ""
+      )
+    : "";
+
   return (
     <>
       <header className="glazbena-hrvatska-uvod">
         <div className="container">
           <p className="nadnaslov">ISTRAŽI GLAZBENU TRADICIJU</p>
           <h1>Glazbena karta Hrvatska</h1>
-          <p>Odaberi područje na karti ili u popisu i saznaj više o njegovoj glazbenoj baštini i instrumentima.
+          <p>
+            Odaberi područje na karti ili u popisu i saznaj više o
+            njegovoj glazbenoj baštini i instrumentima.
           </p>
         </div>
       </header>
 
       <section className="karta-hrvatske">
         <div className="container">
-
           <div className="row g-4 align-items-start">
-            {/* LIJEVI PANEL S OPISOM */}
+
+            {/* LIJEVI PANEL S WORDPRESS SADRŽAJEM */}
             <div className="col-lg-3">
               <div
                 id="opisPodrucja"
@@ -48,50 +161,54 @@ function GlazbenaKarta() {
                   odabranaRegija ? "vidljivo" : ""
                 }`}
               >
-                {odabranaRegija ? (
+                {ucitavanje ? (
                   <>
                     <p className="nadnaslov">GLAZBENA BAŠTINA</p>
-                    <h2>{odabranaRegija.naziv}</h2>
-
-                    <div className="opis-stavka">
-                      <h3>Glazbena tradicija</h3>
-                      <p>
-                        Ovdje ćemo predstaviti glazbenu tradiciju
-                        područja {odabranaRegija.naziv}.
-                      </p>
-                    </div>
-
-                    <div className="opis-stavka">
-                      <h3>Instrumenti</h3>
-                      <p>
-                        Ovdje ćemo predstaviti instrumente ovog
-                        područja.
-                      </p>
-                    </div>
-
-                    <div className="opis-stavka">
-                      <h3>Pjesme</h3>
-                      <p>
-                        Ovdje ćemo predstaviti odabrane pjesme
-                        ovog područja.
-                      </p>
-                    </div>
-
-                    <div className="opis-stavka">
-                      <h3>Običaji</h3>
-                      <p>
-                        Ovdje ćemo predstaviti glazbene običaje
-                        ovog područja.
-                      </p>
-                    </div>
-
-                    <div className="opis-stavka">
-                      <h3>Povezani sadržaji</h3>
-                      <p>
-                        Emisije i članci bit će naknadno povezani.
-                      </p>
-                    </div>
+                    <h2>Učitavanje...</h2>
+                    <p>Dohvaćamo sadržaj iz WordPressa.</p>
                   </>
+                ) : greska ? (
+                  <>
+                    <p className="nadnaslov">GLAZBENA BAŠTINA</p>
+                    <h2>Trenutačno nedostupno</h2>
+                    <p>{greska}</p>
+                  </>
+                ) : odabranaRegija ? (
+                  objavaRegije ? (
+                    <>
+                      <p className="nadnaslov">GLAZBENA BAŠTINA</p>
+
+                      <h2
+                        dangerouslySetInnerHTML={{
+                          __html: naslovObjave,
+                        }}
+                      />
+
+                      {fotografija && (
+                        <img
+                          src={fotografija}
+                          alt={altFotografije}
+                          className="regionalna-fotografija"
+                        />
+                      )}
+
+                      <div
+                        className="regionalni-sadrzaj"
+                        dangerouslySetInnerHTML={{
+                          __html: sadrzajObjave,
+                        }}
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <p className="nadnaslov">GLAZBENA BAŠTINA</p>
+                      <h2>{odabranaRegija.naziv}</h2>
+                      <p>
+                        Sadržaj za ovo područje još nije pronađen
+                        u WordPressu.
+                      </p>
+                    </>
+                  )
                 ) : (
                   <>
                     <p className="nadnaslov">GLAZBENA BAŠTINA</p>
@@ -108,7 +225,6 @@ function GlazbenaKarta() {
             {/* SREDIŠNJA SVG KARTA */}
             <div className="col-lg-6">
               <div className="karta-velika-okvir">
-
                 <svg
                   id="glazbenaKarta"
                   className="glazbena-svg"
@@ -237,6 +353,7 @@ function GlazbenaKarta() {
                 ))}
               </div>
             </div>
+
           </div>
         </div>
       </section>
