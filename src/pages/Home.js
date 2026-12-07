@@ -1,168 +1,393 @@
 
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "../styles/home.css";
 import { Helmet } from "react-helmet";
+import "../styles/home.css";
+
+const API_URL =
+  "https://front6.edukacija.online/backend/wp-json/wp/v2";
+
+const HERO_SLIKA =
+  "https://front6.edukacija.online/backend/wp-content/uploads/2026/12/domagoj-naslovna2.png";
 
 function Home() {
+  const [emisije, setEmisije] = useState([]);
+  const [clanci, setClanci] = useState([]);
+
+  const [ucitavanjeEmisija, setUcitavanjeEmisija] = useState(true);
+  const [ucitavanjeClanka, setUcitavanjeClanka] = useState(true);
+
+  const [greskaEmisije, setGreskaEmisije] = useState(false);
+  const [greskaClanci, setGreskaClanci] = useState(false);
+
+  useEffect(() => {
+    // DOHVAT AKTIVNIH EMISIJA
+
+    fetch(`${API_URL}/emisija?_embed&per_page=100`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Greška pri dohvaćanju emisija.");
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        const aktivneEmisije = data
+          .filter(
+            (emisija) =>
+              emisija.acf?.emisija_aktivna !== false &&
+              emisija.acf?.emisija_aktivna !== 0 &&
+              emisija.acf?.emisija_aktivna !== "0"
+          )
+          .sort((a, b) => {
+            const redoslijedA =
+              Number(a.acf?.redoslijed_prikaza) || 999;
+
+            const redoslijedB =
+              Number(b.acf?.redoslijed_prikaza) || 999;
+
+            return redoslijedA - redoslijedB;
+          });
+
+        setEmisije(aktivneEmisije);
+        setUcitavanjeEmisija(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setGreskaEmisije(true);
+        setUcitavanjeEmisija(false);
+      });
+
+    // DOHVAT KATEGORIJE GLAZBENA EDUKACIJA
+
+    fetch(`${API_URL}/categories?slug=glazbena-edukacija`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Greška pri dohvaćanju kategorije.");
+        }
+
+        return response.json();
+      })
+      .then((kategorije) => {
+        if (!kategorije.length) {
+          throw new Error(
+            "Kategorija Glazbena edukacija nije pronađena."
+          );
+        }
+
+        const kategorijaId = kategorije[0].id;
+
+        return fetch(
+          `${API_URL}/posts?_embed&per_page=3&orderby=date&order=desc&categories=${kategorijaId}`
+        );
+      })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Greška pri dohvaćanju članaka.");
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        setClanci(data);
+        setUcitavanjeClanka(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setGreskaClanci(true);
+        setUcitavanjeClanka(false);
+      });
+  }, []);
+
   return (
-    <>
-    <Helmet>
+    <main className="home">
+
+      <Helmet>
         <title>Domagoj Rojko | Početna</title>
         <meta
           name="description"
-          content="Osobni portfolio Domagoja Rojka. Pogledajte moje projekte, vještine i iskustvo."
+          content="Osobni portfolio Domagoja Rojka. Pogledajte moje projekte, emisije i glazbene sadržaje."
         />
       </Helmet>
 
-      {/* UVODNA HERO SEKCIJA */}
+      {/* HERO SEKCIJA */}
+
       <header className="hero-naslovna">
+
+        <div className="hero-slika">
+          <img
+            src={HERO_SLIKA}
+            alt="Domagoj Rojko"
+            fetchPriority="high"
+          />
+        </div>
 
         <div className="hero-sadrzaj">
           <h1>Domagoj Rojko</h1>
 
-          <p className="hero-podnaslov">
+          <p>
             Televizijski i radijski voditelj
             <br />
             tradicionalne, narodne i zabavne glazbe.
           </p>
 
-          <a href="/o-meni" className="hero-gumb">
+          <Link to="/o-meni" className="hero-gumb">
             Upoznajmo se
-          </a>
-        </div>
-
-        <div className="hero-fotografija">
-          <img
-            src="/slike/domagoj-naslovna.jpg"
-            alt="Domagoj Rojko"
-          />
+          </Link>
         </div>
 
       </header>
 
-        {/* SEKCIJA DOBRODOŠLICE */}
-        
-<section className="dobrodoslica">
-  <div className="container">
-    <p className="hero-nadnaslov">DOBRO DOŠLI</p>
+      {/* DOBRODOŠLICA */}
 
-    <h2>
-      Glazba koja <span>povezuje ljude.</span>
-    </h2>
+      <section className="pocetna-uvod">
+        <div className="container">
+          <p className="nadnaslov">DOBRO DOŠLI</p>
 
-    <p className="dobrodoslica-tekst">
-      Dobro došli na službenu stranicu Domagoja Rojka.
-      Ovdje možete upoznati moj rad, televizijske i radijske
-      emisije, glazbene priče, događanja i ljude koji čuvaju
-      bogatstvo hrvatske glazbene tradicije.
-    </p>
-  </div>
-</section>
+          <h2>
+            Glazba koja <span>povezuje ljude.</span>
+          </h2>
 
-{/* SEKCIJA EMISIJA */}
-<section className="emisije-naslovnica">
-  <div className="container">
-    <p className="emisije-nadnaslov">MOJ RAD</p>
-
-    <h2>Emisije koje povezujemo glazbom</h2>
-
-    <div className="emisije-grid">
-      <article className="emisija-kartica">
-        <img src="/slike/uhvati-ritam.jpg" alt="Uhvati ritam" />
-        <div className="emisija-info">
-          <h3>Uhvati ritam</h3>
-          <a href="/emisije/uhvati-ritam">Saznaj više</a>
-        </div>
-      </article>
-
-      <article className="emisija-kartica">
-        <img src="/slike/glazbena-ordinacija.jpg" alt="Glazbena Ordinacija" />
-        <div className="emisija-info">
-          <h3>Glazbena Ordinacija</h3>
-          <a href="/emisije/glazbena-ordinacija">Saznaj više</a>
-        </div>
-      </article>
-
-      <article className="emisija-kartica">
-        <img src="/slike/glazbeni-ringispil.jpg" alt="Glazbeni ringišpil" />
-        <div className="emisija-info">
-          <h3>Glazbeni ringišpil</h3>
-          <a href="/emisije/glazbeni-ringispil">Saznaj više</a>
-        </div>
-      </article>
-
-      <article className="emisija-kartica">
-        <img src="/slike/zvuci-moga-kraja.jpg" alt="Zvuci moga kraja" />
-        <div className="emisija-info">
-          <h3>Zvuci moga kraja</h3>
-          <a href="/emisije/zvuci-moga-kraja">Saznaj više</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-{/* SEKCIJA NOVOSTI */}
-<section className="novosti-naslovnica">
-  <div className="container">
-    <p className="novosti-nadnaslov">OSTANIMO POVEZANI</p>
-
-    <h2>Novosti i događanja</h2>
-
-    <p className="novosti-opis">
-      Pratite aktualnosti, glazbene susrete i događanja
-      koja donose nove priče iz svijeta glazbe.
-    </p>
-
-    <div className="novosti-sadrzaj">
-      <div className="novosti-glavna">
-        <div className="novosti-slika">
-          <img
-            src="/slike/domagoj-naslovna.jpg"
-            alt="Domagoj Rojko na glazbenom događanju"
-          />
-        </div>
-
-        <div className="novosti-tekst">
-          <span>AKTUALNOSTI</span>
-          <h3>Glazba koja okuplja i povezuje</h3>
           <p>
-            Upoznajte novosti, nastupe i događanja
-            iz svijeta tradicionalne i zabavne glazbe.
+            Dobro došli na službenu stranicu Domagoja Rojka.
+            Ovdje možete upoznati moj rad, televizijske i radijske
+            emisije, glazbene priče, događanja i ljude koji čuvaju
+            bogatstvo hrvatske glazbene tradicije.
           </p>
-          <a href="/blog">Pročitaj više</a>
         </div>
-      </div>
+      </section>
 
-      <div className="novosti-desna">
-        <h3>Pratite moj rad</h3>
-        <p>
-          Otkrijte nove emisije, zanimljive susrete
-          i nadolazeća događanja.
-        </p>
-        <a href="/dogadjanja">Sva događanja</a>
-      </div>
-    </div>
-  </div>
-</section>
+      {/* EMISIJE */}
 
-{/* KONTAKTNA FORMA */}
-<section className="kontakt-poziv">
-  <div className="container">
-    <p>IMATE PITANJE ILI PRIJEDLOG?</p>
+      <section className="emisije-sekcija">
+        <div className="container">
 
-    <h2>
-      Povežimo se kroz
-      <span> glazbu i priče.</span>
-    </h2>
+          <div className="emisije-uvod">
+            <p className="nadnaslov">MOJ RAD</p>
 
-    <Link to="/kontakt" className="kontakt-gumb">
-  Kontaktirajte me
-</Link>
-  </div>
-</section>
+            <h2>Emisije koje povezujemo glazbom</h2>
 
-    </>
+            <p>
+              Upoznajte emisije u kojima predstavljam glazbu,
+              zanimljive goste i priče koje povezuju ljude.
+            </p>
+          </div>
+
+          {ucitavanjeEmisija && (
+            <p className="emisije-status">
+              Učitavanje emisija...
+            </p>
+          )}
+
+          {greskaEmisije && (
+            <p className="emisije-status">
+              Trenutačno nije moguće učitati emisije.
+            </p>
+          )}
+
+          {!ucitavanjeEmisija &&
+            !greskaEmisije &&
+            emisije.length === 0 && (
+              <p className="emisije-status">
+                Trenutačno nema objavljenih emisija.
+              </p>
+            )}
+
+          <div className="emisije-grid">
+            {emisije.map((emisija) => {
+              const naslov =
+                emisija.title?.rendered || "Emisija";
+
+              const opis =
+                emisija.acf?.kratki_opis ||
+                emisija.excerpt?.rendered?.replace(/<[^>]*>/g, "") ||
+                "";
+
+              const medij =
+                emisija.acf?.naziv_medija || "Glazbena emisija";
+
+              const fotografija =
+                emisija._embedded?.["wp:featuredmedia"]?.[0];
+
+              const slika =
+                fotografija?.media_details?.sizes?.medium_large?.source_url ||
+                fotografija?.source_url;
+
+              const altTekst =
+                fotografija?.alt_text || naslov;
+
+              const poveznica = `/emisije/${emisija.slug}`;
+
+              return (
+                <article
+                  className="emisija-kartica"
+                  key={emisija.id}
+                >
+                  <div className="emisija-zaglavlje">
+                    <span className="emisija-medij">
+                      {medij}
+                    </span>
+
+                    <h3>{naslov}</h3>
+                  </div>
+
+                  <Link
+                    to={poveznica}
+                    className="emisija-slika-link"
+                    aria-label={`Saznaj više o emisiji ${naslov}`}
+                  >
+                    {slika ? (
+                      <img src={slika} alt={altTekst} />
+                    ) : (
+                      <div className="emisija-bez-slike">
+                        Fotografija uskoro
+                      </div>
+                    )}
+                  </Link>
+
+                  <div className="emisija-info">
+                    {opis && <p>{opis}</p>}
+
+                    <Link to={poveznica}>
+                      SAZNAJ VIŠE
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+        </div>
+      </section>
+
+      {/* GLAZBENA EDUKACIJA */}
+
+      <section className="blog-sekcija">
+        <div className="container">
+
+          <div className="blog-uvod">
+            <p className="nadnaslov">
+              ZANIMLJIVOSTI I EDUKACIJA
+            </p>
+
+            <h2>Glazbena edukacija</h2>
+
+            <p>
+              Upoznajte zanimljive priče, činjenice i manje poznate
+              detalje iz svijeta glazbe i hrvatske glazbene tradicije.
+            </p>
+          </div>
+
+          {ucitavanjeClanka && (
+            <p className="blog-status">
+              Učitavanje članaka...
+            </p>
+          )}
+
+          {greskaClanci && (
+            <p className="blog-status">
+              Trenutačno nije moguće učitati članke iz glazbene edukacije.
+            </p>
+          )}
+
+          {!ucitavanjeClanka &&
+            !greskaClanci &&
+            clanci.length === 0 && (
+              <p className="blog-status">
+                Trenutačno nema objavljenih članaka u kategoriji Glazbena edukacija.
+              </p>
+            )}
+
+          <div className="blog-grid">
+            {clanci.map((clanak) => {
+              const naslov =
+                clanak.title?.rendered || "Blog članak";
+
+              const opis =
+                clanak.excerpt?.rendered
+                  ?.replace(/<[^>]*>/g, "")
+                  .trim() || "";
+
+              const fotografija =
+                clanak._embedded?.["wp:featuredmedia"]?.[0];
+
+              const slika =
+                fotografija?.media_details?.sizes?.medium_large?.source_url ||
+                fotografija?.source_url;
+
+              const altTekst =
+                fotografija?.alt_text || naslov;
+
+              const poveznica = `/blog/${clanak.slug}`;
+
+              return (
+                <article
+                  className="blog-kartica"
+                  key={clanak.id}
+                >
+                  <Link
+                    to={poveznica}
+                    className="blog-slika-link"
+                    aria-label={`Pročitaj članak: ${naslov}`}
+                  >
+                    {slika ? (
+                      <img src={slika} alt={altTekst} />
+                    ) : (
+                      <div className="blog-bez-slike">
+                        Fotografija uskoro
+                      </div>
+                    )}
+                  </Link>
+
+                  <div className="blog-info">
+                    <Link
+                      to={poveznica}
+                      className="blog-tekst-link"
+                    >
+                      <h3>{naslov}</h3>
+
+                      {opis && <p>{opis}</p>}
+                    </Link>
+
+                    <Link
+                      to={poveznica}
+                      className="blog-cta"
+                    >
+                      PROČITAJ VIŠE
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="blog-sve">
+            <Link to="/blog">SVI ČLANCI</Link>
+          </div>
+
+        </div>
+      </section>
+
+      {/* KONTAKT */}
+
+      <section className="kontakt-poziv">
+        <div className="container">
+          <p className="nadnaslov">
+            IMATE PITANJE, PRIJEDLOG ILI GLAZBENU ŽELJU?
+          </p>
+
+          <h2>
+            Povežimo se kroz
+            <span> glazbu i priče.</span>
+          </h2>
+
+          <Link to="/kontakt" className="kontakt-gumb">
+            Kontaktirajte me
+          </Link>
+        </div>
+      </section>
+
+    </main>
   );
 }
 
