@@ -41,6 +41,7 @@ function Home() {
               Number(a.acf?.redoslijed_prikaza) || 999;
             const redoslijedB =
               Number(b.acf?.redoslijed_prikaza) || 999;
+
             return redoslijedA - redoslijedB;
           });
 
@@ -96,12 +97,11 @@ function Home() {
         <title>Domagoj Rojko | Početna</title>
         <meta
           name="description"
-          content="Službena stranica Domagoja Rojka. Glazba, ljudi i priče kroz televizijske i radijske emisije."
+          content="Službena stranica Domagoja Rojka. Televizijske i radijske emisije, glazba i zanimljivi susreti."
         />
       </Helmet>
 
       {/* HERO SEKCIJA */}
-
       <header className="hero-naslovna">
         <div className="hero-slika">
           <img
@@ -112,61 +112,37 @@ function Home() {
         </div>
 
         <div className="hero-sadrzaj">
-          <p className="nadnaslov">
-            DOBRO DOŠLI NA MOJU STRANICU
-          </p>
-
           <h1>Domagoj Rojko</h1>
-
           <h2>Glazba, ljudi i priče koje ostaju.</h2>
 
           <p className="hero-opis">
-            Kroz televiziju i radio donosim priče o tradicionalnoj,
-            narodnoj i zabavnoj glazbi. Susreti s izvođačima,
-            razgovori s gostima i ljubav prema glazbi ono su što
-            pokreće moj rad i svaku novu emisiju.
+            Moj profesionalni put obilježili su susreti s ljudima,
+            rad pred kamerama i mikrofonom te želja da zanimljive
+            priče približim publici.
           </p>
-
-          <Link to="/emisije" className="hero-gumb">
-            Upoznajte moje emisije
-          </Link>
         </div>
       </header>
 
-      {/* DOBRODOŠLICA */}
-
+      {/* UVOD U EMISIJE */}
       <section className="pocetna-uvod">
         <div className="container">
-          <p className="nadnaslov">DOBRO DOŠLI</p>
+       
 
           <h2>
-            Glazba koja <span>povezuje ljude.</span>
+            Upoznajte <span>moj rad</span>
           </h2>
 
           <p>
-            Dobro došli na službenu stranicu Domagoja Rojka.
-            Ovdje možete upoznati moj rad, televizijske i radijske
-            emisije, glazbene priče, događanja i ljude koji čuvaju
-            bogatstvo hrvatske glazbene tradicije.
+            Od glazbenih nastupa i razgovora s izvođačima do
+            zanimljivih tema i susreta s gostima, svaka emisija
+            donosi drukčiji sadržaj i novu perspektivu.
           </p>
         </div>
       </section>
 
       {/* EMISIJE */}
-
       <section className="emisije-sekcija">
         <div className="container">
-          <div className="emisije-uvod">
-            <p className="nadnaslov">MOJ RAD</p>
-
-            <h2>Emisije koje povezujemo glazbom</h2>
-
-            <p>
-              Upoznajte emisije u kojima predstavljam glazbu,
-              zanimljive goste i priče koje povezuju ljude.
-            </p>
-          </div>
-
           {ucitavanjeEmisija && (
             <p className="emisije-status">
               Učitavanje emisija...
@@ -252,7 +228,6 @@ function Home() {
       </section>
 
       {/* GLAZBENA EDUKACIJA */}
-
       <section className="blog-sekcija">
         <div className="container">
           <div className="blog-uvod">
@@ -263,8 +238,9 @@ function Home() {
             <h2>Glazbena edukacija</h2>
 
             <p>
-              Upoznajte zanimljive priče, činjenice i manje poznate
-              detalje iz svijeta glazbe i hrvatske glazbene tradicije.
+              Upoznajte zanimljive priče, činjenice i manje
+              poznate detalje iz svijeta glazbe i hrvatske
+              glazbene tradicije.
             </p>
           </div>
 
@@ -357,7 +333,6 @@ function Home() {
       </section>
 
       {/* KONTAKT */}
-
       <section className="kontakt-poziv">
         <div className="container">
           <p className="nadnaslov">
