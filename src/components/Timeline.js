@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import "../styles/timeline.css";
 
 function Timeline() {
   const [dogadaji, setDogadaji] = useState([]);
