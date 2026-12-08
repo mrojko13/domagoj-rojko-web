@@ -1,5 +1,6 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -17,9 +18,7 @@ import Galerija from "./pages/Galerija";
 import Blog from "./pages/Blog";
 import BlogSingle from "./pages/BlogSingle";
 import Dogadjanja from "./pages/Dogadjanja";
-
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import Kviz from "./pages/Kviz";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -38,8 +37,8 @@ function ScrollToTop() {
 function App() {
   return (
     <BrowserRouter basename="/mrojko">
-  <ScrollToTop />
-  <Navbar />
+      <ScrollToTop />
+      <Navbar />
 
       <main>
         <Routes>
@@ -73,6 +72,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogSingle />} />
           <Route path="/dogadjanja" element={<Dogadjanja />} />
+          <Route path="/kviz" element={<Kviz />} />
         </Routes>
       </main>
 

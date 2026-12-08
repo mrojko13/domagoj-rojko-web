@@ -1,0 +1,286 @@
+
+/* =========================================
+   GLAZBENI KVIZ
+========================================= */
+
+.kviz-stranica {
+  background: #20232b;
+  color: #dce8f2;
+  min-height: 70vh;
+}
+
+/* UVOD */
+
+.kviz-uvod {
+  padding: 85px 20px 65px;
+  background: #29313d;
+  text-align: center;
+}
+
+.kviz-uvod .nadnaslov,
+.kviz-rezultat .nadnaslov {
+  color: #36b8dc;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.kviz-uvod h1 {
+  color: #f4f0e8;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.kviz-uvod p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #c4d0dc;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* SADRŽAJ */
+
+.kviz-sadrzaj {
+  padding: 65px 20px 90px;
+  display: flex;
+  justify-content: center;
+}
+
+.kviz-kartica {
+  width: 100%;
+  max-width: 760px;
+  padding: 40px;
+  background: #29313d;
+  border: 1px solid rgba(220, 232, 242, 0.12);
+}
+
+/* INFORMACIJE I NAPREDAK */
+
+.kviz-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #36b8dc;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.kviz-bodovi {
+  color: #dce8f2;
+  letter-spacing: 0;
+}
+
+.kviz-napredak {
+  height: 5px;
+  margin: 18px 0 35px;
+  background: #171a21;
+}
+
+.kviz-napredak-popuna {
+  height: 100%;
+  background: #36b8dc;
+  transition: width 0.3s ease;
+}
+
+/* PITANJE */
+
+.kviz-kartica h2 {
+  color: #f4f0e8;
+  font-size: 25px;
+  line-height: 1.4;
+  margin: 0 0 28px;
+}
+
+/* ODGOVORI */
+
+.kviz-odgovori {
+  display: grid;
+  gap: 12px;
+}
+
+.kviz-odgovor {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid rgba(220, 232, 242, 0.2);
+  background: #20232b;
+  color: #dce8f2;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.kviz-odgovor:not(:disabled):hover {
+  border-color: #36b8dc;
+  background: #303b48;
+}
+
+.kviz-odgovor:disabled {
+  cursor: default;
+}
+
+.kviz-slovo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background: #354454;
+  color: #36b8dc;
+  font-weight: 700;
+}
+
+.kviz-odgovor.tocan {
+  border-color: #36b8dc;
+  background: rgba(54, 184, 220, 0.13);
+}
+
+.kviz-odgovor.tocan .kviz-slovo {
+  background: #36b8dc;
+  color: #20232b;
+}
+
+.kviz-odgovor.netocan {
+  border-color: #d47b7b;
+  background: rgba(212, 123, 123, 0.1);
+}
+
+/* POVRATNA INFORMACIJA */
+
+.kviz-povratna {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(220, 232, 242, 0.15);
+}
+
+.kviz-povratna strong {
+  color: #36b8dc;
+  font-size: 18px;
+}
+
+.kviz-povratna p {
+  color: #c4d0dc;
+  line-height: 1.7;
+  margin: 10px 0 22px;
+}
+
+/* GUMB */
+
+.kviz-gumb {
+  display: inline-block;
+  padding: 14px 25px;
+  border: 1px solid #36b8dc;
+  background: #36b8dc;
+  color: #20232b;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.kviz-gumb:hover {
+  background: transparent;
+  color: #36b8dc;
+}
+
+/* REZULTAT */
+
+.kviz-rezultat {
+  padding: 25px 0;
+  text-align: center;
+}
+
+.kviz-rezultat-broj {
+  margin: 20px 0;
+  color: #36b8dc;
+  font-size: 76px;
+  font-weight: 700;
+}
+
+.kviz-rezultat-broj span {
+  color: #c4d0dc;
+  font-size: 30px;
+}
+
+.kviz-rezultat h2 {
+  margin-bottom: 15px;
+}
+
+.kviz-rezultat p:not(.nadnaslov) {
+  color: #c4d0dc;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* MOBITELI */
+
+@media (max-width: 600px) {
+  .kviz-uvod {
+    padding: 65px 20px 50px;
+  }
+
+  .kviz-sadrzaj {
+    padding: 40px 15px 65px;
+  }
+
+  .kviz-kartica {
+    padding: 25px 18px;
+  }
+
+  .kviz-kartica h2 {
+    font-size: 21px;
+  }
+
+  .kviz-odgovor {
+    padding: 13px;
+    font-size: 15px;
+  }
+
+  .kviz-rezultat-broj {
+    font-size: 62px;
+  }
+}
+
+/* NAVIGACIJA KROZ PITANJA */
+
+.kviz-navigacija {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.kviz-gumb:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.kviz-gumb-natrag {
+  background: transparent;
+  color: #36b8dc;
+}
+
+.kviz-gumb-natrag:hover:not(:disabled) {
+  background: #36b8dc;
+  color: #20232b;
+}
+
+@media (max-width: 450px) {
+  .kviz-navigacija {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kviz-navigacija .kviz-gumb {
+    width: 100%;
+  }
+}
