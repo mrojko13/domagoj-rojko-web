@@ -1,119 +1,288 @@
 
-/* UVOD */
+/* =========================================
+   ZVUCI MOGA KRAJA
+   GLAVNI STILOVI STRANICE
+========================================= */
+
+
+/* =========================================
+   UVOD EMISIJE
+========================================= */
+
 .zvuci-moga-kraja-uvod {
-    padding: 85px 0 65px;
+    padding: 85px 20px 65px;
     background-color: #20232B;
+    color: #F4F0E8;
     text-align: center;
 }
 
 .zvuci-moga-kraja-uvod .nadnaslov {
     margin-bottom: 18px;
     color: #36B8DC;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .zvuci-moga-kraja-uvod h1 {
-    margin: 0;
-    color: #36B8DC;
-    font-size: clamp(36px, 5vw, 58px);
-    font-weight: 800;
-}
-
-/* OPIS I TERMIN */
-.zvuci-kraja-detalji {
-    padding: 35px 0 45px;
-    background-color: #20232B;
-    text-align: center;
+    margin: 0 0 22px;
+    color: #F4F0E8;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
 }
 
 .zvuci-moga-kraja-opis {
-    max-width: 750px;
-    margin: 0 auto 18px;
+    max-width: 760px;
+    margin: 0 auto;
     color: #DCE8F2;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 18px;
+    line-height: 1.7;
 }
 
-.zvuci-kraja-detalji .termin-emisije {
-    margin: 0;
-    color: #36B8DC;
-    font-size: 16px;
+
+/* =========================================
+   TERMIN EMITIRANJA – KUĆICA
+========================================= */
+
+.zvuci-kraja-termin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 14px 24px;
+    background-color: #29313D;
+    border: 1px solid rgba(54, 184, 220, 0.55);
+    color: #F4F0E8;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.5;
+    transition: border-color 0.25s ease,
+                background-color 0.25s ease;
 }
 
-.zvuci-kraja-detalji .termin-emisije i {
-    margin-right: 9px;
+.zvuci-kraja-termin:hover {
+    background-color: #303B49;
+    border-color: #36B8DC;
 }
 
-/* SLUŠANJE UŽIVO */
+.zvuci-kraja-termin i {
+    color: #36B8DC;
+    font-size: 19px;
+}
+
+.zvuci-kraja-termin span {
+    color: #F4F0E8;
+}
+
+
+/* =========================================
+   SLUŠANJE UŽIVO
+========================================= */
+
 .zvuci-kraja-uzivo {
-    padding: 65px 0 80px;
-    background-color: #20232B;
+    padding: 75px 20px 85px;
+    background-color: #29313D;
+    color: #F4F0E8;
 }
-
 
 .zvuci-kraja-kartica {
-    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 850px;
+    min-height: 280px;
     margin: 0 auto;
-    padding: 55px 25px;
-    background-color: #292E38;
-    border: 1px solid #414751;
+    padding: 45px 30px;
+    background-color: #20232B;
+    border: 1px solid rgba(54, 184, 220, 0.45);
     text-align: center;
 }
+
+.zvuci-kraja-nadnaslov {
+    margin-bottom: 14px;
+    color: #36B8DC;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.zvuci-kraja-kartica h2 {
+    margin: 0 0 15px;
+    color: #F4F0E8;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.zvuci-kraja-kartica > p:not(.zvuci-kraja-nadnaslov) {
+    max-width: 570px;
+    margin: 0 auto 25px;
+    color: #DCE8F2;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   GUMB – SLUŠAJ UŽIVO
+========================================= */
 
 .zvuci-kraja-gumb {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    padding: 14px 28px;
-    background-color: #267FC5;
-    color: #FFFFFF;
+    padding: 13px 25px;
+    background-color: #36B8DC;
+    border: 1px solid #36B8DC;
+    color: #171A21;
+    font-size: 15px;
     font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
 }
 
 .zvuci-kraja-gumb:hover {
-    background-color: #36B8DC;
-    color: #20232B;
+    background-color: transparent;
+    border-color: #36B8DC;
+    color: #36B8DC;
+}
+
+.zvuci-kraja-gumb i {
+    font-size: 18px;
 }
 
 
-/* POVRATAK */
+/* =========================================
+   POVRATAK NA POPIS EMISIJA
+========================================= */
+
 .zvuci-kraja-povratak {
-    margin-top: 40px;
+    margin-top: 45px;
     text-align: center;
 }
 
 .zvuci-kraja-povratak a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     color: #36B8DC;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .zvuci-kraja-povratak a:hover {
     color: #F4F0E8;
 }
 
-/* MOBITELI */
-@media (max-width: 576px) {
+
+/* =========================================
+   TABLETI
+========================================= */
+
+@media (max-width: 768px) {
+
     .zvuci-moga-kraja-uvod {
-        padding: 55px 0 40px;
+        padding: 65px 20px 50px;
+    }
+
+    .zvuci-moga-kraja-uvod h1 {
+        font-size: 40px;
+    }
+
+    .zvuci-moga-kraja-opis {
+        font-size: 16px;
+    }
+
+    .zvuci-kraja-termin {
+        padding: 13px 20px;
+        font-size: 14px;
+    }
+
+    .zvuci-kraja-uzivo {
+        padding: 60px 15px 70px;
+    }
+
+    .zvuci-kraja-kartica {
+        min-height: 250px;
+        padding: 40px 25px;
+    }
+}
+
+
+/* =========================================
+   MOBITELI
+========================================= */
+
+@media (max-width: 480px) {
+
+    .zvuci-moga-kraja-uvod {
+        padding: 55px 15px 45px;
+    }
+
+    .zvuci-moga-kraja-uvod .nadnaslov {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+    .zvuci-moga-kraja-uvod h1 {
+        font-size: 32px;
+        letter-spacing: -0.5px;
     }
 
     .zvuci-moga-kraja-opis {
         font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .zvuci-kraja-termin {
+        gap: 8px;
+        margin-top: 22px;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    .zvuci-kraja-termin i {
+        font-size: 17px;
     }
 
     .zvuci-kraja-uzivo {
-        padding: 45px 0 60px;
+        padding: 45px 12px 55px;
     }
 
     .zvuci-kraja-kartica {
-    min-height: 190px;
-    padding: 55px 25px;
-}
+        min-height: auto;
+        padding: 35px 20px;
+    }
+
+    .zvuci-kraja-nadnaslov {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .zvuci-kraja-kartica h2 {
+        font-size: 27px;
+    }
+
+    .zvuci-kraja-kartica > p:not(.zvuci-kraja-nadnaslov) {
+        font-size: 15px;
+    }
+
+    .zvuci-kraja-gumb {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .zvuci-kraja-povratak {
+        margin-top: 35px;
+    }
 }

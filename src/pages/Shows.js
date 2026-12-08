@@ -14,17 +14,17 @@ const RUTE_EMISIJA = [
   },
   {
     naziv: "glazbena ordinacija",
-    ruta: "/emisije/glazbena-ordinacija-domagoj-rojko",
+    ruta: "/emisije/glazbena-ordinacija",
     rezervnaSlika: "/slike/glazbena-ordinacija.jpg",
   },
   {
     naziv: "glazbeni ringispil",
-    ruta: "/emisije/glazbeni-ringispil-domagoj-rojko",
+    ruta: "/emisije/glazbeni-ringispil",
     rezervnaSlika: "/slike/glazbeni-ringispil.jpg",
   },
   {
     naziv: "zvuci moga kraja",
-    ruta: "/emisije/zvuci-moga-kraja-radio-banovina-domagoj-rojka",
+    ruta: "/emisije/zvuci-moga-kraja",
     rezervnaSlika: "/slike/zvuci-moga-kraja.jpg",
   },
 ];

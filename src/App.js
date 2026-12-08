@@ -54,17 +54,17 @@ function App() {
           />
 
           <Route
-            path="/emisije/glazbena-ordinacija-domagoj-rojko"
+            path="/emisije/glazbena-ordinacija"
             element={<GlazbenaOrdinacija />}
           />
 
           <Route
-            path="/emisije/glazbeni-ringispil-domagoj-rojko"
+            path="/emisije/glazbeni-ringispil"
             element={<GlazbeniRingispil />}
           />
 
           <Route
-            path="/emisije/zvuci-moga-kraja-radio-banovina-domagoj-rojko"
+            path="/emisije/zvuci-moga-kraja"
             element={<ZvuciMogaKraja />}
           />
 
