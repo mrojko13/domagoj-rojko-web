@@ -7,7 +7,6 @@ import "../styles/home.css";
 const API_URL =
   "https://front6.edukacija.online/backend/wp-json/wp/v2";
 
-// Fotografija koja je dosad bila na stranici O meni
 const HERO_SLIKA =
   "https://front6.edukacija.online/backend/wp-content/uploads/2026/12/domagoj-naslovna.jpg";
 
@@ -22,14 +21,11 @@ function Home() {
   const [greskaClanci, setGreskaClanci] = useState(false);
 
   useEffect(() => {
-    // DOHVAT AKTIVNIH EMISIJA
-
     fetch(`${API_URL}/emisija?_embed&per_page=100`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju emisija.");
         }
-
         return response.json();
       })
       .then((data) => {
@@ -43,10 +39,8 @@ function Home() {
           .sort((a, b) => {
             const redoslijedA =
               Number(a.acf?.redoslijed_prikaza) || 999;
-
             const redoslijedB =
               Number(b.acf?.redoslijed_prikaza) || 999;
-
             return redoslijedA - redoslijedB;
           });
 
@@ -59,14 +53,11 @@ function Home() {
         setUcitavanjeEmisija(false);
       });
 
-    // DOHVAT KATEGORIJE GLAZBENA EDUKACIJA
-
     fetch(`${API_URL}/categories?slug=glazbena-edukacija`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju kategorije.");
         }
-
         return response.json();
       })
       .then((kategorije) => {
@@ -86,7 +77,6 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju članaka.");
         }
-
         return response.json();
       })
       .then((data) => {
@@ -231,7 +221,6 @@ function Home() {
                     <span className="emisija-medij">
                       {medij}
                     </span>
-
                     <h3>{naslov}</h3>
                   </div>
 
@@ -251,7 +240,6 @@ function Home() {
 
                   <div className="emisija-info">
                     {opis && <p>{opis}</p>}
-
                     <Link to={poveznica}>
                       SAZNAJ VIŠE
                     </Link>
@@ -347,7 +335,6 @@ function Home() {
                       className="blog-tekst-link"
                     >
                       <h3>{naslov}</h3>
-
                       {opis && <p>{opis}</p>}
                     </Link>
 
