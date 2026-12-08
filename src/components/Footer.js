@@ -28,21 +28,34 @@ function Footer() {
 
         <div className="footer-dno">
           <div className="footer-pravne-poveznice">
-            <a href="/pravne-informacije/privatnost">
+            <a
+              href="https://front6.edukacija.online/backend/mateja-rojko/politika-privatnosti/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Politika privatnosti
             </a>
 
-            <a href="/pravne-informacije/kolacici">
+            <a
+              href="https://front6.edukacija.online/backend/mateja-rojko/kolacici/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Politika kolačića
             </a>
 
-            <a href="/pravne-informacije/uvjeti-koristenja">
+            <a
+              href="https://front6.edukacija.online/backend/uvjeti-koristenja/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Uvjeti korištenja
             </a>
           </div>
 
           <p>© {new Date().getFullYear()}. Sva prava pridržana.</p>
         </div>
+
       </div>
     </footer>
   );

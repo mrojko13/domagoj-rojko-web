@@ -1,136 +1,168 @@
 
-/* UVODNI DIO KONTAKT STRANICE */
-.emisije-uvod {
-  padding: 90px 8%;
-  background-color: #20232B;
-  text-align: center;
+/* UVOD */
+.kontakt-uvod {
+    padding: 75px 15px 65px;
+    background-color: #29313D;
+    text-align: center;
+    color: #F4F0E8;
 }
 
-.emisije-uvod .nadnaslov {
-  margin-bottom: 15px;
-  color: #36B8DC;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 4px;
+.kontakt-uvod .container {
+    max-width: 850px;
 }
 
-.emisije-uvod h1 {
-  margin-bottom: 20px;
-  color: #F4F0E8;
-  font-family: "Montserrat", sans-serif;
-  font-size: clamp(38px, 5vw, 58px);
-  font-weight: 800;
+.kontakt-nadnaslov {
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
 }
 
-.emisije-uvod p:last-child {
-  max-width: 650px;
-  margin: 0 auto;
-  color: #DCE8F2;
-  font-size: 17px;
-  line-height: 1.8;
+.kontakt-uvod h1 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 800;
+    margin-bottom: 18px;
 }
 
-/* SADRŽAJ KONTAKT STRANICE */
-.kontakt-sadrzaj {
-  padding: 100px 8%;
-  background-color: #F4F0E8;
+.kontakt-uvod p:last-child {
+    color: #DCE8F2;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 760px;
 }
 
-/* KARTICA S OBRASCEM */
-.kontakt-kartica {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 45px;
-  background-color: #FFFFFF;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+
+/* KONTAKT FORMA */
+.kontakt-sekcija {
+    background-color: #20232B;
+    padding: 70px 15px 90px;
 }
 
-/* NASLOV I OPIS OBRASCA */
-.kontakt-uvod-tekst {
-  margin-bottom: 35px;
-  text-align: center;
+.kontakt-forma-kartica {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #29313D;
+    border: 1px solid #46515F;
+    padding: 40px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
 }
 
-.kontakt-uvod-tekst h2 {
-  margin-bottom: 15px;
-  color: #20232B;
-  font-family: "Montserrat", sans-serif;
-  font-size: clamp(28px, 4vw, 36px);
-  font-weight: 800;
+.kontakt-forma-kartica h2 {
+    color: #F4F0E8;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
 }
 
-.kontakt-uvod-tekst p {
-  color: #555B65;
-  font-size: 16px;
-  line-height: 1.8;
+.kontakt-forma-opis {
+    color: #B9C8D6;
+    font-size: 15px;
+    margin-bottom: 28px;
 }
 
-/* POLJA OBRASCA */
-.kontakt-kartica .form-label {
-  display: block;
-  margin-bottom: 9px;
-  color: #20232B;
-  font-size: 14px;
-  font-weight: 600;
+
+/* POLJA */
+.kontakt-polje {
+    margin-bottom: 20px;
 }
 
-.kontakt-kartica .form-control {
-  min-height: 50px;
-  padding: 13px 15px;
-  border: 1px solid #D5D5D0;
-  border-radius: 0;
-  background-color: #FFFFFF;
-  color: #20232B;
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
+.kontakt-polje label {
+    display: block;
+    color: #F4F0E8;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
 }
 
-.kontakt-kartica textarea.form-control {
-  min-height: 160px;
-  resize: vertical;
-}
-
-.kontakt-kartica .form-control:focus {
-  border-color: #267FC5;
-  box-shadow: 0 0 0 3px rgba(38, 127, 197, 0.12);
-}
-
-/* GUMB ZA SLANJE */
-.kontakt-kartica .kontakt-gumb {
-  display: inline-block;
-  padding: 15px 32px;
-  border: none;
-  border-radius: 0;
-  background-color: #267FC5;
-  color: #FFFFFF;
-  font-family: "Montserrat", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.kontakt-kartica .kontakt-gumb:hover {
-  background-color: #36B8DC;
-  color: #20232B;
-}
-
-/* PRILAGODBA ZA MOBITELE */
-@media (max-width: 576px) {
-  .emisije-uvod {
-    padding: 65px 6%;
-  }
-
-  .kontakt-sadrzaj {
-    padding: 60px 6%;
-  }
-
-  .kontakt-kartica {
-    padding: 25px 20px;
-  }
-
-  .kontakt-kartica .kontakt-gumb {
+.kontakt-polje input,
+.kontakt-polje textarea {
+    display: block;
     width: 100%;
-  }
+    background-color: #20232B;
+    border: 1px solid #46515F;
+    border-radius: 0;
+    padding: 13px 15px;
+    color: #F4F0E8;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.kontakt-polje input {
+    min-height: 49px;
+}
+
+.kontakt-polje textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.kontakt-polje input::placeholder,
+.kontakt-polje textarea::placeholder {
+    color: #8F9EAD;
+}
+
+.kontakt-polje input:focus,
+.kontakt-polje textarea:focus {
+    outline: none;
+    border-color: #36B8DC;
+    box-shadow: 0 0 0 2px rgba(54, 184, 220, 0.12);
+}
+
+
+/* GUMB */
+.kontakt-gumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 50px;
+    padding: 0 25px;
+    margin-top: 5px;
+    background-color: #36B8DC;
+    border: 1px solid #36B8DC;
+    border-radius: 0;
+    color: #20232B;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.kontakt-gumb span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.kontakt-gumb:hover {
+    background-color: #267FC5;
+    border-color: #267FC5;
+    color: #FFFFFF;
+}
+
+
+/* MOBITELI */
+@media (max-width: 700px) {
+    .kontakt-uvod {
+        padding: 55px 15px 45px;
+    }
+
+    .kontakt-sekcija {
+        padding: 50px 15px 65px;
+    }
+
+    .kontakt-forma-kartica {
+        padding: 25px 20px;
+    }
+
+    .kontakt-forma-kartica h2 {
+        font-size: 24px;
+    }
+
+    .kontakt-gumb {
+        width: 100%;
+    }
 }

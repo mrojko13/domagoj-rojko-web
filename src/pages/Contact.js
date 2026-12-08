@@ -5,78 +5,81 @@ function Contact() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    // Slanje obrasca povezujemo kasnije s WordPressom.
+    // Slanje obrasca povezujemo naknadno.
   };
 
   return (
     <>
-      <header className="emisije-uvod">
+      <header className="kontakt-uvod">
         <div className="container">
-          <p className="nadnaslov">JAVITE SE</p>
+          <p className="kontakt-nadnaslov">JAVITE SE</p>
           <h1>Kontakt</h1>
           <p>
-            Za poslovne suradnje, upite i prijedloge
-            možete me kontaktirati putem ove stranice.
+            Imate pitanje, prijedlog ili ideju za suradnju?
+            Bilo da je riječ o poslovnoj suradnji, glazbenom
+            projektu ili želite podijeliti svoje mišljenje,
+            slobodno mi se javite.
           </p>
         </div>
       </header>
 
-      <section className="kontakt-sadrzaj">
+      <section className="kontakt-sekcija">
         <div className="container">
-          <div className="kontakt-kartica">
-            <div className="kontakt-uvod-tekst">
-              <h2>Pošaljite poruku</h2>
-              <p>
-                Imate pitanje, prijedlog ili ideju za suradnju?
-                Ispunite obrazac i javite mi se.
-              </p>
-            </div>
+          <div className="kontakt-forma-kartica">
+            <h2>Pošaljite poruku</h2>
+            <p className="kontakt-forma-opis">
+              Ispunite obrazac i javite mi se.
+            </p>
 
-            <form id="kontaktForma" onSubmit={handleSubmit}>
-              <div className="mb-3">
-                <label htmlFor="ime" className="form-label">
-                  Ime i prezime
-                </label>
+            <form onSubmit={handleSubmit}>
+              <div className="kontakt-polje">
+                <label htmlFor="ime">Ime i prezime</label>
                 <input
                   type="text"
                   id="ime"
                   name="ime"
-                  className="form-control"
                   placeholder="Vaše ime i prezime"
+                  autoComplete="name"
                   required
                 />
               </div>
 
-              <div className="mb-3">
-                <label htmlFor="email" className="form-label">
-                  E-mail adresa
-                </label>
+              <div className="kontakt-polje">
+                <label htmlFor="email">E-mail adresa</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
-                  className="form-control"
                   placeholder="vas@email.com"
+                  autoComplete="email"
                   required
                 />
               </div>
 
-              <div className="mb-3">
-                <label htmlFor="poruka" className="form-label">
-                  Poruka
-                </label>
+              <div className="kontakt-polje">
+                <label htmlFor="predmet">Predmet poruke</label>
+                <input
+                  type="text"
+                  id="predmet"
+                  name="predmet"
+                  placeholder="O čemu želite razgovarati?"
+                  required
+                />
+              </div>
+
+              <div className="kontakt-polje">
+                <label htmlFor="poruka">Vaša poruka</label>
                 <textarea
                   id="poruka"
                   name="poruka"
-                  className="form-control"
-                  rows="6"
+                  rows="5"
                   placeholder="Napišite svoju poruku..."
                   required
                 ></textarea>
               </div>
 
               <button type="submit" className="kontakt-gumb">
-                POŠALJI PORUKU
+                POŠALJI PORUKU <span>→</span>
               </button>
             </form>
           </div>
