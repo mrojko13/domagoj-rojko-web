@@ -1,34 +1,35 @@
 
 /* =========================================
-   UVODNI DIO KONTAKT STRANICE
+   UVOD U GALERIJU
 ========================================= */
 
-.emisije-uvod {
-    padding: 90px 8%;
+.galerija-uvod {
+    padding: 85px 0 75px;
     background-color: #29313D;
     color: #DCE8F2;
     text-align: center;
 }
 
-.emisije-uvod .nadnaslov {
-    margin-bottom: 15px;
+.galerija-uvod .nadnaslov {
+    margin-bottom: 16px;
     color: #36B8DC;
-    font-family: "Montserrat", sans-serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 4px;
 }
 
-.emisije-uvod h1 {
-    margin-bottom: 20px;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
-    font-size: clamp(38px, 5vw, 58px);
+.galerija-uvod h1 {
+    margin-bottom: 22px;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(44px, 6vw, 68px);
     font-weight: 800;
+    letter-spacing: -2px;
 }
 
-.emisije-uvod p:last-child {
-    max-width: 650px;
+.galerija-uvod p:not(.nadnaslov) {
+    max-width: 720px;
     margin: 0 auto;
     color: #DCE8F2;
     font-size: 17px;
@@ -37,163 +38,317 @@
 
 
 /* =========================================
-   SADRŽAJ KONTAKT STRANICE
+   SADRŽAJ GALERIJE
 ========================================= */
 
-.kontakt-sadrzaj {
-    padding: 85px 8% 100px;
+.galerija-sadrzaj {
+    padding: 70px 0 100px;
     background-color: #20232B;
-    color: #DCE8F2;
+    color: #FFFFFF;
 }
 
-
-/* =========================================
-   KARTICA S OBRASCEM
-========================================= */
-
-.kontakt-kartica {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 45px;
-    background-color: #29313D;
-    border: 1px solid #46515F;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
-}
-
-
-/* =========================================
-   NASLOV I OPIS OBRASCA
-========================================= */
-
-.kontakt-uvod-tekst {
-    margin-bottom: 35px;
+.galerija-naslov {
+    margin-bottom: 38px;
     text-align: center;
 }
 
-.kontakt-uvod-tekst h2 {
-    margin-bottom: 15px;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
-    font-size: clamp(28px, 4vw, 36px);
+.galerija-naslov span {
+    display: block;
+    margin-bottom: 12px;
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.galerija-naslov h2 {
+    margin-bottom: 14px;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
     font-weight: 800;
 }
 
-.kontakt-uvod-tekst p {
-    color: #DCE8F2;
+.galerija-naslov p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #AAB7C4;
     font-size: 16px;
     line-height: 1.8;
 }
 
 
 /* =========================================
-   POLJA OBRASCA
+   FILTERI
 ========================================= */
 
-.kontakt-kartica .form-label {
-    display: block;
-    margin-bottom: 9px;
-    color: #F4F0E8;
-    font-size: 14px;
-    font-weight: 600;
+.galerija-filteri {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 35px;
 }
 
-.kontakt-kartica .form-control {
-    min-height: 50px;
-    padding: 13px 15px;
-    border: 1px solid #647181;
+.galerija-filteri button {
+    padding: 11px 21px;
+    border: 1px solid #46515F;
     border-radius: 0;
-    background-color: #20232B;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
-    font-size: 14px;
+    background-color: #29313D;
+    color: #DCE8F2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.kontakt-kartica .form-control::placeholder {
-    color: #9BAAB9;
+.galerija-filteri button:hover,
+.galerija-filteri button.aktivan {
+    border-color: #36B8DC;
+    background-color: #36B8DC;
+    color: #20232B;
+}
+
+
+/* =========================================
+   MREŽA FOTOGRAFIJA
+========================================= */
+
+.galerija-mreza {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.galerija-kartica {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    background-color: #29313D;
+    cursor: zoom-in;
+    text-align: left;
+}
+
+.galerija-kartica img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.galerija-kartica:hover img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   NAZIVI PREKO FOTOGRAFIJA
+========================================= */
+
+.galerija-kartica-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    background: linear-gradient(
+        to top,
+        rgba(20, 25, 34, 0.9),
+        rgba(20, 25, 34, 0.05) 70%
+    );
+    color: #FFFFFF;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.galerija-kartica:hover .galerija-kartica-overlay,
+.galerija-kartica:focus-visible .galerija-kartica-overlay {
     opacity: 1;
 }
 
-.kontakt-kartica textarea.form-control {
-    min-height: 160px;
-    resize: vertical;
+.galerija-kartica-overlay span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
-.kontakt-kartica .form-control:focus {
-    border-color: #36B8DC;
-    background-color: #20232B;
-    color: #F4F0E8;
-    box-shadow: 0 0 0 3px rgba(54, 184, 220, 0.15);
+.galerija-kartica-overlay i {
+    color: #36B8DC;
+    font-size: 20px;
 }
 
 
 /* =========================================
-   GUMB ZA SLANJE
+   STATUSNE PORUKE
 ========================================= */
 
-.kontakt-kartica .kontakt-gumb {
-    display: inline-block;
-    padding: 15px 32px;
+.galerija-status {
+    padding: 35px 15px;
+    color: #DCE8F2;
+    text-align: center;
+}
+
+.galerija-greska {
+    color: #FFAAAA;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.galerija-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 85px;
+    background-color: rgba(15, 17, 22, 0.97);
+}
+
+.lightbox-sadrzaj {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.lightbox-sadrzaj img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.lightbox-sadrzaj p {
+    margin: 18px 0 8px;
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.lightbox-sadrzaj span {
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.lightbox-zatvori,
+.lightbox-strelica {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
     border: 1px solid #36B8DC;
     border-radius: 0;
+    background-color: #29313D;
+    color: #36B8DC;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.lightbox-zatvori:hover,
+.lightbox-strelica:hover {
     background-color: #36B8DC;
     color: #20232B;
-    font-family: "Montserrat", sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.3s ease;
 }
 
-.kontakt-kartica .kontakt-gumb:hover {
-    border-color: #267FC5;
-    background-color: #267FC5;
-    color: #FFFFFF;
+.lightbox-zatvori {
+    top: 22px;
+    right: 25px;
 }
 
-.kontakt-kartica .kontakt-gumb:focus-visible {
-    outline: 2px solid #F4F0E8;
-    outline-offset: 3px;
+.lightbox-lijevo {
+    left: 22px;
+}
+
+.lightbox-desno {
+    right: 22px;
 }
 
 
 /* =========================================
-   PRILAGODBA ZA TABLETE
+   TABLETI
 ========================================= */
 
-@media (max-width: 768px) {
-    .kontakt-sadrzaj {
-        padding: 65px 6% 75px;
-    }
-
-    .kontakt-kartica {
-        padding: 35px 28px;
+@media (max-width: 992px) {
+    .galerija-mreza {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 }
 
 
 /* =========================================
-   PRILAGODBA ZA MOBITELE
+   MOBITELI
 ========================================= */
 
 @media (max-width: 576px) {
-    .emisije-uvod {
-        padding: 65px 6%;
+    .galerija-uvod {
+        padding: 60px 0 45px;
     }
 
-    .emisije-uvod p:last-child {
+    .galerija-uvod p:not(.nadnaslov) {
         font-size: 15px;
     }
 
-    .kontakt-sadrzaj {
-        padding: 50px 5% 65px;
+    .galerija-sadrzaj {
+        padding: 50px 0 70px;
     }
 
-    .kontakt-kartica {
-        padding: 25px 20px;
+    .galerija-filteri {
+        gap: 8px;
+        margin-bottom: 25px;
     }
 
-    .kontakt-kartica .kontakt-gumb {
-        width: 100%;
+    .galerija-filteri button {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .galerija-mreza {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .galerija-kartica-overlay {
+        padding: 10px;
+        opacity: 1;
+    }
+
+    .galerija-kartica-overlay span {
+        font-size: 10px;
+    }
+
+    .galerija-lightbox {
+        padding: 60px 40px;
+    }
+
+    .lightbox-sadrzaj img {
+        max-height: 70vh;
     }
 }
