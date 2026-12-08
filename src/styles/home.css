@@ -145,6 +145,23 @@
     line-height: 1.05;
 }
 
+.hero-sadrzaj h2 {
+    max-width: 600px;
+    margin-bottom: 20px;
+    color: #36B8DC;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.hero-sadrzaj .hero-opis {
+    max-width: 560px;
+    margin-bottom: 32px;
+    color: #DCE8F2;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
 .hero-sadrzaj p {
     max-width: 560px;
     margin-bottom: 32px;

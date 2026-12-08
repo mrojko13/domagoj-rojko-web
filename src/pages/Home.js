@@ -7,8 +7,9 @@ import "../styles/home.css";
 const API_URL =
   "https://front6.edukacija.online/backend/wp-json/wp/v2";
 
+// Fotografija koja je dosad bila na stranici O meni
 const HERO_SLIKA =
-  "https://front6.edukacija.online/backend/wp-content/uploads/2026/12/domagoj-naslovna2.png";
+  "https://front6.edukacija.online/backend/wp-content/uploads/2026/12/domagoj-naslovna.jpg";
 
 function Home() {
   const [emisije, setEmisije] = useState([]);
@@ -101,19 +102,17 @@ function Home() {
 
   return (
     <main className="home">
-
       <Helmet>
         <title>Domagoj Rojko | Početna</title>
         <meta
           name="description"
-          content="Osobni portfolio Domagoja Rojka. Pogledajte moje projekte, emisije i glazbene sadržaje."
+          content="Službena stranica Domagoja Rojka. Glazba, ljudi i priče kroz televizijske i radijske emisije."
         />
       </Helmet>
 
       {/* HERO SEKCIJA */}
 
       <header className="hero-naslovna">
-
         <div className="hero-slika">
           <img
             src={HERO_SLIKA}
@@ -123,19 +122,25 @@ function Home() {
         </div>
 
         <div className="hero-sadrzaj">
-          <h1>Domagoj Rojko</h1>
-
-          <p>
-            Televizijski i radijski voditelj
-            <br />
-            tradicionalne, narodne i zabavne glazbe.
+          <p className="nadnaslov">
+            DOBRO DOŠLI NA MOJU STRANICU
           </p>
 
-          <Link to="/o-meni" className="hero-gumb">
-            Upoznajmo se
+          <h1>Domagoj Rojko</h1>
+
+          <h2>Glazba, ljudi i priče koje ostaju.</h2>
+
+          <p className="hero-opis">
+            Kroz televiziju i radio donosim priče o tradicionalnoj,
+            narodnoj i zabavnoj glazbi. Susreti s izvođačima,
+            razgovori s gostima i ljubav prema glazbi ono su što
+            pokreće moj rad i svaku novu emisiju.
+          </p>
+
+          <Link to="/emisije" className="hero-gumb">
+            Upoznajte moje emisije
           </Link>
         </div>
-
       </header>
 
       {/* DOBRODOŠLICA */}
@@ -161,7 +166,6 @@ function Home() {
 
       <section className="emisije-sekcija">
         <div className="container">
-
           <div className="emisije-uvod">
             <p className="nadnaslov">MOJ RAD</p>
 
@@ -256,7 +260,6 @@ function Home() {
               );
             })}
           </div>
-
         </div>
       </section>
 
@@ -264,7 +267,6 @@ function Home() {
 
       <section className="blog-sekcija">
         <div className="container">
-
           <div className="blog-uvod">
             <p className="nadnaslov">
               ZANIMLJIVOSTI I EDUKACIJA
@@ -364,7 +366,6 @@ function Home() {
           <div className="blog-sve">
             <Link to="/blog">SVI ČLANCI</Link>
           </div>
-
         </div>
       </section>
 
@@ -386,7 +387,6 @@ function Home() {
           </Link>
         </div>
       </section>
-
     </main>
   );
 }
