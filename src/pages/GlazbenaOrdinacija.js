@@ -12,37 +12,46 @@ function GlazbenaOrdinacija() {
           <h1>Glazbena ordinacija</h1>
 
           <p className="glazbena-ordinacija-opis">
-            Glazbeno-zabavna emisija svake subote
-            od 20:00 do 22:00.
+            Glazbeno-zabavna emisija koja svake subote
+            donosi glazbu, razgovore i zanimljive goste.
           </p>
+
+          <div className="ordinacija-termin">
+            <i className="bi bi-calendar-event"></i>
+            <span>Subota</span>
+            <span className="ordinacija-termin-razdjelnik">|</span>
+            <span>20:00 – 22:00</span>
+          </div>
         </div>
       </header>
 
       <section className="ordinacija-livestream">
         <div className="container">
           <div className="ordinacija-kartica">
-            <div>
-              <h2>Pratite emisiju uživo</h2>
+            <p className="nadnaslov">Z1 LIVE</p>
 
-              <p>
-                Glazba, razgovori i zanimljivi gosti.
-              </p>
+            <h2>Pratite emisiju uživo</h2>
 
-              <a
-                href="https://www.z1tv.hr/hr/livestream/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ordinacija-gumb"
-              >
-                <i className="bi bi-play-circle"></i>
-                Gledaj uživo
-              </a>
-            </div>
+            <p>
+              Uključite se u program Z1 televizije i
+              uživajte u glazbenom sadržaju.
+            </p>
+
+            <a
+              href="https://www.z1tv.hr/hr/livestream/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ordinacija-gumb"
+            >
+              <i className="bi bi-play-circle"></i>
+              Gledaj uživo
+            </a>
           </div>
 
           <div className="ordinacija-povratak">
             <Link to="/emisije">
-              <i className="bi bi-arrow-left"></i> Sve emisije
+              <i className="bi bi-arrow-left"></i>
+              {" "}Sve emisije
             </Link>
           </div>
         </div>
