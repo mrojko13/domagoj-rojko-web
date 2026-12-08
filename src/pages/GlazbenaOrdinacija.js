@@ -28,24 +28,29 @@ function GlazbenaOrdinacija() {
       <section className="ordinacija-livestream">
         <div className="container">
           <div className="ordinacija-kartica">
-            <p className="nadnaslov">Z1 LIVE</p>
+            <div className="ordinacija-kartica-sadrzaj">
+              <p className="ordinacija-kartica-nadnaslov">
+                <span></span>
+                Z1 TELEVIZIJA · UŽIVO
+              </p>
 
-            <h2>Pratite emisiju uživo</h2>
+              <h2>Pratite emisiju uživo</h2>
 
-            <p>
-              Uključite se u program Z1 televizije i
-              uživajte u glazbenom sadržaju.
-            </p>
+              <p className="ordinacija-kartica-opis">
+                Uključite se u program Z1 televizije i
+                uživajte u glazbi, razgovorima i zanimljivim gostima.
+              </p>
 
-            <a
-              href="https://www.z1tv.hr/hr/livestream/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ordinacija-gumb"
-            >
-              <i className="bi bi-play-circle"></i>
-              Gledaj uživo
-            </a>
+              <a
+                href="https://www.z1tv.hr/hr/livestream/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ordinacija-gumb"
+              >
+                <i className="bi bi-play-circle"></i>
+                Gledaj uživo
+              </a>
+            </div>
           </div>
 
           <div className="ordinacija-povratak">

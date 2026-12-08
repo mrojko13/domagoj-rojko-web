@@ -1,0 +1,261 @@
+
+/* =========================================
+   VREMENSKA CRTA – PROFESIONALNI PUT
+========================================= */
+
+.vremenska-crta {
+    padding: 85px 20px 100px;
+    background-color: #20232B;
+    color: #DCE8F2;
+}
+
+.vremenska-crta .container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* NASLOV */
+
+.vremenska-crta-naslov {
+    max-width: 720px;
+    margin: 0 auto 75px;
+    text-align: center;
+}
+
+.vremenska-crta-naslov .nadnaslov {
+    margin-bottom: 15px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.vremenska-crta-naslov h2 {
+    margin-bottom: 18px;
+    color: #F4F0E8;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.vremenska-crta-naslov > p:last-child {
+    margin: 0;
+    color: #B8C5D2;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* GLAVNA VREMENSKA CRTA */
+
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: rgba(54, 184, 220, 0.65);
+    transform: translateX(-50%);
+}
+
+/* POJEDINAČNI DOGAĐAJ */
+
+.timeline-stavka {
+    position: relative;
+    display: flex;
+    width: 50%;
+    padding: 0 45px 55px 0;
+}
+
+.timeline-stavka:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 55px 45px;
+}
+
+/* TOČKA NA LINIJI */
+
+.timeline-tocka {
+    position: absolute;
+    top: 28px;
+    right: -9px;
+    z-index: 2;
+    width: 18px;
+    height: 18px;
+    border: 4px solid #20232B;
+    border-radius: 50%;
+    background-color: #36B8DC;
+    box-shadow: 0 0 0 2px #36B8DC;
+}
+
+.timeline-stavka:nth-child(even) .timeline-tocka {
+    right: auto;
+    left: -9px;
+}
+
+/* KARTICA */
+
+.timeline-kartica {
+    width: 100%;
+    padding: 28px;
+    background-color: #29313D;
+    border: 1px solid rgba(220, 232, 242, 0.10);
+    border-left: 3px solid #36B8DC;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-kartica:hover {
+    border-color: rgba(54, 184, 220, 0.6);
+    transform: translateY(-4px);
+}
+
+/* KATEGORIJA */
+
+.timeline-kategorija {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #36B8DC;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* GODINA */
+
+.timeline-razdoblje {
+    margin: 0 0 10px;
+    color: #36B8DC;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* NASLOV DOGAĐAJA */
+
+.timeline-kartica h3 {
+    margin: 0 0 14px;
+    color: #F4F0E8;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+/* OPIS */
+
+.timeline-opis {
+    margin: 0;
+    color: #B8C5D2;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+/* FOTOGRAFIJA */
+
+.timeline-fotografija {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    margin-top: 22px;
+    object-fit: contain;
+    background-color: #20232B;
+}
+
+/* STATUS */
+
+.timeline-status {
+    max-width: 700px;
+    margin: 35px auto;
+    padding: 25px;
+    background-color: #29313D;
+    border-left: 3px solid #36B8DC;
+    color: #DCE8F2;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TABLETI
+========================================= */
+
+@media (max-width: 768px) {
+    .vremenska-crta {
+        padding: 65px 20px 75px;
+    }
+
+    .vremenska-crta-naslov {
+        margin-bottom: 55px;
+    }
+
+    .timeline::before {
+        left: 9px;
+    }
+
+    .timeline-stavka,
+    .timeline-stavka:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding: 0 0 35px 38px;
+    }
+
+    .timeline-tocka,
+    .timeline-stavka:nth-child(even) .timeline-tocka {
+        top: 25px;
+        right: auto;
+        left: 0;
+    }
+
+    .timeline-kartica {
+        padding: 23px;
+    }
+
+    .timeline-kartica h3 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   MOBITELI
+========================================= */
+
+@media (max-width: 480px) {
+    .vremenska-crta {
+        padding: 55px 15px 65px;
+    }
+
+    .vremenska-crta-naslov h2 {
+        font-size: 30px;
+    }
+
+    .vremenska-crta-naslov > p:last-child {
+        font-size: 15px;
+    }
+
+    .timeline-stavka,
+    .timeline-stavka:nth-child(even) {
+        padding-left: 30px;
+        padding-bottom: 28px;
+    }
+
+    .timeline-kartica {
+        padding: 19px;
+    }
+
+    .timeline-razdoblje {
+        font-size: 22px;
+    }
+
+    .timeline-kartica h3 {
+        font-size: 18px;
+    }
+
+    .timeline-opis {
+        font-size: 14px;
+    }
+}

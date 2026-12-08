@@ -1,13 +1,9 @@
 
 /* =========================================
    GLAZBENA ORDINACIJA
-   GLAVNI STILOVI STRANICE
 ========================================= */
 
-
-/* =========================================
-   UVOD EMISIJE
-========================================= */
+/* UVOD */
 
 .glazbena-ordinacija-uvod {
     padding: 85px 20px 65px;
@@ -39,14 +35,11 @@
     margin: 0 auto;
     color: #DCE8F2;
     font-size: 18px;
-    font-weight: 400;
     line-height: 1.7;
 }
 
 
-/* =========================================
-   TERMIN EMITIRANJA – KUĆICA
-========================================= */
+/* TERMIN EMITIRANJA */
 
 .ordinacija-termin {
     display: inline-flex;
@@ -61,13 +54,6 @@
     font-size: 15px;
     font-weight: 600;
     line-height: 1.5;
-    transition: border-color 0.25s ease,
-                background-color 0.25s ease;
-}
-
-.ordinacija-termin:hover {
-    background-color: #303B49;
-    border-color: #36B8DC;
 }
 
 .ordinacija-termin i {
@@ -80,9 +66,7 @@
 }
 
 
-/* =========================================
-   PRIJENOS UŽIVO
-========================================= */
+/* PRIJENOS UŽIVO */
 
 .ordinacija-livestream {
     padding: 75px 20px 85px;
@@ -91,49 +75,93 @@
     text-align: center;
 }
 
+
+/* VELIKA KARTICA */
+
 .ordinacija-kartica {
     display: flex;
     align-items: center;
     justify-content: center;
     max-width: 850px;
-    min-height: 260px;
+    min-height: 300px;
     margin: 0 auto;
-    padding: 45px 30px;
+    padding: 55px 35px;
     background-color: #20232B;
     border: 1px solid rgba(54, 184, 220, 0.45);
     text-align: center;
+    position: relative;
 }
 
-.ordinacija-kartica > div {
-    max-width: 600px;
+.ordinacija-kartica::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 75px;
+    height: 3px;
+    background-color: #36B8DC;
+    transform: translateX(-50%);
 }
+
+.ordinacija-kartica-sadrzaj {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 620px;
+    width: 100%;
+}
+
+
+/* NADNASLOV KARTICE */
+
+.ordinacija-kartica-nadnaslov {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: #36B8DC;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ordinacija-kartica-nadnaslov span {
+    width: 8px;
+    height: 8px;
+    background-color: #36B8DC;
+    border-radius: 50%;
+}
+
+
+/* NASLOV I OPIS */
 
 .ordinacija-kartica h2 {
-    margin: 0 0 15px;
+    margin: 0 0 17px;
     color: #F4F0E8;
-    font-size: clamp(27px, 4vw, 34px);
+    font-size: clamp(28px, 4vw, 36px);
     font-weight: 700;
     letter-spacing: -0.5px;
+    line-height: 1.25;
 }
 
-.ordinacija-kartica p {
-    margin: 0 0 25px;
+.ordinacija-kartica-opis {
+    max-width: 540px;
+    margin: 0 0 30px;
     color: #DCE8F2;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 
-/* =========================================
-   GUMB – GLEDAJ UŽIVO
-========================================= */
+/* GUMB */
 
 .ordinacija-gumb {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 13px 25px;
+    gap: 11px;
+    padding: 14px 30px;
     background-color: #36B8DC;
     border: 1px solid #36B8DC;
     color: #171A21;
@@ -152,13 +180,11 @@
 }
 
 .ordinacija-gumb i {
-    font-size: 18px;
+    font-size: 19px;
 }
 
 
-/* =========================================
-   POVRATAK NA POPIS EMISIJA
-========================================= */
+/* POVRATAK */
 
 .ordinacija-povratak {
     margin-top: 45px;
@@ -181,9 +207,7 @@
 }
 
 
-/* =========================================
-   TABLETI
-========================================= */
+/* TABLETI */
 
 @media (max-width: 768px) {
 
@@ -209,15 +233,13 @@
     }
 
     .ordinacija-kartica {
-        min-height: 230px;
-        padding: 35px 25px;
+        min-height: 280px;
+        padding: 45px 25px;
     }
 }
 
 
-/* =========================================
-   MOBITELI
-========================================= */
+/* MOBITELI */
 
 @media (max-width: 480px) {
 
@@ -256,20 +278,26 @@
     }
 
     .ordinacija-kartica {
-        min-height: auto;
-        padding: 35px 20px;
+        min-height: 260px;
+        padding: 40px 20px;
+    }
+
+    .ordinacija-kartica-nadnaslov {
+        font-size: 11px;
+        letter-spacing: 1.5px;
     }
 
     .ordinacija-kartica h2 {
-        font-size: 26px;
+        font-size: 27px;
     }
 
-    .ordinacija-kartica p {
-        font-size: 15px;
+    .ordinacija-kartica-opis {
+        font-size: 14px;
+        line-height: 1.7;
     }
 
     .ordinacija-gumb {
-        padding: 12px 20px;
+        padding: 12px 22px;
         font-size: 14px;
     }
 
