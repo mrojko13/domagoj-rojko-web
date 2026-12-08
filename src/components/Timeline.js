@@ -4,86 +4,87 @@ import "../styles/timeline.css";
 const dogadaji = [
   {
     godina: "1998. – 2002.",
-    kategorija: "OBRAZOVANJE",
-    naslov: "Zrakoplovna tehnička škola",
-    opis: "Obrazovanje u Zrakoplovnoj tehničkoj školi Rudolfa Perešina u Velikoj Gorici. Prvi koraci profesionalnog puta u tehničkom području.",
+    naslov: "Zrakoplovna tehnička škola Rudolfa Perešina",
+    opis:
+      "Svoje srednjoškolsko obrazovanje završio sam u Zrakoplovnoj tehničkoj školi Rudolfa Perešina u Velikoj Gorici.",
+    kategorija: "VELIKA GORICA",
   },
   {
     godina: "2003. – 2015.",
-    kategorija: "RADIO I PRODUKCIJA",
     naslov: "Radio Antena Zagreb",
-    opis: "Rad kao tonski operater. Snimanje i montaža emisija, vijesti i priloga, tonska realizacija programa uživo, produkcija reklama i terenski radijski prijenosi.",
+    opis:
+      "Radio je postao važan dio mog profesionalnog života. Radio sam kao tonski operater, snimao i montirao priloge i emisije, izrađivao džinglove te sudjelovao u realizaciji programa i prijenosima s terena.",
+    kategorija: "RADIO ANTENA ZAGREB",
   },
   {
     godina: "Ljeto 2006.",
-    kategorija: "PRVI VODITELJSKI ANGAŽMAN",
-    naslov: "Narodni vez – Narodni radio",
-    opis: "Početak voditeljskog rada u nedjeljnoj jutarnjoj emisiji Narodni vez, uz Dragu Rubalu.",
+    naslov: "Narodni vez",
+    opis:
+      "Napravio sam prve voditeljske korake u nedjeljnoj jutarnjoj emisiji Narodni vez, koju sam radio s Dragom Rubalom.",
+    kategorija: "NARODNI RADIO",
   },
   {
     godina: "2006.",
-    kategorija: "RADIJSKA EMISIJA",
     naslov: "Zvuci moga kraja",
-    opis: "Početak rada na emisiji koja se emitirala petkom navečer na Narodnom radiju. Drago Rubala bio je voditelj, a Domagoj Rojko suvoditelj.",
+    opis:
+      "Postao sam dio emisije Zvuci moga kraja na Narodnom radiju, u kojoj sam surađivao s Dragom Rubalom kao suvoditelj.",
+    kategorija: "NARODNI RADIO",
   },
   {
     godina: "2008.",
-    kategorija: "TELEVIZIJA",
     naslov: "Rubala Show",
-    opis: "Prvi televizijski angažman i ulazak u svijet televizijskog programa kroz emisiju Rubala Show.",
+    opis:
+      "Zakoračio sam i u televizijski svijet sudjelovanjem u emisiji Rubala Show, čime je započelo novo poglavlje mog rada pred kamerama.",
+    kategorija: "TELEVIZIJSKI POČECI",
   },
   {
     godina: "2015.",
-    kategorija: "Z1 TELEVIZIJA",
     naslov: "Nedjelja popodne uz Dragu Rubalu",
-    opis: "Nakon televizijske pauze nastavlja se suradnja na Z1 televiziji. Domagoj Rojko sudjeluje kao suvoditelj i producent emisije.",
+    opis:
+      "Vratio sam se na male ekrane kao suvoditelj i producent emisije Nedjelja popodne uz Dragu Rubalu.",
+    kategorija: "Z1 TELEVIZIJA",
   },
   {
     godina: "2018.",
-    kategorija: "Z1 TELEVIZIJA",
     naslov: "Rubala Show",
-    opis: "Nastavak televizijskog projekta Rubala Show, s nedjeljnim emitiranjem od 19:55 sati.",
+    opis:
+      "Nastavljeno je emitiranje emisije Rubala Show na Z1 televiziji, a ja sam nastavio razvijati svoje televizijsko iskustvo.",
+    kategorija: "Z1 TELEVIZIJA",
   },
   {
     godina: "2022.",
-    kategorija: "Z1 TELEVIZIJA",
     naslov: "Glazbena ordinacija",
-    opis: "Početak emitiranja Glazbene ordinacije subotom od 20 sati. Emisija donosi razgovore s glazbenicima i priče iz svijeta glazbe.",
+    opis:
+      "Pokrenuta je Glazbena ordinacija, emisija posvećena glazbi, izvođačima i razgovorima o glazbenim temama.",
+    kategorija: "Z1 TELEVIZIJA",
   },
   {
     godina: "Rujan 2025.",
-    kategorija: "SAMOSTALNO VODITELJSTVO",
-    naslov: "Rubala Show – samostalno voditeljstvo",
-    opis: "Preuzimanje samostalnog vođenja emisije Rubala Show na Z1 televiziji i novi korak u profesionalnom razvoju.",
-    istaknuto: true,
-  },
-  {
-    godina: "Rujan 2025.",
-    kategorija: "SAMOSTALNO VODITELJSTVO",
-    naslov: "Glazbena ordinacija – samostalno voditeljstvo",
-    opis: "Samostalno vođenje Glazbene ordinacije i nastavak predstavljanja glazbenih izvođača, njihovih pjesama i priča.",
-    istaknuto: true,
+    naslov: "Novo poglavlje na Z1 televiziji",
+    opis:
+      "Preuzeo sam voditeljsku ulogu u emisijama Rubala Show i Glazbena ordinacija, nastavljajući njihov razvoj kroz vlastiti urednički i voditeljski pristup.",
+    kategorija: "Z1 TELEVIZIJA",
   },
   {
     godina: "Siječanj 2026.",
-    kategorija: "NOVI VODITELJSKI PROJEKT",
     naslov: "Uhvati ritam uz Domagoja Rojka",
-    opis: "Nedjeljna emisija dobiva novi naziv i nastavlja se kao samostalni voditeljski projekt.",
-    istaknuto: true,
+    opis:
+      "Nedjeljna emisija dobila je novo ime – Uhvati ritam uz Domagoja Rojka. Time je započelo novo poglavlje emisije i mog televizijskog rada.",
+    kategorija: "Z1 TELEVIZIJA",
   },
   {
     godina: "Ožujak 2026.",
-    kategorija: "DMC TELEVIZIJA",
     naslov: "Glazbeni ringišpil",
-    opis: "Početak rada na DMC televiziji i novom glazbenom televizijskom projektu posvećenom izvođačima i glazbi.",
-    istaknuto: true,
+    opis:
+      "Započeo sam novi televizijski angažman u emisiji Glazbeni ringišpil, posvećenoj glazbi i izvođačima.",
+    kategorija: "DMC TELEVIZIJA",
   },
   {
     godina: "Listopad 2026.",
-    kategorija: "RADIO BANOVINA",
     naslov: "Zvuci moga kraja",
-    opis: "Novi radijski angažman na Radio Banovini i nastavak priče emisije Zvuci moga kraja.",
-    istaknuto: true,
+    opis:
+      "Vratio sam se radijskom programu i nastavio priču emisije Zvuci moga kraja, koja je obilježila i moje prve voditeljske korake još 2006. godine.",
+    kategorija: "RADIO BANOVINA",
   },
 ];
 
@@ -91,37 +92,34 @@ function Timeline() {
   return (
     <section className="vremenska-crta">
       <div className="container">
-        <div className="vremenska-crta-naslov">
-          <p className="nadnaslov">MOJ PROFESIONALNI PUT</p>
+        <div className="timeline-uvod">
+          <p className="nadnaslov">MOJ PUT KROZ GODINE</p>
 
-          <h2>Priča kroz godine</h2>
+          <h2>Moj profesionalni put</h2>
+
+          <span className="timeline-naslov-crta"></span>
 
           <p>
-            Od prvih koraka u radijskoj produkciji do
-            samostalnih televizijskih i radijskih emisija.
-            Put obilježen glazbom, ljudima i pričama.
+            Svaka godina donijela je novo iskustvo, susret i priču.
+            Ovo su trenuci koji su oblikovali moj put kroz svijet
+            radija i televizije.
           </p>
         </div>
 
         <div className="timeline">
           {dogadaji.map((dogadaj, index) => (
             <article
-              className={`timeline-stavka ${
-                dogadaj.istaknuto ? "timeline-istaknuto" : ""
-              }`}
+              className="timeline-stavka"
               key={`${dogadaj.godina}-${index}`}
             >
-              <span
-                className="timeline-tocka"
-                aria-hidden="true"
-              />
+              <span className="timeline-tocka"></span>
 
               <div className="timeline-kartica">
                 <span className="timeline-kategorija">
                   {dogadaj.kategorija}
                 </span>
 
-                <p className="timeline-razdoblje">
+                <p className="timeline-godina">
                   {dogadaj.godina}
                 </p>
 
@@ -136,15 +134,9 @@ function Timeline() {
         </div>
 
         <div className="timeline-zakljucak">
-          <span className="timeline-zakljucak-crta" />
-
-          <h3>Priča se nastavlja...</h3>
-
           <p>
-            Od prvih radijskih koraka do samostalnih
-            televizijskih i radijskih projekata –
-            glazba, ljudi i nove priče ostaju u središtu
-            mog profesionalnog puta.
+            Od prvih radijskih koraka do televizijskih i radijskih
+            projekata – moja priča se nastavlja.
           </p>
         </div>
       </div>
