@@ -20,12 +20,20 @@ function Home() {
   const [greskaEmisije, setGreskaEmisije] = useState(false);
   const [greskaClanci, setGreskaClanci] = useState(false);
 
+  const [uvodVidljiv, setUvodVidljiv] = useState(false);
+  const [emisijeVidljive, setEmisijeVidljive] = useState(false);
+
+  /* =========================================
+     DOHVAĆANJE PODATAKA IZ WORDPRESSA
+  ========================================= */
+
   useEffect(() => {
     fetch(`${API_URL}/emisija?_embed&per_page=100`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju emisija.");
         }
+
         return response.json();
       })
       .then((data) => {
@@ -39,6 +47,7 @@ function Home() {
           .sort((a, b) => {
             const redoslijedA =
               Number(a.acf?.redoslijed_prikaza) || 999;
+
             const redoslijedB =
               Number(b.acf?.redoslijed_prikaza) || 999;
 
@@ -59,6 +68,7 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju kategorije.");
         }
+
         return response.json();
       })
       .then((kategorije) => {
@@ -78,6 +88,7 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju članaka.");
         }
+
         return response.json();
       })
       .then((data) => {
@@ -91,6 +102,54 @@ function Home() {
       });
   }, []);
 
+  /* =========================================
+     ANIMACIJA UVODNE SEKCIJE
+  ========================================= */
+
+  useEffect(() => {
+    const sekcija = document.querySelector(".pocetna-uvod");
+
+    if (!sekcija) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setUvodVidljiv(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(sekcija);
+
+    return () => observer.disconnect();
+  }, []);
+
+  /* =========================================
+     ANIMACIJA SEKCIJE EMISIJA
+  ========================================= */
+
+  useEffect(() => {
+    const sekcija = document.querySelector(".emisije-sekcija");
+
+    if (!sekcija) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEmisijeVidljive(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(sekcija);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="home">
       <Helmet>
@@ -101,7 +160,8 @@ function Home() {
         />
       </Helmet>
 
-      {/* HERO SEKCIJA */}
+      {/* HERO */}
+
       <header className="hero-naslovna">
         <div className="hero-slika">
           <img
@@ -113,7 +173,7 @@ function Home() {
 
         <div className="hero-sadrzaj">
           <h1>Domagoj Rojko</h1>
-          <h2>Glazba, ljudi i priče koje ostaju.</h2>
+          <h2>Glazba, ljudi i priče koje ostaju</h2>
 
           <p className="hero-opis">
             Moj profesionalni put obilježili su susreti s ljudima,
@@ -123,11 +183,14 @@ function Home() {
         </div>
       </header>
 
-      {/* UVOD U EMISIJE */}
-      <section className="pocetna-uvod">
-        <div className="container">
-       
+      {/* UVOD U MOJ RAD */}
 
+      <section
+        className={`pocetna-uvod ${
+          uvodVidljiv ? "uvod-animacija" : ""
+        }`}
+      >
+        <div className="container">
           <h2>
             Upoznajte <span>moj rad</span>
           </h2>
@@ -137,12 +200,22 @@ function Home() {
             zanimljivih tema i susreta s gostima, svaka emisija
             donosi drukčiji sadržaj i novu perspektivu.
           </p>
+
         </div>
       </section>
 
       {/* EMISIJE */}
-      <section className="emisije-sekcija">
+
+      <section
+        className={`emisije-sekcija ${
+          emisijeVidljive ? "emisije-animacija" : ""
+        }`}
+      >
         <div className="container">
+          <div className="emisije-uvod">
+            <p className="emisije-nadnaslov">EMISIJE</p>
+          </div>
+
           {ucitavanjeEmisija && (
             <p className="emisije-status">
               Učitavanje emisija...
@@ -168,18 +241,14 @@ function Home() {
               const naslov =
                 emisija.title?.rendered || "Emisija";
 
-              const opis =
-                emisija.acf?.kratki_opis ||
-                emisija.excerpt?.rendered?.replace(/<[^>]*>/g, "") ||
-                "";
-
               const medij =
-                emisija.acf?.naziv_medija || "Glazbena emisija";
+                emisija.acf?.naziv_medija || "Emisija";
 
               const fotografija =
                 emisija._embedded?.["wp:featuredmedia"]?.[0];
 
               const slika =
+                fotografija?.media_details?.sizes?.large?.source_url ||
                 fotografija?.media_details?.sizes?.medium_large?.source_url ||
                 fotografija?.source_url;
 
@@ -193,13 +262,6 @@ function Home() {
                   className="emisija-kartica"
                   key={emisija.id}
                 >
-                  <div className="emisija-zaglavlje">
-                    <span className="emisija-medij">
-                      {medij}
-                    </span>
-                    <h3>{naslov}</h3>
-                  </div>
-
                   <Link
                     to={poveznica}
                     className="emisija-slika-link"
@@ -212,14 +274,19 @@ function Home() {
                         Fotografija uskoro
                       </div>
                     )}
-                  </Link>
 
-                  <div className="emisija-info">
-                    {opis && <p>{opis}</p>}
-                    <Link to={poveznica}>
-                      SAZNAJ VIŠE
-                    </Link>
-                  </div>
+                    <div className="emisija-slika-sadrzaj">
+                      <span className="emisija-medij">
+                        {medij}
+                      </span>
+
+                      <h3>{naslov}</h3>
+
+                      <span className="emisija-pogledaj">
+                        Pogledaj emisiju <span>→</span>
+                      </span>
+                    </div>
+                  </Link>
                 </article>
               );
             })}
@@ -228,11 +295,12 @@ function Home() {
       </section>
 
       {/* GLAZBENA EDUKACIJA */}
+
       <section className="blog-sekcija">
         <div className="container">
           <div className="blog-uvod">
             <p className="nadnaslov">
-              ZANIMLJIVOSTI I EDUKACIJA
+              ZANIMLJIVOSTI I EDUKACIJE
             </p>
 
             <h2>Glazbena edukacija</h2>
@@ -333,6 +401,7 @@ function Home() {
       </section>
 
       {/* KONTAKT */}
+
       <section className="kontakt-poziv">
         <div className="container">
           <p className="nadnaslov">
