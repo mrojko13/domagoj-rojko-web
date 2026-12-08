@@ -1,187 +1,267 @@
 
 /* =========================================
-   UVODNI DIO
+   GLAZBENA ORDINACIJA
+   GLAVNI STILOVI STRANICE
+========================================= */
+
+
+/* =========================================
+   UVOD EMISIJE
 ========================================= */
 
 .glazbena-ordinacija-uvod {
-    padding: 85px 0 60px;
+    padding: 85px 20px 65px;
     background-color: #20232B;
+    color: #F4F0E8;
     text-align: center;
 }
 
 .glazbena-ordinacija-uvod .nadnaslov {
     margin-bottom: 18px;
     color: #36B8DC;
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 700;
     letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .glazbena-ordinacija-uvod h1 {
-    margin-bottom: 20px;
+    margin: 0 0 22px;
     color: #F4F0E8;
-    font-size: clamp(36px, 5vw, 58px);
-    font-weight: 800;
-    letter-spacing: -1px;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
 }
 
 .glazbena-ordinacija-opis {
-    max-width: 650px;
+    max-width: 760px;
     margin: 0 auto;
     color: #DCE8F2;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
 }
 
+
 /* =========================================
-   TERMIN EMITIRANJA
+   TERMIN EMITIRANJA – KUĆICA
 ========================================= */
 
 .ordinacija-termin {
-    display: flex;
-    justify-content: center;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     margin-top: 25px;
+    padding: 14px 24px;
+    background-color: #29313D;
+    border: 1px solid rgba(54, 184, 220, 0.55);
     color: #F4F0E8;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: border-color 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.ordinacija-termin:hover {
+    background-color: #303B49;
+    border-color: #36B8DC;
 }
 
 .ordinacija-termin i {
     color: #36B8DC;
-    font-size: 18px;
+    font-size: 19px;
 }
 
-.ordinacija-termin-razdjelnik {
-    color: #36B8DC;
+.ordinacija-termin span {
+    color: #F4F0E8;
 }
+
 
 /* =========================================
-   GLEDANJE UŽIVO
+   PRIJENOS UŽIVO
 ========================================= */
 
 .ordinacija-livestream {
-    padding: 55px 0 75px;
-    background-color: #20232B;
-}
-
-.ordinacija-kartica {
-    max-width: 850px;
-    margin: 0 auto;
-    padding: 55px 30px;
+    padding: 75px 20px 85px;
     background-color: #29313D;
-    border: 1px solid rgba(54, 184, 220, 0.35);
+    color: #F4F0E8;
     text-align: center;
 }
 
-.ordinacija-kartica .nadnaslov {
-    margin-bottom: 15px;
-    color: #36B8DC;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
+.ordinacija-kartica {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 850px;
+    min-height: 260px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    background-color: #20232B;
+    border: 1px solid rgba(54, 184, 220, 0.45);
+    text-align: center;
+}
+
+.ordinacija-kartica > div {
+    max-width: 600px;
 }
 
 .ordinacija-kartica h2 {
-    margin-bottom: 15px;
+    margin: 0 0 15px;
     color: #F4F0E8;
-    font-size: clamp(25px, 3vw, 35px);
-    font-weight: 800;
+    font-size: clamp(27px, 4vw, 34px);
+    font-weight: 700;
     letter-spacing: -0.5px;
 }
 
 .ordinacija-kartica p {
-    margin-bottom: 28px;
+    margin: 0 0 25px;
     color: #DCE8F2;
     font-size: 16px;
     line-height: 1.7;
 }
 
+
+/* =========================================
+   GUMB – GLEDAJ UŽIVO
+========================================= */
+
 .ordinacija-gumb {
     display: inline-flex;
-    justify-content: center;
     align-items: center;
-    gap: 11px;
-    padding: 15px 32px;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
     background-color: #36B8DC;
-    color: #20232B;
-    font-size: 14px;
-    font-weight: 800;
+    border: 1px solid #36B8DC;
+    color: #171A21;
+    font-size: 15px;
+    font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
 }
 
 .ordinacija-gumb:hover {
-    background-color: #267FC5;
-    color: #FFFFFF;
+    background-color: transparent;
+    border-color: #36B8DC;
+    color: #36B8DC;
 }
 
 .ordinacija-gumb i {
-    font-size: 19px;
+    font-size: 18px;
 }
 
+
 /* =========================================
-   POVRATAK
+   POVRATAK NA POPIS EMISIJA
 ========================================= */
 
 .ordinacija-povratak {
-    margin-top: 40px;
+    margin-top: 45px;
     text-align: center;
 }
 
 .ordinacija-povratak a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     color: #36B8DC;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
 }
 
 .ordinacija-povratak a:hover {
     color: #F4F0E8;
 }
 
+
 /* =========================================
-   FOKUS
+   TABLETI
 ========================================= */
 
-.ordinacija-gumb:focus-visible,
-.ordinacija-povratak a:focus-visible {
-    outline: 2px solid #F4F0E8;
-    outline-offset: 4px;
+@media (max-width: 768px) {
+
+    .glazbena-ordinacija-uvod {
+        padding: 65px 20px 50px;
+    }
+
+    .glazbena-ordinacija-uvod h1 {
+        font-size: 40px;
+    }
+
+    .glazbena-ordinacija-opis {
+        font-size: 16px;
+    }
+
+    .ordinacija-termin {
+        padding: 13px 20px;
+        font-size: 14px;
+    }
+
+    .ordinacija-livestream {
+        padding: 60px 15px 70px;
+    }
+
+    .ordinacija-kartica {
+        min-height: 230px;
+        padding: 35px 25px;
+    }
 }
+
 
 /* =========================================
    MOBITELI
 ========================================= */
 
-@media (max-width: 576px) {
+@media (max-width: 480px) {
 
     .glazbena-ordinacija-uvod {
-        padding: 55px 15px 40px;
+        padding: 55px 15px 45px;
+    }
+
+    .glazbena-ordinacija-uvod .nadnaslov {
+        font-size: 13px;
+        letter-spacing: 1.5px;
     }
 
     .glazbena-ordinacija-uvod h1 {
+        font-size: 32px;
         letter-spacing: -0.5px;
     }
 
     .glazbena-ordinacija-opis {
         font-size: 15px;
+        line-height: 1.6;
     }
 
     .ordinacija-termin {
-        flex-wrap: wrap;
         gap: 8px;
-        font-size: 14px;
+        margin-top: 22px;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    .ordinacija-termin i {
+        font-size: 17px;
     }
 
     .ordinacija-livestream {
-        padding: 40px 15px 55px;
+        padding: 45px 12px 55px;
     }
 
     .ordinacija-kartica {
-        padding: 40px 20px;
+        min-height: auto;
+        padding: 35px 20px;
+    }
+
+    .ordinacija-kartica h2 {
+        font-size: 26px;
     }
 
     .ordinacija-kartica p {
@@ -189,7 +269,11 @@
     }
 
     .ordinacija-gumb {
-        width: 100%;
-        padding: 14px 20px;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .ordinacija-povratak {
+        margin-top: 35px;
     }
 }
