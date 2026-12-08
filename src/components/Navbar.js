@@ -44,16 +44,26 @@ function Navbar() {
             </li>
 
             <li className="nav-item emisije-dropdown">
-              <button
-                type="button"
-                className="nav-link emisije-dropdown-gumb"
-                onClick={() => setEmisijeOpen(!emisijeOpen)}
-                aria-expanded={emisijeOpen}
-                aria-controls="podizbornik-emisije"
-              >
-                EMISIJE
-                <i className="bi bi-chevron-down"></i>
-              </button>
+              <div className="emisije-navigacija">
+                <NavLink
+                  to="/emisije"
+                  className="nav-link"
+                  onClick={closeMenu}
+                >
+                  EMISIJE
+                </NavLink>
+
+                <button
+                  type="button"
+                  className="emisije-dropdown-gumb"
+                  onClick={() => setEmisijeOpen(!emisijeOpen)}
+                  aria-expanded={emisijeOpen}
+                  aria-controls="podizbornik-emisije"
+                  aria-label="Otvori podizbornik emisija"
+                >
+                  <i className="bi bi-chevron-down"></i>
+                </button>
+              </div>
 
               <ul
                 id="podizbornik-emisije"
@@ -62,14 +72,11 @@ function Navbar() {
                 }`}
               >
                 <li>
-                  <NavLink to="/emisije" onClick={closeMenu}>
-                    SVE EMISIJE
-                  </NavLink>
-                </li>
-
-                <li>
-                  <NavLink to="/emisije/uhvati-ritam-uz-domagoja-rojka" onClick={closeMenu}>
-                    Uhvati ritam
+                  <NavLink
+                    to="/emisije/uhvati-ritam-uz-domagoja-rojka"
+                    onClick={closeMenu}
+                  >
+                    Uhvati ritam uz Domagoja Rojka
                   </NavLink>
                 </li>
 
@@ -100,6 +107,12 @@ function Navbar() {
                   </NavLink>
                 </li>
               </ul>
+            </li>
+
+            <li className="nav-item">
+              <NavLink to="/kviz" className="nav-link" onClick={closeMenu}>
+                KVIZ
+              </NavLink>
             </li>
 
             <li className="nav-item">

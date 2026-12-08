@@ -23,53 +23,82 @@
 
 
 /* ========================================
-   PADAJUĆI IZBORNIK EMISIJE
+   NAVIGACIJA EMISIJE
 ======================================== */
 
 .emisije-dropdown {
     position: relative;
 }
 
+.emisije-navigacija {
+    display: flex;
+    align-items: center;
+}
+
+.emisije-navigacija .nav-link {
+    margin-right: 0;
+}
+
 .emisije-dropdown-gumb {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px;
+    justify-content: center;
+    padding: 8px 10px;
     border: none;
     background: transparent;
-    font: inherit;
-    white-space: nowrap;
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
     cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.emisije-dropdown-gumb:hover {
+    color: #d6b36a;
 }
 
 .emisije-dropdown-gumb i {
     font-size: 11px;
 }
 
+
+/* ========================================
+   PADAJUĆI IZBORNIK
+======================================== */
+
 .emisije-dropdown-izbornik {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
-    z-index: 1000;
+    z-index: 1050;
     min-width: 230px;
     margin: 0;
     padding: 10px 0;
     border: 1px solid #414751;
     background-color: #20232B;
     list-style: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .emisije-dropdown-izbornik.show {
     display: block;
 }
 
+.emisije-dropdown-izbornik li {
+    display: block;
+    width: 100%;
+}
+
 .emisije-dropdown-izbornik a {
     display: block;
     padding: 11px 18px;
     color: #DCE8F2;
+    font-family: "Montserrat", sans-serif;
     font-size: 13px;
+    font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     transition:
         color 0.3s ease,
         background-color 0.3s ease;
@@ -87,6 +116,7 @@
 ======================================== */
 
 .navbar .nav-link:focus-visible,
+.emisije-dropdown-gumb:focus-visible,
 .emisije-dropdown-izbornik a:focus-visible {
     outline: 2px solid #d6b36a;
     outline-offset: 3px;
@@ -98,16 +128,34 @@
 ======================================== */
 
 @media (max-width: 991px) {
+
+    .navbar .navbar-nav {
+        padding-top: 15px;
+    }
+
+    .navbar .nav-link {
+        margin-left: 0;
+    }
+
+    .emisije-navigacija {
+        justify-content: flex-start;
+    }
+
     .emisije-dropdown-gumb {
-        width: 100%;
-        text-align: left;
+        padding: 8px 12px;
     }
 
     .emisije-dropdown-izbornik {
         position: static;
         width: 100%;
-        padding-left: 15px;
+        min-width: 0;
+        padding: 5px 0 5px 15px;
         border: none;
         background-color: transparent;
+        box-shadow: none;
+    }
+
+    .emisije-dropdown-izbornik a {
+        padding: 10px 15px;
     }
 }
