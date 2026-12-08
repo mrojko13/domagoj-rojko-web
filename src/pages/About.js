@@ -15,7 +15,6 @@ function About() {
       <header className="o-meni-naslov">
         <div className="o-meni-hero">
           <div className="o-meni-tekst">
-            <p className="nadnaslov">MOJ PROFESIONALNI PUT</p>
 
             <h1>
               Domagoj <span>Rojko</span>
@@ -30,9 +29,7 @@ function About() {
               nas povezuju i podsjećaju na to tko smo i odakle dolazimo.
             </p>
 
-            <Link to="/emisije" className="o-meni-gumb">
-              Upoznajte moje emisije
-            </Link>
+          
           </div>
 
           <div className="o-meni-fotografija">
@@ -181,11 +178,6 @@ function About() {
                 kada pjesma završi.
               </p>
 
-              <div className="moja-prica-zavrsni-gumb">
-                <Link to="/emisije" className="o-meni-gumb">
-                  Pogledajte moje emisije
-                </Link>
-              </div>
             </div>
 
           </div>

@@ -93,7 +93,7 @@ function Timeline() {
     <section className="vremenska-crta">
       <div className="container">
         <div className="timeline-uvod">
-          <p className="nadnaslov">MOJ PUT KROZ GODINE</p>
+    
 
           <h2>Moj profesionalni put</h2>
 

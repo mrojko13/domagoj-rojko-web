@@ -119,15 +119,24 @@
 
 /* GUMBI */
 
+
+
 .o-meni-gumb {
-  display: inline-block;
-  padding: 15px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 28px;
   border: 2px solid #36B8DC;
-  background-color: #36B8DC;
-  color: #20232B;
+  border-radius: 24px;
+  background-color: transparent;
+  color: #36B8DC;
+  font-family: "Montserrat", sans-serif;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   transition: background-color 0.3s ease,
               color 0.3s ease,
@@ -135,11 +144,27 @@
 }
 
 .o-meni-gumb:hover {
-  background-color: transparent;
-  color: #36B8DC;
+  background-color: #36B8DC;
+  color: #20232B;
   transform: translateY(-3px);
 }
 
+.o-meni-zavrsni-gumb {
+  margin-top: 35px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .o-meni-gumb {
+    min-height: 46px;
+    padding: 12px 23px;
+    font-size: 12px;
+  }
+
+  .moja-prica-zavrsni-gumb {
+    margin-top: 28px;
+  }
+}
 
 /* =========================================
    MOJA PRIČA - ZAJEDNIČKI IZGLED
