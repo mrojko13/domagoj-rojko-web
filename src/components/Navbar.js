@@ -68,7 +68,7 @@ function Navbar() {
                 </li>
 
                 <li>
-                  <NavLink to="/emisije/uhvati-ritam" onClick={closeMenu}>
+                  <NavLink to="/emisije/uhvati-ritam-uz-domagoja-rojka" onClick={closeMenu}>
                     Uhvati ritam
                   </NavLink>
                 </li>
