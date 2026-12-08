@@ -1,5 +1,4 @@
 
-
 /* =========================================
    STRANICA O MENI - OSNOVNE POSTAVKE
 ========================================= */
@@ -17,9 +16,8 @@
 }
 
 
-
 /* =========================================
-   HERO - VELIKA FOTOGRAFIJA I TEKST
+   HERO - UVODNI DIO
 ========================================= */
 
 .o-meni-naslov {
@@ -40,9 +38,6 @@
   min-height: 680px;
   margin: 0 auto;
 }
-
-
-/* FOTOGRAFIJA LIJEVO */
 
 .o-meni-fotografija {
   position: absolute;
@@ -72,9 +67,6 @@
     #20232B 100%
   );
 }
-
-
-/* TEKST DESNO */
 
 .o-meni-tekst {
   position: relative;
@@ -121,11 +113,11 @@
   margin-bottom: 32px;
   color: #C4CED9;
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 1.85;
 }
 
 
-/* GUMB */
+/* GUMBI */
 
 .o-meni-gumb {
   display: inline-block;
@@ -149,117 +141,67 @@
 }
 
 
-/* TABLETI */
-
-@media (max-width: 991px) {
-  .o-meni-hero {
-    min-height: 580px;
-  }
-
-  .o-meni-fotografija {
-    width: 58%;
-  }
-
-  .o-meni-tekst {
-    padding: 50px 5% 50px 0;
-  }
-
-  .o-meni-tekst h1 {
-    font-size: 42px;
-  }
-
-  .o-meni-tekst h2 {
-    font-size: 22px;
-  }
-}
-
-
-/* MOBITELI */
-
-@media (max-width: 767px) {
-  .o-meni-hero {
-    display: flex;
-    flex-direction: column;
-    min-height: auto;
-  }
-
-  .o-meni-fotografija {
-    position: relative;
-    left: 0;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-  }
-
-  .o-meni-fotografija img {
-    object-position: 65% center;
-  }
-
-  .o-meni-fotografija::after {
-    background: linear-gradient(
-      to bottom,
-      transparent 65%,
-      #20232B 100%
-    );
-  }
-
-  .o-meni-tekst {
-    width: 100%;
-    max-width: none;
-    padding: 25px 7% 60px;
-  }
-
-  .o-meni-tekst h1 {
-    font-size: 42px;
-  }
-
-  .o-meni-tekst h2 {
-    font-size: 23px;
-  }
-
-  .o-meni-uvod {
-    font-size: 16px;
-  }
-}
-
-
 /* =========================================
-   PROFESIONALNA PRIČA
+   MOJA PRIČA - ZAJEDNIČKI IZGLED
 ========================================= */
 
 .moja-prica {
-  padding: 100px 8%;
+  padding: 90px 6%;
   border-top: 1px solid rgba(220, 232, 242, 0.1);
 }
 
 .moja-prica-sadrzaj {
-  display: grid;
-  grid-template-columns: 0.8fr 1.4fr;
-  gap: 80px;
-  max-width: 1050px;
+  display: block;
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
+.moja-prica-naslov {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.moja-prica-naslov .nadnaslov {
+  margin-bottom: 15px;
+  color: #36B8DC;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
 .moja-prica-naslov h2 {
-  margin-bottom: 25px;
+  margin-bottom: 20px;
   color: #F4F0E8;
   font-family: "Montserrat", sans-serif;
   font-size: clamp(34px, 4vw, 46px);
   font-weight: 800;
+  line-height: 1.2;
 }
 
 .naslovna-crta {
   display: block;
   width: 75px;
   height: 4px;
+  margin: 0 auto;
   background-color: #36B8DC;
 }
 
+
+/* TEKST PRIČE */
+
+.moja-prica-tekst {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
 .moja-prica-tekst p {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   color: #C4CED9;
-  font-size: 17px;
-  line-height: 1.9;
+  font-size: 16px;
+  line-height: 1.85;
+  text-align: left;
 }
 
 .moja-prica-tekst p:last-child {
@@ -267,8 +209,37 @@
 }
 
 
+/* KRAĆE CJELINE U MOJOJ PRIČI */
+
+.moja-prica-blok {
+  margin-bottom: 34px;
+}
+
+.moja-prica-blok:last-child {
+  margin-bottom: 0;
+}
+
+.moja-prica-blok h3 {
+  margin-bottom: 13px;
+  color: #F4F0E8;
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.moja-prica-blok h3::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  margin: 0 12px 5px 0;
+  background-color: #36B8DC;
+}
+
+
 /* =========================================
-   NASLOV VREMENSKE CRTE
+   VREMENSKA CRTA - NASLOV
 ========================================= */
 
 .vremenska-crta {
@@ -429,38 +400,74 @@
 
 
 /* =========================================
+   ZAVRŠETAK - GLAZBA KOJA POVEZUJE
+========================================= */
+
+.moja-prica-zavrsetak {
+  padding-top: 85px;
+  padding-bottom: 100px;
+  background-color: #252A34;
+  border-top: 1px solid rgba(54, 184, 220, 0.22);
+}
+
+.moja-prica-zavrsetak .moja-prica-naslov {
+  margin-bottom: 40px;
+}
+
+.moja-prica-zavrsetak .moja-prica-tekst {
+  max-width: 920px;
+}
+
+.moja-prica-zavrsetak .moja-prica-tekst p {
+  margin-bottom: 22px;
+}
+
+.moja-prica-zavrsetak .moja-prica-zavrsna-misao {
+  margin-top: 32px;
+  margin-bottom: 30px;
+  padding: 24px 30px;
+  border-left: 4px solid #36B8DC;
+  background-color: #29313D;
+  color: #F4F0E8;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.moja-prica-zavrsni-gumb {
+  margin-top: 35px;
+  text-align: center;
+}
+
+
+/* =========================================
    TABLETI
 ========================================= */
 
 @media (max-width: 991px) {
-  .o-meni-naslov {
-    padding: 50px 5% 0;
-  }
-
   .o-meni-hero {
-    grid-template-columns: 1fr 0.9fr;
-    gap: 30px;
-    min-height: 540px;
+    min-height: 580px;
   }
 
   .o-meni-fotografija {
-    height: 540px;
+    width: 58%;
   }
 
   .o-meni-tekst {
-    padding: 35px 0;
+    padding: 50px 5% 50px 0;
   }
 
   .o-meni-tekst h1 {
-    font-size: clamp(42px, 5vw, 58px);
+    font-size: 42px;
+  }
+
+  .o-meni-tekst h2 {
+    font-size: 22px;
   }
 
   .moja-prica {
     padding: 80px 6%;
-  }
-
-  .moja-prica-sadrzaj {
-    gap: 45px;
   }
 
   .vremenska-crta {
@@ -474,41 +481,45 @@
 ========================================= */
 
 @media (max-width: 767px) {
-  .o-meni-naslov {
-    padding: 50px 6% 0;
-  }
-
   .o-meni-hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
     min-height: auto;
   }
 
   .o-meni-fotografija {
-    order: 1;
+    position: relative;
+    left: 0;
     width: 100%;
     height: auto;
-    min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .o-meni-fotografija img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+    object-position: 65% center;
+  }
+
+  .o-meni-fotografija::after {
+    background: linear-gradient(
+      to bottom,
+      transparent 65%,
+      #20232B 100%
+    );
   }
 
   .o-meni-tekst {
-    order: 2;
-    max-width: 100%;
-    padding: 35px 0 55px;
+    width: 100%;
+    max-width: none;
+    padding: 30px 7% 55px;
+    transform: none;
   }
 
   .o-meni-tekst h1 {
-    font-size: 48px;
+    font-size: 42px;
   }
 
   .o-meni-tekst h2 {
-    font-size: 20px;
+    font-size: 23px;
   }
 
   .o-meni-uvod {
@@ -516,12 +527,11 @@
   }
 
   .moja-prica {
-    padding: 70px 6%;
+    padding: 65px 6%;
   }
 
-  .moja-prica-sadrzaj {
-    grid-template-columns: 1fr;
-    gap: 35px;
+  .moja-prica-naslov {
+    margin-bottom: 35px;
   }
 
   .moja-prica-naslov h2 {
@@ -529,7 +539,17 @@
   }
 
   .moja-prica-tekst p {
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+
+  .moja-prica-blok {
+    margin-bottom: 28px;
+  }
+
+  .moja-prica-blok h3 {
+    font-size: 18px;
   }
 
   .vremenska-crta {
@@ -568,5 +588,20 @@
 
   .timeline-kartica h3 {
     font-size: 19px;
+  }
+
+  .moja-prica-zavrsetak {
+    padding-top: 65px;
+    padding-bottom: 75px;
+  }
+
+  .moja-prica-zavrsetak .moja-prica-zavrsna-misao {
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .moja-prica-zavrsni-gumb {
+    margin-top: 28px;
   }
 }
