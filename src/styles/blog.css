@@ -166,25 +166,40 @@
    POVEZNICE
 ========================================= */
 
+
+/* =========================================
+   CTA GUMBI – BLOG
+========================================= */
+
 .blog-link {
-    display: inline-block;
-    margin-top: 18px;
-    color: #36B8DC;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 13px 25px;
+    background-color: #36B8DC;
+    border: 1px solid #36B8DC;
+    color: #20232B;
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease;
 }
 
 .blog-link:hover {
+    background-color: #267FC5;
+    border-color: #267FC5;
     color: #F4F0E8;
 }
 
 .blog-kartica-tekst .blog-link {
     margin-top: auto;
-    padding-top: 20px;
+    padding: 13px 25px;
 }
+
 
 /* =========================================
    MREŽA OBJAVA
