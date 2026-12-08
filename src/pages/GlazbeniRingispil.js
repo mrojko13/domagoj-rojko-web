@@ -5,33 +5,30 @@ import "../styles/glazbeni-ringispil.css";
 function GlazbeniRingispil() {
   return (
     <>
-      {/* UVOD EMISIJE */}
       <header className="ringispil-uvod">
         <div className="container">
           <p className="nadnaslov">DMC TELEVIZIJA</p>
+
           <h1>Glazbeni ringišpil</h1>
+
+          <p className="ringispil-opis">
+            Glazbeno-zabavna emisija koja spaja razgovore
+            s gostima i glazbene spotove.
+          </p>
+
+          <div className="ringispil-termin">
+            <i className="bi bi-calendar-event"></i>
+            <span>Utorak</span>
+            <span>|</span>
+            <span>20:00 – 22:00</span>
+          </div>
         </div>
       </header>
 
-      {/* OPIS EMISIJE */}
-      <section className="ringispil-detalji">
-        <div className="container">
-          <p className="ringispil-opis">
-            Glazbeno-zabavna emisija koja se svakog utorka
-            od 20:00 do 22:00 emitira na DMC televiziji.
-          </p>
-
-          <p className="termin-emisije">
-            <i className="bi bi-calendar-event"></i>
-            Utorak | 20:00 – 22:00
-          </p>
-        </div>
-      </section>
-
-      {/* VIDEO ARHIVA */}
       <section className="ringispil-playlista">
         <div className="container">
           <p className="nadnaslov">VIDEO ARHIVA</p>
+
           <h2>Epizode emisije</h2>
 
           <div className="ringispil-video">
@@ -43,12 +40,13 @@ function GlazbeniRingispil() {
               allowFullScreen
             ></iframe>
           </div>
-        </div>
 
-        <div className="container text-center mt-5">
-          <Link to="/emisije" className="emisija-link">
-            <i className="bi bi-arrow-left"></i> Sve emisije
-          </Link>
+          <div className="ringispil-povratak">
+            <Link to="/emisije">
+              <i className="bi bi-arrow-left"></i>
+              {" "}Sve emisije
+            </Link>
+          </div>
         </div>
       </section>
     </>

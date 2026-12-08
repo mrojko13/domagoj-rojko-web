@@ -1,87 +1,132 @@
 
-/* UVOD */
+/* =========================================
+   GLAZBENI RINGIŠPIL
+   GLAVNI STILOVI STRANICE
+========================================= */
+
+
+/* =========================================
+   UVOD EMISIJE
+========================================= */
 
 .ringispil-uvod {
-    padding: 85px 0 65px;
+    padding: 85px 20px 65px;
     background-color: #20232B;
+    color: #F4F0E8;
     text-align: center;
 }
 
 .ringispil-uvod .nadnaslov {
     margin-bottom: 18px;
     color: #36B8DC;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .ringispil-uvod h1 {
     margin: 0;
-    color: #36B8DC;
-    font-size: clamp(36px, 5vw, 58px);
-    font-weight: 800;
+    color: #F4F0E8;
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
 }
 
 
-/* OPIS I TERMIN */
-
-.ringispil-detalji {
-    padding: 35px 0 45px;
-    background-color: #20232B;
-    text-align: center;
-}
+/* =========================================
+   OPIS EMISIJE
+========================================= */
 
 .ringispil-opis {
-    max-width: 750px;
-    margin: 0 auto 18px;
+    max-width: 760px;
+    margin: 0 auto;
     color: #DCE8F2;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
 }
 
-.ringispil-detalji .termin-emisije {
-    margin: 0;
-    color: #36B8DC;
-    font-size: 16px;
+
+/* =========================================
+   TERMIN EMITIRANJA – KUĆICA
+========================================= */
+
+.ringispil-termin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 14px 24px;
+    background-color: #29313D;
+    border: 1px solid rgba(54, 184, 220, 0.55);
+    color: #F4F0E8;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.5;
+    transition: border-color 0.25s ease,
+                background-color 0.25s ease;
 }
 
-.ringispil-detalji .termin-emisije i {
-    margin-right: 9px;
+.ringispil-termin:hover {
+    background-color: #303B49;
+    border-color: #36B8DC;
+}
+
+.ringispil-termin i {
+    color: #36B8DC;
+    font-size: 19px;
+}
+
+.ringispil-termin span {
+    color: #F4F0E8;
 }
 
 
-/* VIDEO ARHIVA */
+/* =========================================
+   VIDEO ARHIVA
+========================================= */
 
 .ringispil-playlista {
-    padding: 75px 0 80px;
-    background-color: #20232B;
+    padding: 75px 20px 85px;
+    background-color: #29313D;
+    color: #F4F0E8;
     text-align: center;
 }
 
 .ringispil-playlista .nadnaslov {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     color: #36B8DC;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .ringispil-playlista h2 {
-    margin-bottom: 35px;
+    margin: 0 0 35px;
     color: #F4F0E8;
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 800;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
 }
 
+
+/* =========================================
+   YOUTUBE PLAYLISTA
+========================================= */
+
 .ringispil-video {
-    position: relative;
     width: 100%;
-    max-width: 950px;
-    aspect-ratio: 16 / 9;
+    max-width: 1000px;
     margin: 0 auto;
     overflow: hidden;
     background-color: #171A21;
+    border: 1px solid rgba(54, 184, 220, 0.45);
+    aspect-ratio: 16 / 9;
 }
 
 .ringispil-video iframe {
@@ -92,18 +137,106 @@
 }
 
 
-/* MOBITELI */
+/* =========================================
+   POVRATAK NA POPIS EMISIJA
+========================================= */
 
-@media (max-width: 576px) {
+.ringispil-playlista .emisija-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #36B8DC;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.ringispil-playlista .emisija-link:hover {
+    color: #F4F0E8;
+}
+
+
+/* =========================================
+   TABLETI
+========================================= */
+
+@media (max-width: 768px) {
+
     .ringispil-uvod {
-        padding: 55px 0 40px;
+        padding: 65px 20px 50px;
+    }
+
+    .ringispil-uvod h1 {
+        font-size: 40px;
+    }
+
+    .ringispil-opis {
+        font-size: 16px;
+    }
+
+    .ringispil-termin {
+        padding: 13px 20px;
+        font-size: 14px;
+    }
+
+    .ringispil-playlista {
+        padding: 60px 15px 70px;
+    }
+
+    .ringispil-playlista h2 {
+        margin-bottom: 28px;
+    }
+}
+
+
+/* =========================================
+   MOBITELI
+========================================= */
+
+@media (max-width: 480px) {
+
+    .ringispil-uvod {
+        padding: 55px 15px 45px;
+    }
+
+    .ringispil-uvod .nadnaslov {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+    .ringispil-uvod h1 {
+        font-size: 32px;
+        letter-spacing: -0.5px;
     }
 
     .ringispil-opis {
         font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .ringispil-termin {
+        gap: 8px;
+        margin-top: 22px;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    .ringispil-termin i {
+        font-size: 17px;
     }
 
     .ringispil-playlista {
-        padding: 55px 0 60px;
+        padding: 45px 12px 55px;
+    }
+
+    .ringispil-playlista .nadnaslov {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+
+    .ringispil-playlista h2 {
+        font-size: 27px;
+        margin-bottom: 24px;
     }
 }
