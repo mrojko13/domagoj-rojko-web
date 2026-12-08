@@ -5,18 +5,9 @@
 
 .glazbena-hrvatska-uvod {
     padding: 65px 20px 55px;
-    background-color: #20232B;
+    background: #20232B;
     color: #F4F0E8;
     text-align: center;
-}
-
-.glazbena-hrvatska-uvod .nadnaslov,
-.karta-hrvatske .nadnaslov {
-    margin-bottom: 12px;
-    color: #36B8DC;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
 }
 
 .glazbena-hrvatska-uvod h1 {
@@ -45,9 +36,10 @@
 ========================================= */
 
 .karta-hrvatske {
+    position: relative;
     width: 100%;
     padding: 35px 0 75px;
-    background-color: #20232B;
+    background: #20232B;
     color: #DCE8F2;
 }
 
@@ -84,7 +76,7 @@
     width: 100%;
     height: 100%;
     padding: 25px;
-    background-color: #29313D;
+    background: #29313D;
     border: 1px solid #46515E;
 }
 
@@ -93,10 +85,6 @@
     padding-bottom: 17px;
     border-bottom: 1px solid #46515E;
     text-align: center;
-}
-
-.karta-naslov .nadnaslov {
-    margin-bottom: 7px;
 }
 
 .karta-naslov h2 {
@@ -117,7 +105,7 @@
 
 
 /* =========================================
-   BOJE REGIJA
+   BOJE REGIJA – USKLAĐENA PALETA
 ========================================= */
 
 .glazbena-regija {
@@ -126,43 +114,43 @@
     stroke-linejoin: round;
     cursor: pointer;
     transition:
-        filter 0.2s ease,
-        stroke-width 0.2s ease,
-        opacity 0.2s ease;
+        fill 0.25s ease,
+        filter 0.25s ease,
+        stroke-width 0.25s ease;
 }
 
 .regija-medimurje {
-    fill: #A6B985;
+    fill: #82BFCB;
 }
 
 .regija-zagorje {
-    fill: #E9C66D;
+    fill: #6FA8C8;
 }
 
 .regija-sredisnja {
-    fill: #8FA77C;
+    fill: #8BB7C9;
 }
 
 .regija-slavonija {
-    fill: #D98255;
+    fill: #579DBD;
 }
 
 .regija-istra {
-    fill: #79AFC0;
+    fill: #79B9B0;
 }
 
 .regija-lika {
-    fill: #A0AD70;
+    fill: #7397B8;
 }
 
 .regija-dalmacija {
-    fill: #DDAA58;
+    fill: #36B8DC;
 }
 
 .glazbena-regija:hover,
 .glazbena-regija:focus-visible,
 .glazbena-regija.aktivna {
-    filter: brightness(1.12) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+    filter: brightness(1.12) drop-shadow(0 4px 7px rgba(54, 184, 220, 0.3));
     stroke: #36B8DC;
     stroke-width: 7;
     outline: none;
@@ -187,6 +175,11 @@
     user-select: none;
 }
 
+.naziv-regije-dalmacija {
+    font-size: 17px;
+    font-weight: 800;
+}
+
 .ukrasne-note {
     fill: #8CA7BE;
     opacity: 0.35;
@@ -207,122 +200,106 @@
    POPIS REGIJA
 ========================================= */
 
-.regije-izbornik {
-    height: 100%;
-    padding: 28px 25px;
-    background-color: #29313D;
-    border: 1px solid #46515E;
-}
-
-.regije-izbornik h2 {
-    margin: 0 0 12px;
-    color: #F4F0E8;
-    font-size: 27px;
-    font-weight: 800;
-}
-
-.regije-opis {
-    margin-bottom: 22px;
-    color: #DCE8F2;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
 .popis-regija {
     display: flex;
     flex-direction: column;
+    gap: 11px;
 }
 
 .regija-izbornik {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
     width: 100%;
     min-height: 58px;
-    padding: 12px 10px;
-    background-color: transparent;
-    border: 0;
-    border-bottom: 1px solid #46515E;
-    color: #DCE8F2;
-    font-size: 14px;
+    padding: 16px 19px;
+    border: 1px solid rgba(220, 232, 242, 0.10);
+    border-left: 3px solid transparent;
+    background: linear-gradient(110deg, #29313D, #252C37);
+    color: #F4F0E8;
+    font-family: inherit;
+    font-size: 15px;
     font-weight: 600;
-    line-height: 1.4;
+    letter-spacing: 1px;
     text-align: left;
+    text-transform: uppercase;
     cursor: pointer;
     transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        padding 0.2s ease;
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .regija-izbornik:hover {
-    padding-left: 15px;
-    color: #36B8DC;
-    background-color: rgba(54, 184, 220, 0.06);
+    transform: translateX(5px);
+    border-left-color: #36B8DC;
+    background: linear-gradient(110deg, #344354, #293746);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.18);
 }
 
 .regija-izbornik.aktivna {
-    padding-left: 15px;
-    background-color: #36B8DC;
-    color: #20232B;
+    border-color: rgba(54, 184, 220, 0.35);
+    border-left: 3px solid #36B8DC;
+    background: linear-gradient(110deg, #17465A, #293D4C);
+    color: #FFFFFF;
+    box-shadow: 0 5px 18px rgba(54, 184, 220, 0.12);
 }
 
-.regija-broj {
-    flex-shrink: 0;
-    color: #8CA7BE;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.regija-izbornik.aktivna .regija-broj {
-    color: #20232B;
+.regija-izbornik span:first-child {
+    line-height: 1.4;
 }
 
 .regija-strelica {
-    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    margin-left: 12px;
+    border: 1px solid rgba(54, 184, 220, 0.35);
     color: #36B8DC;
-    font-size: 20px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    font-size: 18px;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .regija-izbornik:hover .regija-strelica,
 .regija-izbornik.aktivna .regija-strelica {
-    opacity: 1;
+    transform: translateX(3px);
+    background: #36B8DC;
+    color: #20232B;
 }
 
-.regija-izbornik.aktivna .regija-strelica {
-    color: #20232B;
+.regija-izbornik:focus-visible {
+    outline: 2px solid #36B8DC;
+    outline-offset: 3px;
 }
 
 
 /* =========================================
-   PRIKAZ REGIONALNOG ČLANKA
+   POZIV NA ODABIR REGIJE
 ========================================= */
 
-.regionalni-prikaz {
+.regionalni-pocetak {
     margin-top: 35px;
-    min-height: 150px;
-}
-
-.regionalni-pocetak,
-.regionalni-status {
     padding: 35px;
-    background-color: #29313D;
+    background: #29313D;
     border: 1px solid #46515E;
     text-align: center;
 }
 
-.regionalni-pocetak h2,
-.regionalni-status h2 {
+.regionalni-pocetak h2 {
     margin: 0 0 12px;
     color: #F4F0E8;
     font-size: clamp(23px, 3vw, 32px);
     font-weight: 800;
 }
 
-.regionalni-pocetak p:not(.nadnaslov),
-.regionalni-status p:not(.nadnaslov) {
+.regionalni-pocetak p {
     max-width: 750px;
     margin: 0 auto;
     color: #DCE8F2;
@@ -332,70 +309,98 @@
 
 
 /* =========================================
-   ZAGLAVLJE ČLANKA
+   POZADINA SKOČNOG PROZORA
 ========================================= */
 
-.regionalni-clanak {
-    padding: 35px;
-    background-color: #29313D;
-    border: 1px solid #46515E;
-}
-
-.regionalni-clanak-zaglavlje {
+.regionalni-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    margin-bottom: 28px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid #46515E;
-}
-
-.regionalni-clanak-zaglavlje h2 {
-    margin: 0 0 10px;
-    color: #F4F0E8;
-    font-size: clamp(25px, 3vw, 36px);
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-.regionalni-podnaslov {
-    margin: 0;
-    color: #36B8DC;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    justify-content: center;
+    padding: 35px;
+    background: rgba(8, 13, 20, 0.86);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation: modalPozadina 0.25s ease both;
 }
 
 
 /* =========================================
-   CTA GUMB
+   SKOČNI PROZOR
 ========================================= */
 
-.karta-cta {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 24px;
-    background-color: #36B8DC;
-    border: 1px solid #36B8DC;
-    color: #20232B;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+.regionalni-modal {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #29313D;
+    border: 1px solid #536171;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+    animation: modalOtvori 0.3s ease both;
 }
 
-.karta-cta:hover {
-    background-color: #267FC5;
-    border-color: #267FC5;
+.regionalni-modal-zatvori {
+    position: sticky;
+    top: 15px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: right;
+    width: 43px;
+    height: 43px;
+    margin: 15px 15px -58px 0;
+    padding: 0;
+    background: #36B8DC;
+    border: 0;
+    color: #20232B;
+    font-size: 31px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.regionalni-modal-zatvori:hover {
+    background: #267FC5;
     color: #F4F0E8;
+    transform: rotate(90deg);
+}
+
+.regionalni-modal-zatvori:focus-visible {
+    outline: 2px solid #F4F0E8;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   ZAGLAVLJE ČLANKA
+========================================= */
+
+.regionalni-clanak {
+    padding: 45px;
+}
+
+.regionalni-clanak-zaglavlje {
+    margin-bottom: 30px;
+    padding: 0 55px 25px;
+    border-bottom: 1px solid #46515E;
+    text-align: center;
+}
+
+.regionalni-clanak-zaglavlje h2 {
+    margin: 0;
+    color: #F4F0E8;
+    font-size: clamp(27px, 3.5vw, 40px);
+    font-weight: 800;
+    line-height: 1.2;
 }
 
 
@@ -404,23 +409,10 @@
 ========================================= */
 
 .regionalni-clanak-tijelo {
-    display: grid;
-    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.5fr);
-    gap: 35px;
-    align-items: start;
-}
-
-.regionalna-fotografija-okvir {
-    width: 100%;
-    overflow: hidden;
-    background-color: #20232B;
-}
-
-.regionalna-fotografija {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .regionalni-sadrzaj {
@@ -476,6 +468,24 @@
     margin: 20px 0;
 }
 
+.regionalni-sadrzaj figure {
+    max-width: 100%;
+    margin: 25px auto;
+}
+
+.regionalni-sadrzaj figure img {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.regionalni-sadrzaj figcaption {
+    margin-top: 10px;
+    color: #AEBBC8;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
 .regionalni-sadrzaj ul,
 .regionalni-sadrzaj ol {
     padding-left: 24px;
@@ -489,9 +499,85 @@
 .regionalni-sadrzaj blockquote {
     margin: 25px 0;
     padding: 18px 22px;
-    background-color: #20232B;
+    background: #20232B;
     border-left: 4px solid #36B8DC;
     color: #DCE8F2;
+}
+
+
+/* =========================================
+   ISTAKNUTA FOTOGRAFIJA NA KRAJU
+========================================= */
+
+.regionalna-fotografija-okvir {
+    width: 100%;
+    overflow: hidden;
+    background: #20232B;
+}
+
+.regionalna-fotografija-kraj {
+    width: 100%;
+    max-width: 760px;
+    margin: 35px auto 0;
+}
+
+.regionalna-fotografija {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   STATUSI U SKOČNOM PROZORU
+========================================= */
+
+.regionalni-status {
+    padding: 75px 35px;
+    text-align: center;
+}
+
+.regionalni-status h2 {
+    margin: 0 0 12px;
+    color: #F4F0E8;
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 800;
+}
+
+.regionalni-status p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #DCE8F2;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   ANIMACIJE
+========================================= */
+
+@keyframes modalPozadina {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalOtvori {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 
@@ -509,19 +595,18 @@
         padding: 22px;
     }
 
-    .regije-izbornik {
-        padding: 25px;
-    }
-
     .popis-regija {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 18px;
     }
 
-    .regionalni-clanak-tijelo {
-        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
-        gap: 25px;
+    .regionalni-modal-overlay {
+        padding: 25px;
+    }
+
+    .regionalni-clanak {
+        padding: 35px;
     }
 }
 
@@ -563,40 +648,48 @@
         display: none;
     }
 
-    .regije-izbornik {
-        padding: 22px 18px;
-    }
-
     .popis-regija {
         grid-template-columns: 1fr;
     }
 
     .regija-izbornik {
         min-height: 52px;
+        padding: 14px 15px;
+        font-size: 12px;
     }
 
-    .regionalni-prikaz {
+    .regionalni-pocetak {
         margin-top: 22px;
-    }
-
-    .regionalni-pocetak,
-    .regionalni-status {
         padding: 25px 18px;
     }
 
+    .regionalni-modal-overlay {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .regionalni-modal {
+        max-height: 94vh;
+    }
+
+    .regionalni-modal-zatvori {
+        width: 38px;
+        height: 38px;
+        margin: 10px 10px -48px 0;
+        font-size: 27px;
+    }
+
     .regionalni-clanak {
-        padding: 20px 16px;
+        padding: 25px 18px;
     }
 
     .regionalni-clanak-zaglavlje {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 18px;
+        margin-bottom: 22px;
+        padding: 0 42px 20px;
     }
 
-    .regionalni-clanak-tijelo {
-        grid-template-columns: 1fr;
-        gap: 22px;
+    .regionalni-clanak-zaglavlje h2 {
+        font-size: 26px;
     }
 
     .regionalna-fotografija {
@@ -607,7 +700,31 @@
         font-size: 15px;
     }
 
-    .karta-cta {
-        width: 100%;
+    .regionalni-status {
+        padding: 65px 20px 35px;
+    }
+}
+
+
+/* =========================================
+   MANJI MOBITELI
+========================================= */
+
+@media (max-width: 380px) {
+    .regionalni-modal-overlay {
+        padding: 7px;
+    }
+
+    .regionalni-clanak {
+        padding: 22px 14px;
+    }
+
+    .regionalni-clanak-zaglavlje {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .regionalni-clanak-zaglavlje h2 {
+        font-size: 23px;
     }
 }

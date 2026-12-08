@@ -56,6 +56,7 @@ function GlazbenaKarta() {
   const [ucitavanje, setUcitavanje] = useState(true);
   const [greska, setGreska] = useState("");
 
+  // DOHVAT REGIONALNIH ČLANAKA IZ WORDPRESSA
   useEffect(() => {
     const controller = new AbortController();
 
@@ -93,7 +94,6 @@ function GlazbenaKarta() {
         }
 
         const podaci = await objaveResponse.json();
-
         setObjave(podaci);
       } catch (error) {
         if (error.name === "AbortError") return;
@@ -112,10 +112,35 @@ function GlazbenaKarta() {
     return () => controller.abort();
   }, []);
 
+  // ZATVARANJE TIPKOM ESCAPE I ZAKLJUČAVANJE POZADINSKOG SCROLLA
+  useEffect(() => {
+    if (!aktivnaRegija) return;
+
+    function zatvoriTipkom(event) {
+      if (event.key === "Escape") {
+        setAktivnaRegija(null);
+      }
+    }
+
+    document.addEventListener("keydown", zatvoriTipkom);
+
+    const prethodniOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", zatvoriTipkom);
+      document.body.style.overflow = prethodniOverflow;
+    };
+  }, [aktivnaRegija]);
+
   function odaberiRegiju(id) {
     setAktivnaRegija((trenutnaRegija) =>
       trenutnaRegija === id ? null : id
     );
+  }
+
+  function zatvoriProzor() {
+    setAktivnaRegija(null);
   }
 
   function obradiTipkovnicu(event, id) {
@@ -133,6 +158,7 @@ function GlazbenaKarta() {
     (post) => prepoznajRegiju(post) === aktivnaRegija
   );
 
+  // ISTAKNUTA FOTOGRAFIJA IZ WORDPRESSA
   const fotografija =
     objavaRegije?._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
@@ -143,6 +169,7 @@ function GlazbenaKarta() {
 
   const naslovObjave = objavaRegije?.title?.rendered || "";
 
+  // WORDPRESS SADRŽAJ ČLANKA
   const sadrzajObjave = objavaRegije?.content?.rendered
     ? objavaRegije.content.rendered.replace(
         /<h1\b[^>]*>[\s\S]*?<\/h1>/i,
@@ -150,12 +177,15 @@ function GlazbenaKarta() {
       )
     : "";
 
+  // PROVJERA POSTOJI LI FOTOGRAFIJA VEĆ UNUTAR ČLANKA
+  const imaFotografijuUSadrzaju = /<img\b/i.test(sadrzajObjave);
+
   return (
     <>
       {/* UVOD */}
       <header className="glazbena-hrvatska-uvod">
         <div className="container">
-          <p className="nadnaslov">ISTRAŽI GLAZBENU TRADICIJU</p>
+        
 
           <h1>
             Glazbena karta <span>Hrvatske</span>
@@ -177,7 +207,7 @@ function GlazbenaKarta() {
             <div className="karta-glavni-stupac">
               <div className="karta-velika-okvir">
                 <div className="karta-naslov">
-                  <p className="nadnaslov">ISTRAŽI HRVATSKE KRAJEVE</p>
+      
                   <h2>Odaberi područje na karti</h2>
                 </div>
 
@@ -195,6 +225,7 @@ function GlazbenaKarta() {
                     <text x="570" y="65">♪</text>
                   </g>
 
+                  {/* MEĐIMURJE I PODRAVINA */}
                   <path
                     id="medimurje"
                     role="button"
@@ -206,13 +237,17 @@ function GlazbenaKarta() {
                     }`}
                     d="M315 55 L385 38 L445 65 L465 112 L430 155 L355 150 L310 112 Z"
                     onClick={() => odaberiRegiju("medimurje")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "medimurje")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "medimurje")
+                    }
                   />
+
                   <text x="388" y="92" className="naziv-regije">
                     <tspan x="388">Međimurje</tspan>
                     <tspan x="388" dy="18">i Podravina</tspan>
                   </text>
 
+                  {/* HRVATSKO ZAGORJE I PRIGORJE */}
                   <path
                     id="zagorje"
                     role="button"
@@ -224,14 +259,18 @@ function GlazbenaKarta() {
                     }`}
                     d="M235 120 L310 112 L355 150 L365 215 L315 260 L245 235 L195 180 Z"
                     onClick={() => odaberiRegiju("zagorje")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "zagorje")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "zagorje")
+                    }
                   />
+
                   <text x="285" y="174" className="naziv-regije">
                     <tspan x="285">Hrvatsko</tspan>
                     <tspan x="285" dy="18">zagorje i</tspan>
                     <tspan x="285" dy="18">Prigorje</tspan>
                   </text>
 
+                  {/* SREDIŠNJA HRVATSKA */}
                   <path
                     id="sredisnja"
                     role="button"
@@ -243,13 +282,17 @@ function GlazbenaKarta() {
                     }`}
                     d="M355 150 L430 155 L465 112 L520 145 L535 215 L495 275 L425 295 L365 260 L315 260 L365 215 Z"
                     onClick={() => odaberiRegiju("sredisnja")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "sredisnja")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "sredisnja")
+                    }
                   />
+
                   <text x="433" y="211" className="naziv-regije">
                     <tspan x="433">Središnja</tspan>
                     <tspan x="433" dy="18">Hrvatska</tspan>
                   </text>
 
+                  {/* SLAVONIJA */}
                   <path
                     id="slavonija"
                     role="button"
@@ -261,14 +304,18 @@ function GlazbenaKarta() {
                     }`}
                     d="M520 145 L610 112 L690 150 L715 205 L685 260 L625 285 L555 265 L495 275 L535 215 Z"
                     onClick={() => odaberiRegiju("slavonija")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "slavonija")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "slavonija")
+                    }
                   />
+
                   <text x="615" y="190" className="naziv-regije">
                     <tspan x="615">Slavonija,</tspan>
                     <tspan x="615" dy="18">Baranja i</tspan>
                     <tspan x="615" dy="18">Srijem</tspan>
                   </text>
 
+                  {/* ISTRA I PRIMORJE */}
                   <path
                     id="istra"
                     role="button"
@@ -280,13 +327,17 @@ function GlazbenaKarta() {
                     }`}
                     d="M75 245 L125 215 L190 220 L235 255 L220 320 L180 355 L135 340 L95 315 L65 280 Z"
                     onClick={() => odaberiRegiju("istra")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "istra")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "istra")
+                    }
                   />
+
                   <text x="145" y="277" className="naziv-regije">
                     <tspan x="145">Istra i</tspan>
                     <tspan x="145" dy="18">Primorje</tspan>
                   </text>
 
+                  {/* LIKA I GORSKI KOTAR */}
                   <path
                     id="lika"
                     role="button"
@@ -298,13 +349,17 @@ function GlazbenaKarta() {
                     }`}
                     d="M220 255 L245 235 L315 260 L365 260 L425 295 L410 365 L365 420 L300 405 L245 365 L180 355 L220 320 Z"
                     onClick={() => odaberiRegiju("lika")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "lika")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "lika")
+                    }
                   />
+
                   <text x="310" y="325" className="naziv-regije">
                     <tspan x="310">Lika i</tspan>
                     <tspan x="310" dy="18">Gorski kotar</tspan>
                   </text>
 
+                  {/* DALMACIJA */}
                   <path
                     id="dalmacija"
                     role="button"
@@ -316,32 +371,29 @@ function GlazbenaKarta() {
                     }`}
                     d="M245 365 L300 405 L365 420 L410 365 L465 395 L500 455 L555 510 L610 565 L650 600 L620 615 L570 585 L520 550 L475 515 L430 485 L390 455 L345 445 L300 425 L265 400 Z"
                     onClick={() => odaberiRegiju("dalmacija")}
-                    onKeyDown={(event) => obradiTipkovnicu(event, "dalmacija")}
+                    onKeyDown={(event) =>
+                      obradiTipkovnicu(event, "dalmacija")
+                    }
                   />
-                  <text x="440" y="465" className="naziv-regije">
+
+                  <text
+                    x="440"
+                    y="455"
+                    className="naziv-regije naziv-regije-dalmacija"
+                  >
                     Dalmacija
                   </text>
                 </svg>
-
-                <p className="karta-potpis">
-                  Odaberi obojeno područje za istraživanje glazbene baštine.
-                </p>
               </div>
             </div>
 
             {/* POPIS REGIJA */}
             <aside className="regije-stupac">
               <div className="regije-izbornik">
-                <p className="nadnaslov">GLAZBENA BAŠTINA</p>
-                <h2>Odaberi regiju</h2>
-
-                <p className="regije-opis">
-                  Istraži različite krajeve Hrvatske i njihove glazbene
-                  posebnosti.
-                </p>
+                
 
                 <div className="popis-regija">
-                  {regije.map((regija, index) => (
+                  {regije.map((regija) => (
                     <button
                       key={regija.id}
                       type="button"
@@ -351,9 +403,6 @@ function GlazbenaKarta() {
                       }`}
                       onClick={() => odaberiRegiju(regija.id)}
                     >
-                      <span className="regija-broj">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       <span>{regija.naziv}</span>
                       <span className="regija-strelica">→</span>
                     </button>
@@ -363,84 +412,111 @@ function GlazbenaKarta() {
             </aside>
           </div>
 
-          {/* SADRŽAJ ODABRANE REGIJE */}
-          <section
-            className={`regionalni-prikaz ${
-              aktivnaRegija ? "regionalni-prikaz-aktivan" : ""
-            }`}
-            aria-live="polite"
+          {/* POZIV NA ODABIR */}
+          {!aktivnaRegija && (
+            <section className="regionalni-pocetak">
+          
+              <h2>Svaki kraj ima svoju glazbenu priču.</h2>
+              <p>
+                Odaberi jednu od sedam regija i otvori priču o njezinoj
+                glazbenoj tradiciji.
+              </p>
+            </section>
+          )}
+        </div>
+
+        {/* SKOČNI PROZOR S ČLANKOM */}
+        {aktivnaRegija && (
+          <div
+            className="regionalni-modal-overlay"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                zatvoriProzor();
+              }
+            }}
           >
-            {!aktivnaRegija ? (
-              <div className="regionalni-pocetak">
-                <p className="nadnaslov">OTKRIJ GLAZBENU BAŠTINU</p>
-                <h2>Svaki kraj ima svoju glazbenu priču.</h2>
-                <p>
-                  Odaberi jednu od sedam regija i otvori priču o njezinoj
-                  glazbenoj tradiciji.
-                </p>
-              </div>
-            ) : ucitavanje ? (
-              <div className="regionalni-status">
-                <p className="nadnaslov">GLAZBENA BAŠTINA</p>
-                <h2>Učitavanje sadržaja...</h2>
-                <p>Dohvaćamo regionalne članke iz WordPressa.</p>
-              </div>
-            ) : greska ? (
-              <div className="regionalni-status">
-                <p className="nadnaslov">GLAZBENA BAŠTINA</p>
-                <h2>Sadržaj trenutačno nije dostupan</h2>
-                <p>{greska}</p>
-              </div>
-            ) : objavaRegije ? (
-              <article className="regionalni-clanak">
-                <div className="regionalni-clanak-zaglavlje">
-                  <div>
-                    <p className="nadnaslov">GLAZBENA BAŠTINA HRVATSKE</p>
+            <section
+              className="regionalni-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="regionalni-modal-naslov"
+            >
+              <button
+                type="button"
+                className="regionalni-modal-zatvori"
+                onClick={zatvoriProzor}
+                aria-label="Zatvori članak"
+              >
+                ×
+              </button>
+
+              {/* UČITAVANJE */}
+              {ucitavanje ? (
+                <div className="regionalni-status">
+                
+                  <h2 id="regionalni-modal-naslov">
+  Trenutak, otkrivamo glazbenu priču...
+</h2>
+                </div>
+              ) : greska ? (
+                /* GREŠKA */
+                <div className="regionalni-status">
+                  
+                  <h2 id="regionalni-modal-naslov">
+                    Sadržaj trenutačno nije dostupan
+                  </h2>
+                  <p>{greska}</p>
+                </div>
+              ) : objavaRegije ? (
+                /* ČLANAK */
+                <article className="regionalni-clanak">
+                  <header className="regionalni-clanak-zaglavlje">
+      
+
                     <h2
+                      id="regionalni-modal-naslov"
                       dangerouslySetInnerHTML={{
                         __html: naslovObjave,
                       }}
                     />
-                    <p className="regionalni-podnaslov">
-                      {odabranaRegija.naziv}
-                    </p>
+                  </header>
+
+                  <div className="regionalni-clanak-tijelo">
+                    {/* WORDPRESS SADRŽAJ: TEKST I FOTOGRAFIJE */}
+                    <div
+                      className="regionalni-sadrzaj"
+                      dangerouslySetInnerHTML={{
+                        __html: sadrzajObjave,
+                      }}
+                    />
+
+                    {/* ISTAKNUTA FOTOGRAFIJA AKO NEMA SLIKE U TEKSTU */}
+                    {fotografija && !imaFotografijuUSadrzaju && (
+                      <figure className="regionalna-fotografija-okvir regionalna-fotografija-kraj">
+                        <img
+                          src={fotografija}
+                          alt={altFotografije}
+                          className="regionalna-fotografija"
+                        />
+                      </figure>
+                    )}
                   </div>
-                  <a className="karta-cta" href="#glazbenaKarta">
-                    Natrag na kartu
-                  </a>
+                </article>
+              ) : (
+                /* NEMA ČLANKA */
+                <div className="regionalni-status">
+                  
+                  <h2 id="regionalni-modal-naslov">
+                    {odabranaRegija.naziv}
+                  </h2>
+                  <p>
+                    Sadržaj za ovo područje još nije pronađen u WordPressu.
+                  </p>
                 </div>
-
-                <div className="regionalni-clanak-tijelo">
-                  {fotografija && (
-                    <div className="regionalna-fotografija-okvir">
-                      <img
-                        src={fotografija}
-                        alt={altFotografije}
-                        className="regionalna-fotografija"
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-
-                  <div
-                    className="regionalni-sadrzaj"
-                    dangerouslySetInnerHTML={{
-                      __html: sadrzajObjave,
-                    }}
-                  />
-                </div>
-              </article>
-            ) : (
-              <div className="regionalni-status">
-                <p className="nadnaslov">GLAZBENA BAŠTINA</p>
-                <h2>{odabranaRegija.naziv}</h2>
-                <p>
-                  Sadržaj za ovo područje još nije pronađen u WordPressu.
-                </p>
-              </div>
-            )}
-          </section>
-        </div>
+              )}
+            </section>
+          </div>
+        )}
       </section>
     </>
   );
