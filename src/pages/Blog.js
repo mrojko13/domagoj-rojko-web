@@ -1,7 +1,7 @@
 
-import { useState, useEffect } from "react";
-import "../styles/blog.css";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import "../styles/blog.css";
 
 const API_URL =
   "https://front6.edukacija.online/backend/wp-json/wp/v2/posts";
@@ -11,12 +11,18 @@ const AUTHOR_NAME = "Mateja Rojko";
 const MAP_CATEGORY_SLUG = "glazbena-karta-hrvatske";
 const QUIZ_CATEGORY_SLUG = "glazbeni-kviz";
 
+const FALLBACK_IMAGE = "/slike/galerija1.jpg";
+
 function normalizeName(name) {
   return (name || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .toLowerCase();
+}
+
+function getAuthorName(post) {
+  return post._embedded?.author?.[0]?.name || "";
 }
 
 function getCategories(post) {
@@ -32,18 +38,26 @@ function hasCategory(post, slug) {
 }
 
 function getCategory(post) {
-  return getCategories(post)[0]?.name || "Glazba";
+  const categories = getCategories(post);
+
+  return (
+    categories.find((category) => category.slug !== "uncategorized")
+      ?.name || "Glazba"
+  );
 }
 
 function getImage(post) {
   return (
     post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-    "/slike/galerija1.jpg"
+    FALLBACK_IMAGE
   );
 }
 
 function getTitle(post) {
-  return post.title?.rendered?.replace(/<[^>]*>/g, "") || "Bez naslova";
+  return (
+    post.title?.rendered?.replace(/<[^>]*>/g, "") ||
+    "Bez naslova"
+  );
 }
 
 function BlogCards({ posts }) {
@@ -58,6 +72,7 @@ function BlogCards({ posts }) {
             <img
               src={getImage(post)}
               alt={getTitle(post)}
+              loading="lazy"
             />
           </Link>
 
@@ -70,7 +85,7 @@ function BlogCards({ posts }) {
               <Link to={`/blog/${post.slug}`}>
                 <span
                   dangerouslySetInnerHTML={{
-                    __html: post.title.rendered,
+                    __html: post.title?.rendered || "Bez naslova",
                   }}
                 />
               </Link>
@@ -102,33 +117,62 @@ function Blog() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API_URL}?_embed&per_page=100&orderby=date&order=desc`)
-      .then((res) => {
-        if (!res.ok) {
+    const controller = new AbortController();
+
+    async function fetchPosts() {
+      try {
+        const params = new URLSearchParams({
+          status: "publish",
+          per_page: "100",
+          orderby: "date",
+          order: "desc",
+          _embed: "author,wp:term,wp:featuredmedia",
+          _fields:
+            "id,slug,title,excerpt,categories,_embedded,_links",
+        });
+
+        const response = await fetch(
+          `${API_URL}?${params.toString()}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
           throw new Error("Objave trenutačno nisu dostupne.");
         }
 
-        return res.json();
-      })
-      .then((data) => {
-        const myPosts = data.filter((post) => {
-          const authorName = post._embedded?.author?.[0]?.name;
+        const data = await response.json();
 
+        if (!Array.isArray(data)) {
+          throw new Error("WordPress nije vratio ispravan popis objava.");
+        }
+
+        const myPosts = data.filter((post) => {
           return (
-            normalizeName(authorName) === normalizeName(AUTHOR_NAME)
+            normalizeName(getAuthorName(post)) ===
+            normalizeName(AUTHOR_NAME)
           );
         });
 
         setPosts(myPosts);
-        setLoading(false);
-      })
-      .catch((err) => {
+        setError("");
+      } catch (err) {
+        if (err.name === "AbortError") return;
+
         console.error("Greška pri dohvaćanju objava:", err);
+
         setError(
           "Trenutačno nije moguće učitati članke. Pokušajte ponovno kasnije."
         );
-        setLoading(false);
-      });
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchPosts();
+
+    return () => controller.abort();
   }, []);
 
   if (loading) {
@@ -151,7 +195,6 @@ function Blog() {
     );
   }
 
-  // Članci razvrstani prema WordPress kategorijama
   const mapPosts = posts.filter((post) =>
     hasCategory(post, MAP_CATEGORY_SLUG)
   );
@@ -160,7 +203,6 @@ function Blog() {
     hasCategory(post, QUIZ_CATEGORY_SLUG)
   );
 
-  // Redovni blog ne prikazuje članke karte i kviza
   const regularPosts = posts.filter(
     (post) =>
       !hasCategory(post, MAP_CATEGORY_SLUG) &&
@@ -174,35 +216,27 @@ function Blog() {
     <section className="blog-objave">
       <div className="container">
 
-        {/* PRVA CJELINA – REDOVNI BLOG */}
+        {/* REDOVNI BLOG */}
         <div className="blog-naslov-sekcije">
           <p className="nadnaslov">IZ SVIJETA GLAZBE I MEDIJA</p>
-
           <h2>Najnovije objave</h2>
-
           <p>
             Priče, susreti i zanimljivosti koje vrijedi podijeliti.
           </p>
         </div>
 
-        {regularPosts.length === 0 ? (
-          <p className="blog-status">
-            Trenutačno nema objavljenih članaka.
-          </p>
-        ) : (
+        {featuredPost ? (
           <>
-            {/* ISTAKNUTA OBJAVA */}
             <article className="blog-istaknuto">
               <Link
                 to={`/blog/${featuredPost.slug}`}
-                className="blog-slika-link"
+                className="blog-istaknuto-slika"
               >
-                <div className="blog-istaknuto-slika">
-                  <img
-                    src={getImage(featuredPost)}
-                    alt={getTitle(featuredPost)}
-                  />
-                </div>
+                <img
+                  src={getImage(featuredPost)}
+                  alt={getTitle(featuredPost)}
+                  fetchPriority="high"
+                />
               </Link>
 
               <div className="blog-istaknuto-tekst">
@@ -214,7 +248,7 @@ function Blog() {
                   <Link to={`/blog/${featuredPost.slug}`}>
                     <span
                       dangerouslySetInnerHTML={{
-                        __html: featuredPost.title.rendered,
+                        __html: featuredPost.title?.rendered || "",
                       }}
                     />
                   </Link>
@@ -236,20 +270,21 @@ function Blog() {
               </div>
             </article>
 
-            {/* OSTALE BLOG OBJAVE */}
             {otherPosts.length > 0 && (
               <BlogCards posts={otherPosts} />
             )}
           </>
+        ) : (
+          <p className="blog-status">
+            Trenutačno nema objavljenih članaka.
+          </p>
         )}
 
-        {/* DRUGA CJELINA – GLAZBENA KARTA HRVATSKE */}
-        <div className="blog-posebna-sekcija">
+        {/* GLAZBENA KARTA HRVATSKE */}
+        <section className="blog-posebna-sekcija">
           <div className="blog-naslov-sekcije">
             <p className="nadnaslov">GLAZBENA BAŠTINA</p>
-
             <h2>Glazbena karta Hrvatske</h2>
-
             <p>
               Upoznajte glazbenu tradiciju hrvatskih krajeva,
               njihove instrumente, pjesme i običaje.
@@ -263,15 +298,13 @@ function Blog() {
               Regionalni članci trenutačno nisu dostupni.
             </p>
           )}
-        </div>
+        </section>
 
-        {/* TREĆA CJELINA – GLAZBENI KVIZ */}
-        <div className="blog-posebna-sekcija">
+        {/* GLAZBENI KVIZ */}
+        <section className="blog-posebna-sekcija blog-kviz-sekcija">
           <div className="blog-naslov-sekcije">
             <p className="nadnaslov">UČI I PROVJERI ZNANJE</p>
-
             <h2>Glazbeni kviz</h2>
-
             <p>
               Koliko poznajete glazbu, njezinu povijest,
               instrumente i zanimljivosti? Otkrijte kroz
@@ -287,7 +320,7 @@ function Blog() {
               pitanja i izazove za sve ljubitelje glazbe.
             </p>
           )}
-        </div>
+        </section>
 
       </div>
     </section>
