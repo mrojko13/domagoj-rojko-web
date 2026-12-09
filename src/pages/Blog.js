@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Kviz from "./Kviz";
 import "../styles/blog.css";
 
 const API_URL =
@@ -38,15 +37,6 @@ function hasCategory(post, slug) {
   );
 }
 
-function getCategory(post) {
-  const categories = getCategories(post);
-
-  return (
-    categories.find((category) => category.slug !== "uncategorized")
-      ?.name || "Glazba"
-  );
-}
-
 function getImage(post) {
   return (
     post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
@@ -60,6 +50,10 @@ function getTitle(post) {
     "Bez naslova"
   );
 }
+
+/* =========================================
+   KARTICE OBJAVA
+========================================= */
 
 function BlogCards({ posts }) {
   return (
@@ -78,10 +72,6 @@ function BlogCards({ posts }) {
           </Link>
 
           <div className="blog-kartica-tekst">
-            <span className="blog-kategorija">
-              {getCategory(post)}
-            </span>
-
             <h3>
               <Link to={`/blog/${post.slug}`}>
                 <span
@@ -91,13 +81,6 @@ function BlogCards({ posts }) {
                 />
               </Link>
             </h3>
-
-            <div
-              className="blog-izvadak"
-              dangerouslySetInnerHTML={{
-                __html: post.excerpt?.rendered || "",
-              }}
-            />
 
             <Link
               to={`/blog/${post.slug}`}
@@ -111,6 +94,10 @@ function BlogCards({ posts }) {
     </div>
   );
 }
+
+/* =========================================
+   BLOG
+========================================= */
 
 function Blog() {
   const [posts, setPosts] = useState([]);
@@ -144,7 +131,9 @@ function Blog() {
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-          throw new Error("WordPress nije vratio ispravan popis objava.");
+          throw new Error(
+            "WordPress nije vratio ispravan popis objava."
+          );
         }
 
         const myPosts = data.filter((post) => {
@@ -217,9 +206,9 @@ function Blog() {
     <section className="blog-objave">
       <div className="container">
 
-        {/* REDOVNI BLOG */}
+        {/* NAJNOVIJE OBJAVE */}
+
         <div className="blog-naslov-sekcije">
-          <p className="nadnaslov">IZ SVIJETA GLAZBE I MEDIJA</p>
           <h2>Najnovije objave</h2>
           <p>
             Priče, susreti i zanimljivosti koje vrijedi podijeliti.
@@ -241,15 +230,12 @@ function Blog() {
               </Link>
 
               <div className="blog-istaknuto-tekst">
-                <span className="blog-kategorija">
-                  {getCategory(featuredPost)}
-                </span>
-
                 <h3>
                   <Link to={`/blog/${featuredPost.slug}`}>
                     <span
                       dangerouslySetInnerHTML={{
-                        __html: featuredPost.title?.rendered || "",
+                        __html:
+                          featuredPost.title?.rendered || "",
                       }}
                     />
                   </Link>
@@ -258,7 +244,8 @@ function Blog() {
                 <div
                   className="blog-izvadak"
                   dangerouslySetInnerHTML={{
-                    __html: featuredPost.excerpt?.rendered || "",
+                    __html:
+                      featuredPost.excerpt?.rendered || "",
                   }}
                 />
 
@@ -282,9 +269,9 @@ function Blog() {
         )}
 
         {/* GLAZBENA KARTA HRVATSKE */}
+
         <section className="blog-posebna-sekcija">
           <div className="blog-naslov-sekcije">
-            <p className="nadnaslov">GLAZBENA BAŠTINA</p>
             <h2>Glazbena karta Hrvatske</h2>
             <p>
               Upoznajte glazbenu tradiciju hrvatskih krajeva,
@@ -302,23 +289,36 @@ function Blog() {
         </section>
 
         {/* GLAZBENI KVIZ */}
+
         <section className="blog-posebna-sekcija blog-kviz-sekcija">
           <div className="blog-naslov-sekcije">
-            <p className="nadnaslov">UČI I PROVJERI ZNANJE</p>
             <h2>Glazbeni kviz</h2>
-            <p>
-              Koliko poznajete glazbu, njezinu povijest,
-              instrumente i zanimljivosti? Provjerite svoje
-              znanje kroz interaktivni glazbeni izazov.
-            </p>
+  
           </div>
 
-          <Kviz />
+          <div className="blog-kviz-najava">
+            <h3>
+              Koliko poznaješ narodnu glazbu i tamburu?
+            </h3>
+
+            <p>
+              Odgovorite na deset pitanja, osvojite bodove
+              i otkrijte koliko dobro poznajete svijet
+              tamburaške i narodne glazbe.
+            </p>
+
+            <div className="blog-kviz-info">
+              10 pitanja <span>•</span> Bodovanje <span>•</span> Rezultati
+            </div>
+
+            <Link to="/kviz" className="blog-link">
+              POKRENI KVIZ
+            </Link>
+          </div>
 
           {quizPosts.length > 0 && (
             <div className="blog-kviz-clanci">
               <div className="blog-naslov-sekcije">
-                <p className="nadnaslov">SAZNAJ VIŠE</p>
                 <h2>Glazbene zanimljivosti</h2>
               </div>
 
