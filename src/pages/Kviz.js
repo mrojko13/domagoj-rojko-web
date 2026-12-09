@@ -149,18 +149,6 @@ function Kviz() {
 
   return (
     <div className="kviz-stranica">
-      <section className="kviz-uvod">
-        <div className="container">
-          <p className="nadnaslov">GLAZBENI IZAZOV</p>
-          <h1>Koliko poznaješ narodnu glazbu i tamburu?</h1>
-          <p>
-            Od tamburaških instrumenata do bećarca i slavonske tradicije.
-            Provjeri svoje znanje i otkrij koliko dobro poznaješ bogatstvo
-            narodne glazbe.
-          </p>
-        </div>
-      </section>
-
       <section className="kviz-sadrzaj">
         <div className="kviz-kartica">
           {!zavrseno ? (
