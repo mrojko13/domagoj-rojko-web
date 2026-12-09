@@ -163,43 +163,39 @@
 }
 
 /* =========================================
-   POVEZNICE
-========================================= */
-
-
-/* =========================================
-   CTA GUMBI – BLOG
+   CTA GUMBI – PROČITAJ VIŠE
 ========================================= */
 
 .blog-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    align-self: center;
     margin-top: 20px;
-    padding: 13px 25px;
-    background-color: #36B8DC;
+    padding: 14px 30px;
     border: 1px solid #36B8DC;
-    color: #20232B;
+    border-radius: 0;
+    background: transparent;
+    color: #36B8DC;
+    font-family: "Montserrat", sans-serif;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     text-decoration: none;
-    transition: background-color 0.3s ease,
-                border-color 0.3s ease,
-                color 0.3s ease;
+    text-align: center;
+    transition: all 0.3s ease;
 }
 
 .blog-link:hover {
-    background-color: #267FC5;
-    border-color: #267FC5;
-    color: #F4F0E8;
+    background: #36B8DC;
+    color: #20232B;
 }
 
 .blog-kartica-tekst .blog-link {
     margin-top: auto;
-    padding: 13px 25px;
+    align-self: center;
 }
-
 
 /* =========================================
    MREŽA OBJAVA
@@ -276,7 +272,6 @@
 
 /* =========================================
    POSEBNE CJELINE
-   GLAZBENA KARTA I GLAZBENI KVIZ
 ========================================= */
 
 .blog-posebna-sekcija {
@@ -322,12 +317,28 @@
     color: #36B8DC;
 }
 
-.blog-posebna-sekcija .blog-kartica .blog-link {
-    color: #36B8DC;
+/* =========================================
+   GLAZBENI KVIZ U BLOGU
+========================================= */
+
+.blog-kviz-sekcija {
+    padding-bottom: 10px;
 }
 
-.blog-posebna-sekcija .blog-kartica .blog-link:hover {
-    color: #F4F0E8;
+.blog-kviz-sekcija .blog-naslov-sekcije {
+    margin-bottom: 35px;
+}
+
+.blog-kviz-clanci {
+    margin-top: 55px;
+}
+
+.blog-kviz-clanci .blog-naslov-sekcije {
+    margin-bottom: 30px;
+}
+
+.blog-kviz-clanci .blog-naslov-sekcije h2 {
+    font-size: clamp(26px, 3vw, 34px);
 }
 
 /* =========================================
@@ -399,5 +410,13 @@
 
     .blog-posebna-sekcija .blog-naslov-sekcije {
         margin-bottom: 30px;
+    }
+
+    .blog-link {
+        width: 100%;
+    }
+
+    .blog-kviz-clanci {
+        margin-top: 40px;
     }
 }
