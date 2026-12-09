@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import Kviz from "./Kviz";
 import "../styles/blog.css";
 
 const API_URL =
@@ -307,18 +308,22 @@ function Blog() {
             <h2>Glazbeni kviz</h2>
             <p>
               Koliko poznajete glazbu, njezinu povijest,
-              instrumente i zanimljivosti? Otkrijte kroz
-              edukativne tekstove i glazbeni kviz.
+              instrumente i zanimljivosti? Provjerite svoje
+              znanje kroz interaktivni glazbeni izazov.
             </p>
           </div>
 
-          {quizPosts.length > 0 ? (
-            <BlogCards posts={quizPosts} />
-          ) : (
-            <p className="blog-status">
-              Uskoro donosimo zanimljive glazbene teme,
-              pitanja i izazove za sve ljubitelje glazbe.
-            </p>
+          <Kviz />
+
+          {quizPosts.length > 0 && (
+            <div className="blog-kviz-clanci">
+              <div className="blog-naslov-sekcije">
+                <p className="nadnaslov">SAZNAJ VIŠE</p>
+                <h2>Glazbene zanimljivosti</h2>
+              </div>
+
+              <BlogCards posts={quizPosts} />
+            </div>
           )}
         </section>
 
