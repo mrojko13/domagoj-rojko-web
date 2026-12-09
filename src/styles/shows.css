@@ -87,7 +87,7 @@
 
 
 /* =========================================
-   NADNASLOVI POJEDINAČNIH EMISIJA
+   NADNASLOVI EMISIJA
 ========================================= */
 
 .emisija-red .nadnaslov {
@@ -138,7 +138,7 @@
 
 
 /* =========================================
-   GUMB – SAZNAJ VIŠE
+   CTA GUMB – SAZNAJ VIŠE
 ========================================= */
 
 .emisija-link {
@@ -146,23 +146,23 @@
     align-items: center;
     gap: 10px;
     margin-top: 15px;
-    padding: 13px 25px;
+    padding: 14px 30px;
     border: 1px solid #36B8DC;
     border-radius: 0;
-    background-color: #36B8DC;
-    color: #20232B;
+    background: transparent;
+    color: #36B8DC;
     font-family: "Montserrat", sans-serif;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .emisija-link:hover {
-    border-color: #267FC5;
-    background-color: #267FC5;
-    color: #FFFFFF;
+    background: #36B8DC;
+    color: #20232B;
 }
 
 .emisija-link i {
@@ -194,8 +194,8 @@
 .emisije-status {
     padding: 35px 0;
     color: #DCE8F2;
-    text-align: center;
     font-size: 16px;
+    text-align: center;
 }
 
 .emisije-greska {
@@ -208,6 +208,7 @@
 ========================================= */
 
 @media (max-width: 767px) {
+
     .emisije-uvod {
         padding: 55px 15px 40px;
     }
@@ -247,6 +248,7 @@
 ========================================= */
 
 @media (max-width: 576px) {
+
     .emisija-vizual {
         height: 230px;
     }
