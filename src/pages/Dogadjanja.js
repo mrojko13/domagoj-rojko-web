@@ -16,16 +16,12 @@ function Dogadjanja() {
 
   const prviDan = new Date(godina, mjesec, 1).getDay();
   const brojDana = new Date(godina, mjesec + 1, 0).getDate();
-
-  // Prilagodba tako da tjedan počinje ponedjeljkom
   const pomak = prviDan === 0 ? 6 : prviDan - 1;
 
   const danas = new Date();
 
-  const promijeniMjesec = (pomak) => {
-    setTrenutniDatum(
-      new Date(godina, mjesec + pomak, 1)
-    );
+  const promijeniMjesec = (vrijednost) => {
+    setTrenutniDatum(new Date(godina, mjesec + vrijednost, 1));
   };
 
   const vratiNaDanas = () => {
@@ -37,109 +33,122 @@ function Dogadjanja() {
 
       {/* UVOD */}
 
-      <header className="dogadjanja-uvod">
-        <div className="container">
-          <p className="nadnaslov">SUSRETI I NASTUPI</p>
+      <section className="dogadjanja-hero">
+        <div className="dogadjanja-hero-svjetlo"></div>
 
-          <h1>Gdje se vidimo?</h1>
+        <div className="container dogadjanja-hero-sadrzaj">
+          <div className="dogadjanja-hero-tekst">
 
-          <p className="dogadjanja-opis">
-            Glazba nas povezuje na različitim mjestima i u
-            različitim prilikama. Ovdje možete pronaći
-            najave nadolazećih događanja, gostovanja
-            i posebnih projekata.
-          </p>
-        </div>
-      </header>
-
-
-      {/* NADOLAZEĆA DOGAĐANJA */}
-
-      <section className="dogadjanja-nadolazeca">
-        <div className="container">
-
-          <div className="dogadjanja-sekcija-naslov">
-            <div>
-              <p className="nadnaslov">KALENDAR NASTUPA</p>
-              <h2>Nadolazeća događanja</h2>
-            </div>
-
-            <span className="dogadjanja-broj">
-              01 / DOGAĐANJA
+            <span className="dogadjanja-nadnaslov">
+              GLAZBA NAS POVEZUJE
             </span>
+
+            <h1>
+              Gdje se <span>vidimo?</span>
+            </h1>
+
+            <p className="dogadjanja-hero-opis">
+              Nastupi, susreti i događanja koja glazbu
+              pretvaraju u zajedničko iskustvo.
+            </p>
+
           </div>
-
-          <div className="dogadjanja-prazno">
-            <div className="dogadjanja-prazno-ikona">
-              <span>♪</span>
-            </div>
-
-            <div>
-              <h3>Trenutačno nema najavljenih događanja</h3>
-
-              <p>
-                Novi nastupi, gostovanja i susreti bit će
-                objavljeni na ovom mjestu.
-              </p>
-            </div>
-          </div>
-
         </div>
       </section>
 
 
-      {/* IZDVOJENO IZ RADA */}
+      {/* NADOLAZEĆA DOGAĐANJA */}
 
-      <section className="dogadjanja-izdvojeno">
+      <section className="dogadjanja-nadolazeca" id="nadolazeca">
         <div className="container">
 
-          <div className="dogadjanja-sekcija-naslov">
+          <div className="dogadjanja-naslov-red">
             <div>
-              <p className="nadnaslov">GLAZBA, LJUDI I PRIČE</p>
-              <h2>Izdvojeno iz mog rada</h2>
+              <span className="dogadjanja-nadnaslov">
+                NAJAVE I SUSRETI
+              </span>
+
+              <h2>
+                Nadolazeća <span>događanja</span>
+              </h2>
+            </div>
+          </div>
+
+          <div className="dogadjanja-prazno">
+
+            <div className="dogadjanja-prazno-lijevo">
+              <span className="dogadjanja-prazno-oznaka">
+                TRENUTAČNO
+              </span>
+
+              <span className="dogadjanja-prazno-ikona">♪</span>
             </div>
 
-            <span className="dogadjanja-broj">
-              02 / IZDVOJENO
-            </span>
-          </div>
+            <div className="dogadjanja-prazno-tekst">
+              <h3>Još nema novih najava.</h3>
 
-          <div className="dogadjanja-izdvojeno-grid">
-
-            <article className="dogadjanja-izdvojena-kartica">
-              <div className="dogadjanja-kartica-broj">01</div>
-
-              <div className="dogadjanja-kartica-ikona">
-                <i className="bi bi-mic"></i>
-              </div>
-
-              <div>
-                <h3>Gostovanja</h3>
-                <p>
-                  Medijski nastupi, razgovori i susreti
-                  s ljudima iz svijeta glazbe.
-                </p>
-              </div>
-            </article>
-
-            <article className="dogadjanja-izdvojena-kartica">
-              <div className="dogadjanja-kartica-broj">02</div>
-
-              <div className="dogadjanja-kartica-ikona">
-                <i className="bi bi-music-note-beamed"></i>
-              </div>
-
-              <div>
-                <h3>Projekti i suradnje</h3>
-                <p>
-                  Glazbeni projekti, suradnje i inicijative
-                  koje povezuju ljude i glazbu.
-                </p>
-              </div>
-            </article>
+              <p>
+                Trenutačno nema zakazanih događanja.
+                Čim budu poznati novi termini, ovdje ćete
+                pronaći sve informacije.
+              </p>
+            </div>
 
           </div>
+        </div>
+      </section>
 
+
+      {/* REZERVACIJE */}
+
+      <section className="dogadjanja-rezervacije">
+        <div className="container">
+
+          <div className="dogadjanja-rezervacije-okvir">
+
+            <div className="dogadjanja-rezervacije-tekst">
+
+              <span className="dogadjanja-nadnaslov">
+                OSIGURAJTE SVOJE MJESTO
+              </span>
+
+              <h2>
+                Rezervirajte svoje
+                <span> mjesto</span>
+              </h2>
+
+              <p>
+                Za buduća događanja pripremamo jednostavan
+                sustav besplatnih online rezervacija.
+                Odaberite događanje, rezervirajte svoje mjesto
+                i primite potvrdu na e-mail.
+              </p>
+
+              <div className="dogadjanja-rezervacije-pogodnosti">
+
+                <div>
+                  <span>✓</span>
+                  <p>Jednostavna rezervacija</p>
+                </div>
+
+                <div>
+                  <span>✓</span>
+                  <p>Bez naknade</p>
+                </div>
+
+                <div>
+                  <span>✓</span>
+                  <p>Automatska potvrda</p>
+                </div>
+
+              </div>
+
+              <span className="dogadjanja-rezervacije-napomena">
+                REZERVACIJE ĆE BITI DOSTUPNE UZ OBJAVU DOGAĐANJA
+              </span>
+
+            </div>
+          </div>
         </div>
       </section>
 
@@ -149,45 +158,38 @@ function Dogadjanja() {
       <section className="dogadjanja-kalendar">
         <div className="container">
 
-          <div className="dogadjanja-sekcija-naslov">
+          <div className="dogadjanja-naslov-red">
             <div>
-              <p className="nadnaslov">PREGLED TERMINA</p>
-              <h2>Kalendar događanja</h2>
-            </div>
+              <span className="dogadjanja-nadnaslov">
+                PREGLED TERMINA
+              </span>
 
-            <span className="dogadjanja-broj">
-              03 / KALENDAR
-            </span>
+              <h2>
+                Kalendar <span>događanja</span>
+              </h2>
+            </div>
           </div>
 
-          <div className="kalendar-okvir">
+          <div className="dogadjanja-kalendar-okvir">
 
-            <div className="kalendar-zaglavlje">
+            <div className="dogadjanja-kalendar-lijevo">
 
-              <div>
-                <p className="kalendar-nadnaslov">
-                  ODABRANI MJESEC
-                </p>
+              <h3>{mjeseci[mjesec]}</h3>
+              <p>{godina}</p>
 
-                <h3>
-                  {mjeseci[mjesec]}{" "}
-                  <span>{godina}</span>
-                </h3>
-              </div>
+              <div className="dogadjanja-kalendar-kontrole">
 
-              <div className="kalendar-kontrole">
                 <button
                   type="button"
                   onClick={() => promijeniMjesec(-1)}
                   aria-label="Prethodni mjesec"
                 >
-                  &#8592;
+                  ←
                 </button>
 
                 <button
                   type="button"
                   onClick={vratiNaDanas}
-                  className="kalendar-danas"
                 >
                   Danas
                 </button>
@@ -197,64 +199,63 @@ function Dogadjanja() {
                   onClick={() => promijeniMjesec(1)}
                   aria-label="Sljedeći mjesec"
                 >
-                  &#8594;
+                  →
                 </button>
+
+              </div>
+            </div>
+
+            <div className="dogadjanja-kalendar-desno">
+
+              <div className="dogadjanja-kalendar-mreza">
+
+                {["PON", "UTO", "SRI", "ČET", "PET", "SUB", "NED"].map(
+                  (dan) => (
+                    <div className="dogadjanja-kalendar-dan" key={dan}>
+                      {dan}
+                    </div>
+                  )
+                )}
+
+                {Array.from({ length: pomak }).map((_, index) => (
+                  <div
+                    className="dogadjanja-kalendar-datum prazno"
+                    key={`prazan-${index}`}
+                  ></div>
+                ))}
+
+                {Array.from({ length: brojDana }).map((_, index) => {
+                  const dan = index + 1;
+
+                  const jeDanas =
+                    dan === danas.getDate() &&
+                    mjesec === danas.getMonth() &&
+                    godina === danas.getFullYear();
+
+                  return (
+                    <div
+                      className={`dogadjanja-kalendar-datum ${
+                        jeDanas ? "danas" : ""
+                      }`}
+                      key={dan}
+                    >
+                      <span>{dan}</span>
+                    </div>
+                  );
+                })}
+
+              </div>
+
+              <div className="dogadjanja-kalendar-legenda">
+                <span></span>
+
+                <p>
+                  Novi termini bit će označeni nakon objave događanja.
+                </p>
               </div>
 
             </div>
-
-            <div className="kalendar-mreza">
-
-              {["PON", "UTO", "SRI", "ČET", "PET", "SUB", "NED"].map(
-                (dan) => (
-                  <div className="kalendar-dan-naziv" key={dan}>
-                    {dan}
-                  </div>
-                )
-              )}
-
-              {Array.from({ length: pomak }).map((_, index) => (
-                <div
-                  className="kalendar-datum kalendar-prazan-datum"
-                  key={`prazan-${index}`}
-                ></div>
-              ))}
-
-              {Array.from({ length: brojDana }).map((_, index) => {
-                const dan = index + 1;
-
-                const jeDanas =
-                  dan === danas.getDate() &&
-                  mjesec === danas.getMonth() &&
-                  godina === danas.getFullYear();
-
-                return (
-                  <div
-                    className={`kalendar-datum ${
-                      jeDanas ? "kalendar-danasnji" : ""
-                    }`}
-                    key={dan}
-                  >
-                    <span>{dan}</span>
-                    {jeDanas && (
-                      <small>Danas</small>
-                    )}
-                  </div>
-                );
-              })}
-
-            </div>
-
-            <div className="kalendar-dno">
-              <span className="kalendar-legenda"></span>
-              <p>
-                Novi termini bit će označeni u kalendaru
-                nakon objave događanja.
-              </p>
-            </div>
-
           </div>
-
         </div>
       </section>
 
