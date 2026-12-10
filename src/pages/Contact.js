@@ -25,8 +25,10 @@ function Contact() {
 
       <section className="kontakt-sekcija">
         <div className="container">
+
           <div className="kontakt-forma-kartica">
             <h2>Pošaljite poruku</h2>
+
             <p className="kontakt-forma-opis">
               Ispunite obrazac i javite mi se.
             </p>
@@ -83,6 +85,17 @@ function Contact() {
               </button>
             </form>
           </div>
+
+          {/* LOGO ISPOD KONTAKT FORME */}
+
+          <div className="kontakt-logo-okvir">
+            <img
+              src="https://front6.edukacija.online/backend/wp-content/uploads/2026/12/logo.png"
+              alt="Domagoj Rojko"
+              className="kontakt-logo"
+            />
+          </div>
+
         </div>
       </section>
     </>

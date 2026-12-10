@@ -1,5 +1,8 @@
 
-/* UVOD */
+/* =========================================
+   UVOD
+========================================= */
+
 .kontakt-uvod {
     padding: 75px 15px 65px;
     background-color: #29313D;
@@ -34,11 +37,19 @@
 }
 
 
-/* KONTAKT FORMA */
+/* =========================================
+   KONTAKT SEKCIJA
+========================================= */
+
 .kontakt-sekcija {
     background-color: #20232B;
-    padding: 70px 15px 90px;
+    padding: 70px 15px 85px;
 }
+
+
+/* =========================================
+   KONTAKT FORMA
+========================================= */
 
 .kontakt-forma-kartica {
     max-width: 700px;
@@ -63,7 +74,10 @@
 }
 
 
-/* POLJA */
+/* =========================================
+   POLJA
+========================================= */
+
 .kontakt-polje {
     margin-bottom: 20px;
 }
@@ -112,7 +126,10 @@
 }
 
 
-/* GUMB */
+/* =========================================
+   GUMB
+========================================= */
+
 .kontakt-gumb {
     display: inline-flex;
     align-items: center;
@@ -144,7 +161,31 @@
 }
 
 
-/* MOBITELI */
+/* =========================================
+   LOGO - ZAVRŠNI VIZUAL
+========================================= */
+
+.kontakt-logo-okvir {
+    max-width: 620px;
+    width: 100%;
+    margin: 55px auto 0;
+    overflow: hidden;
+    background-color: #0B1420;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+.kontakt-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   MOBITELI
+========================================= */
+
 @media (max-width: 700px) {
     .kontakt-uvod {
         padding: 55px 15px 45px;
@@ -164,5 +205,9 @@
 
     .kontakt-gumb {
         width: 100%;
+    }
+
+    .kontakt-logo-okvir {
+        margin-top: 35px;
     }
 }
