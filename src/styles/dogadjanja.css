@@ -1,76 +1,366 @@
 
 /* =========================================
-   UVODNI DIO
+   OSNOVNE POSTAVKE
 ========================================= */
 
-.dogadjanja-uvod {
-    padding: 85px 0 65px;
-    background-color: #20232B;
+.dogadjanja-stranica {
+    width: 100%;
+    overflow: hidden;
+    background: #20232B;
     color: #DCE8F2;
-    text-align: center;
 }
 
-.dogadjanja-uvod .nadnaslov {
-    margin-bottom: 18px;
+.dogadjanja-stranica .nadnaslov {
+    margin-bottom: 16px;
     color: #36B8DC;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
 }
 
-.dogadjanja-uvod h1 {
-    margin-bottom: 22px;
-    color: #36B8DC;
-    font-size: clamp(42px, 5vw, 64px);
-    font-weight: 800;
+
+/* =========================================
+   UVOD
+========================================= */
+
+.dogadjanja-uvod {
+    padding: 95px 0 85px;
+    background: #20232B;
+    text-align: center;
 }
 
-.dogadjanja-uvod p:not(.nadnaslov) {
-    max-width: 700px;
+.dogadjanja-uvod h1 {
+    margin-bottom: 24px;
+    color: #36B8DC;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 750;
+}
+
+.dogadjanja-opis {
+    max-width: 720px;
     margin: 0 auto;
     color: #DCE8F2;
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.8;
 }
 
 
 /* =========================================
-   SADRŽAJ DOGAĐANJA
+   NASLOVI SEKCIJA
 ========================================= */
 
-.dogadjanja-sadrzaj {
-    min-height: 350px;
-    padding: 65px 0 85px;
-    background-color: #20232B;
-    color: #DCE8F2;
+.dogadjanja-sekcija-naslov {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 38px;
 }
 
-.dogadjanja-naslov {
-    max-width: 750px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.dogadjanja-naslov .nadnaslov {
-    margin-bottom: 15px;
-    color: #36B8DC;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.dogadjanja-naslov h2 {
-    margin-bottom: 20px;
+.dogadjanja-sekcija-naslov h2 {
+    margin: 0;
     color: #F4F0E8;
-    font-size: clamp(30px, 4vw, 42px);
-    font-weight: 800;
-    text-transform: uppercase;
+    font-size: clamp(27px, 3.5vw, 40px);
+    font-weight: 700;
 }
 
-.dogadjanja-naslov p:not(.nadnaslov) {
+.dogadjanja-broj {
+    padding-bottom: 6px;
+    color: #82909E;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   NADOLAZEĆA DOGAĐANJA
+========================================= */
+
+.dogadjanja-nadolazeca {
+    padding: 70px 0 85px;
+    background: #29313D;
+}
+
+.dogadjanja-prazno {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 38px 42px;
+    border-left: 3px solid #36B8DC;
+    background: #20232B;
+}
+
+.dogadjanja-prazno-ikona {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border: 1px solid #46515F;
+    color: #36B8DC;
+    font-size: 43px;
+}
+
+.dogadjanja-prazno h3 {
+    margin-bottom: 10px;
+    color: #F4F0E8;
+    font-size: 22px;
+    font-weight: 650;
+}
+
+.dogadjanja-prazno p {
+    margin: 0;
+    color: #BFCBD6;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   IZDVOJENO IZ MOG RADA
+========================================= */
+
+.dogadjanja-izdvojeno {
+    padding: 85px 0;
+    background: #20232B;
+}
+
+.dogadjanja-izdvojeno-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.dogadjanja-izdvojena-kartica {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    min-height: 210px;
+    padding: 35px;
+    border: 1px solid #3B4653;
+    background: #29313D;
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.dogadjanja-izdvojena-kartica:hover {
+    border-color: #36B8DC;
+    transform: translateY(-4px);
+}
+
+.dogadjanja-kartica-broj {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    color: #65717E;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.dogadjanja-kartica-ikona {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 1px solid #36B8DC;
+    color: #36B8DC;
+    font-size: 24px;
+}
+
+.dogadjanja-izdvojena-kartica h3 {
+    margin: 4px 0 13px;
+    color: #F4F0E8;
+    font-size: 22px;
+    font-weight: 650;
+}
+
+.dogadjanja-izdvojena-kartica p {
+    max-width: 350px;
+    margin: 0;
+    color: #BFCBD6;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   KALENDAR
+========================================= */
+
+.dogadjanja-kalendar {
+    padding: 80px 0 100px;
+    background: #29313D;
+}
+
+.kalendar-okvir {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #20232B;
+    border: 1px solid #3B4653;
+}
+
+.kalendar-zaglavlje {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kalendar-nadnaslov {
+    margin-bottom: 8px;
+    color: #36B8DC;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.kalendar-zaglavlje h3 {
+    margin: 0;
+    color: #F4F0E8;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.kalendar-zaglavlje h3 span {
+    color: #82909E;
+    font-weight: 400;
+}
+
+.kalendar-kontrole {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kalendar-kontrole button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #46515F;
+    background: transparent;
     color: #DCE8F2;
     font-size: 17px;
-    line-height: 1.8;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.kalendar-kontrole button:hover {
+    border-color: #36B8DC;
+    color: #36B8DC;
+}
+
+.kalendar-kontrole .kalendar-danas {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kalendar-mreza {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid #3B4653;
+    border-left: 1px solid #3B4653;
+}
+
+.kalendar-dan-naziv,
+.kalendar-datum {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #3B4653;
+    border-bottom: 1px solid #3B4653;
+}
+
+.kalendar-dan-naziv {
+    min-height: 45px;
+    color: #36B8DC;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.kalendar-datum {
+    position: relative;
+    flex-direction: column;
+    min-height: 76px;
+    color: #DCE8F2;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.kalendar-datum:not(.kalendar-prazan-datum):hover {
+    background: #29313D;
+}
+
+.kalendar-prazan-datum {
+    background: #1D2027;
+}
+
+.kalendar-danasnji {
+    background: rgba(54, 184, 220, 0.12);
+    color: #36B8DC;
+    font-weight: 700;
+}
+
+.kalendar-danasnji span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border: 1px solid #36B8DC;
+}
+
+.kalendar-datum small {
+    margin-top: 3px;
+    color: #36B8DC;
+    font-size: 9px;
+}
+
+.kalendar-dno {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.kalendar-legenda {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    background: #36B8DC;
+}
+
+.kalendar-dno p {
+    margin: 0;
+    color: #AEBBC7;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   TABLETI
+========================================= */
+
+@media (max-width: 991px) {
+    .dogadjanja-izdvojena-kartica {
+        padding: 28px;
+        gap: 18px;
+    }
+
+    .kalendar-okvir {
+        padding: 25px;
+    }
 }
 
 
@@ -79,16 +369,103 @@
 ========================================= */
 
 @media (max-width: 768px) {
+
     .dogadjanja-uvod {
-        padding: 55px 0 40px;
+        padding: 65px 0 55px;
     }
 
-    .dogadjanja-uvod p:not(.nadnaslov) {
+    .dogadjanja-opis {
         font-size: 16px;
     }
 
-    .dogadjanja-sadrzaj {
-        min-height: 300px;
-        padding: 45px 0 60px;
+    .dogadjanja-nadolazeca,
+    .dogadjanja-izdvojeno,
+    .dogadjanja-kalendar {
+        padding: 60px 0;
+    }
+
+    .dogadjanja-sekcija-naslov {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .dogadjanja-prazno {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 28px;
+    }
+
+    .dogadjanja-prazno h3 {
+        font-size: 19px;
+    }
+
+    .dogadjanja-izdvojeno-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dogadjanja-izdvojena-kartica {
+        min-height: auto;
+        padding: 28px 22px;
+    }
+
+    .kalendar-okvir {
+        padding: 18px 12px;
+    }
+
+    .kalendar-zaglavlje {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kalendar-zaglavlje h3 {
+        font-size: 25px;
+    }
+
+    .kalendar-datum {
+        min-height: 52px;
+        font-size: 12px;
+    }
+
+    .kalendar-dan-naziv {
+        min-height: 38px;
+        font-size: 9px;
+    }
+
+    .kalendar-danasnji span {
+        width: 25px;
+        height: 25px;
+    }
+
+    .kalendar-dno p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 420px) {
+    .dogadjanja-izdvojena-kartica {
+        gap: 14px;
+    }
+
+    .dogadjanja-kartica-ikona {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .dogadjanja-izdvojena-kartica h3 {
+        font-size: 19px;
+    }
+
+    .kalendar-datum {
+        min-height: 43px;
+    }
+
+    .kalendar-kontrole button {
+        min-width: 38px;
+        height: 38px;
     }
 }
