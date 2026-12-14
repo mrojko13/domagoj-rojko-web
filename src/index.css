@@ -1,11 +1,46 @@
-/* OSNOVNE POSTAVKE PRIKAZA */
+
+/* =========================================
+   GLOBALNE POSTAVKE
+========================================= */
+
+:root {
+    --boja-pozadine: #20232B;
+    --boja-sekundarna: #29313D;
+    --boja-naslova: #F4F0E8;
+    --boja-teksta: #DCE8F2;
+    --boja-naglasaka: #36B8DC;
+    --boja-rubova: #46515E;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    margin: 0;
+    padding: 0;
+    background: var(--boja-pozadine);
+    color: var(--boja-teksta);
+    font-family: "Montserrat", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* FONT ZA PROGRAMSKI KOD */
+* {
+    box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
 code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+img {
+    max-width: 100%;
 }
