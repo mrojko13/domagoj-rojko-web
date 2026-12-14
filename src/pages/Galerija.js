@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "../styles/galerija.css";
 
 const API_URL = "https://front6.edukacija.online/backend/wp-json/wp/v2";
@@ -75,18 +75,22 @@ function Galerija() {
     setLightboxOtvoren(true);
   }
 
-  function prikaziPrethodnu() {
+  const prikaziPrethodnu = useCallback(() => {
+    if (filtriraneFotografije.length < 2) return;
+
     setAktivnaFotografija((trenutna) =>
       (trenutna - 1 + filtriraneFotografije.length) %
       filtriraneFotografije.length
     );
-  }
+  }, [filtriraneFotografije.length]);
 
-  function prikaziSljedecu() {
+  const prikaziSljedecu = useCallback(() => {
+    if (filtriraneFotografije.length < 2) return;
+
     setAktivnaFotografija((trenutna) =>
       (trenutna + 1) % filtriraneFotografije.length
     );
-  }
+  }, [filtriraneFotografije.length]);
 
   function zatvoriLightbox() {
     setLightboxOtvoren(false);
@@ -105,17 +109,11 @@ function Galerija() {
         zatvoriLightbox();
       }
 
-      if (
-        event.key === "ArrowLeft" &&
-        filtriraneFotografije.length > 1
-      ) {
+      if (event.key === "ArrowLeft") {
         prikaziPrethodnu();
       }
 
-      if (
-        event.key === "ArrowRight" &&
-        filtriraneFotografije.length > 1
-      ) {
+      if (event.key === "ArrowRight") {
         prikaziSljedecu();
       }
     }
@@ -125,7 +123,11 @@ function Galerija() {
     return () => {
       window.removeEventListener("keydown", obradiTipku);
     };
-  }, [lightboxOtvoren, filtriraneFotografije.length]);
+  }, [
+    lightboxOtvoren,
+    prikaziPrethodnu,
+    prikaziSljedecu
+  ]);
 
   useEffect(() => {
     document.body.style.overflow = lightboxOtvoren ? "hidden" : "";
@@ -155,7 +157,6 @@ function Galerija() {
 
       <section className="galerija-sadrzaj">
         <div className="container">
-
           <div className="galerija-naslov">
             <span>IZ MOJE ARHIVE</span>
 
@@ -245,7 +246,6 @@ function Galerija() {
               )}
             </>
           )}
-
         </div>
       </section>
 

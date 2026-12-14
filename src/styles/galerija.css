@@ -1,39 +1,48 @@
 
 /* =========================================
-   UVOD U GALERIJU
+   GALERIJA – OSNOVNI STILOVI
 ========================================= */
 
+.galerija-uvod,
+.galerija-sadrzaj {
+    font-family: "Montserrat", sans-serif;
+}
+
 .galerija-uvod {
-    padding: 85px 0 75px;
-    background-color: #29313D;
+    background: #29313D;
     color: #DCE8F2;
+    padding: 95px 20px 85px;
     text-align: center;
 }
 
+.galerija-uvod .container {
+    max-width: 900px;
+}
+
 .galerija-uvod .nadnaslov {
-    margin-bottom: 16px;
     color: #36B8DC;
-    font-family: 'Montserrat', sans-serif;
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 4px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
 }
 
 .galerija-uvod h1 {
-    margin-bottom: 22px;
-    color: #FFFFFF;
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(44px, 6vw, 68px);
-    font-weight: 800;
-    letter-spacing: -2px;
+    color: #F4F0E8;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin: 0 0 22px;
 }
 
 .galerija-uvod p:not(.nadnaslov) {
     max-width: 720px;
     margin: 0 auto;
     color: #DCE8F2;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 400;
 }
 
 
@@ -42,45 +51,50 @@
 ========================================= */
 
 .galerija-sadrzaj {
-    padding: 70px 0 100px;
-    background-color: #20232B;
-    color: #FFFFFF;
+    background: #20232B;
+    color: #DCE8F2;
+    padding: 85px 20px 110px;
+    min-height: 500px;
+}
+
+.galerija-sadrzaj > .container {
+    max-width: 1180px;
 }
 
 .galerija-naslov {
-    margin-bottom: 38px;
     text-align: center;
+    margin: 0 auto 48px;
 }
 
 .galerija-naslov span {
     display: block;
-    margin-bottom: 12px;
     color: #36B8DC;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
 }
 
 .galerija-naslov h2 {
-    margin-bottom: 14px;
-    color: #FFFFFF;
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 800;
+    color: #F4F0E8;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    margin: 0 0 15px;
 }
 
 .galerija-naslov p {
-    max-width: 650px;
-    margin: 0 auto;
-    color: #AAB7C4;
-    font-size: 16px;
+    color: #DCE8F2;
+    font-size: 14px;
     line-height: 1.8;
+    margin: 0 auto;
+    max-width: 650px;
 }
 
 
 /* =========================================
-   PADAJUĆI IZBORNIK KATEGORIJA
+   FILTER KATEGORIJA
 ========================================= */
 
 .galerija-filteri {
@@ -88,237 +102,256 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    margin: 0 auto 38px;
+    margin: 0 auto 48px;
 }
 
 .galerija-filteri label {
-    color: #36B8DC;
-    font-family: 'Montserrat', sans-serif;
+    color: #DCE8F2;
     font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
 .galerija-select-wrapper {
     position: relative;
-    width: 100%;
-    max-width: 310px;
+    width: min(100%, 290px);
 }
 
 .galerija-select-wrapper::after {
     content: "";
     position: absolute;
     top: 50%;
-    right: 19px;
+    right: 17px;
     width: 8px;
     height: 8px;
-    border-right: 2px solid #36B8DC;
-    border-bottom: 2px solid #36B8DC;
+    border-right: 1px solid #36B8DC;
+    border-bottom: 1px solid #36B8DC;
     transform: translateY(-70%) rotate(45deg);
     pointer-events: none;
 }
 
 .galerija-select-wrapper select {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 45px 12px 17px;
     appearance: none;
-    -webkit-appearance: none;
-    border: 1px solid #46515F;
+    width: 100%;
+    padding: 14px 42px 14px 16px;
+    border: 1px solid #46515E;
     border-radius: 0;
-    outline: none;
-    background-color: #29313D;
-    color: #DCE8F2;
-    font-family: 'Montserrat', sans-serif;
+    background: #29313D;
+    color: #F4F0E8;
+    font-family: "Montserrat", sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    outline: none;
     cursor: pointer;
-    transition: border-color 0.25s ease,
-                background-color 0.25s ease;
+    transition: border-color 0.25s ease;
 }
 
 .galerija-select-wrapper select:hover,
 .galerija-select-wrapper select:focus {
     border-color: #36B8DC;
-    background-color: #303B49;
 }
 
 .galerija-select-wrapper select option {
-    background-color: #29313D;
-    color: #DCE8F2;
+    background: #29313D;
+    color: #F4F0E8;
 }
 
 
 /* =========================================
-   MREŽA FOTOGRAFIJA
+   EDITORIAL RASPORED FOTOGRAFIJA
 ========================================= */
 
 .galerija-mreza {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    align-items: stretch;
+    width: 100%;
+    columns: 2;
+    column-gap: 24px;
 }
+
+/* Pojedinačna fotografija */
 
 .galerija-kartica {
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    min-width: 0;
     padding: 0;
-    overflow: hidden;
+    margin: 0 0 24px;
     border: none;
     border-radius: 0;
-    background-color: #29313D;
+    overflow: hidden;
+    background: #29313D;
     cursor: zoom-in;
     text-align: left;
+    break-inside: avoid;
 }
+
+/* Prva fotografija – velika i dominantna */
+
+.galerija-kartica:first-child {
+    column-span: all;
+    margin-bottom: 28px;
+}
+
+/* Fotografije zadržavaju izvorne proporcije */
 
 .galerija-kartica img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform 0.5s ease;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.6s ease;
 }
 
 .galerija-kartica:hover img {
-    transform: scale(1.05);
+    transform: scale(1.025);
 }
 
-
-/* =========================================
-   NAZIVI PREKO FOTOGRAFIJA
-========================================= */
+/* Diskretan tamni prijelaz pri dnu fotografije */
 
 .galerija-kartica-overlay {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 20px;
+    gap: 15px;
+    padding: 35px 22px 18px;
+    color: #F4F0E8;
     background: linear-gradient(
         to top,
-        rgba(20, 25, 34, 0.9),
-        rgba(20, 25, 34, 0.05) 70%
+        rgba(32, 35, 43, 0.9),
+        rgba(32, 35, 43, 0)
     );
-    color: #FFFFFF;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
 
-.galerija-kartica:hover .galerija-kartica-overlay,
-.galerija-kartica:focus-visible .galerija-kartica-overlay {
+.galerija-kartica:hover .galerija-kartica-overlay {
     opacity: 1;
 }
 
 .galerija-kartica-overlay span {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
     line-height: 1.5;
 }
 
 .galerija-kartica-overlay i {
+    flex-shrink: 0;
     color: #36B8DC;
-    font-size: 20px;
+    font-size: 19px;
 }
 
 
 /* =========================================
-   STATUSNE PORUKE
+   STATUSI I PORUKE
 ========================================= */
 
 .galerija-status {
-    padding: 35px 15px;
+    padding: 45px 15px;
     color: #DCE8F2;
+    font-size: 14px;
+    line-height: 1.8;
     text-align: center;
 }
 
 .galerija-greska {
-    color: #FFAAAA;
+    color: #F0A5A5;
 }
 
 
 /* =========================================
-   LIGHTBOX
+   LIGHTBOX – UVEĆANA FOTOGRAFIJA
 ========================================= */
 
 .galerija-lightbox {
     position: fixed;
     inset: 0;
-    z-index: 2000;
+    z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 65px 85px;
-    background-color: rgba(15, 17, 22, 0.97);
+    padding: 55px 85px;
+    background: rgba(15, 17, 22, 0.96);
+    animation: galerijaFadeIn 0.25s ease;
 }
 
 .lightbox-sadrzaj {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     max-width: 100%;
     max-height: 100%;
+    text-align: center;
 }
 
 .lightbox-sadrzaj img {
     display: block;
     max-width: 100%;
-    max-height: 75vh;
+    max-height: calc(100vh - 145px);
+    width: auto;
+    height: auto;
     object-fit: contain;
 }
 
 .lightbox-sadrzaj p {
-    margin: 18px 0 8px;
-    color: #FFFFFF;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    text-align: center;
+    color: #F4F0E8;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 17px 0 5px;
 }
 
 .lightbox-sadrzaj span {
-    color: #36B8DC;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    color: #9BA9B8;
+    font-size: 11px;
+    letter-spacing: 1px;
 }
+
+
+/* =========================================
+   LIGHTBOX – GUMBI
+========================================= */
 
 .lightbox-zatvori,
 .lightbox-strelica {
     position: absolute;
-    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 46px;
-    height: 46px;
-    border: 1px solid #36B8DC;
+    padding: 0;
+    border: 1px solid rgba(220, 232, 242, 0.25);
     border-radius: 0;
-    background-color: #29313D;
-    color: #36B8DC;
-    font-size: 19px;
+    background: rgba(41, 49, 61, 0.75);
+    color: #F4F0E8;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .lightbox-zatvori:hover,
 .lightbox-strelica:hover {
-    background-color: #36B8DC;
-    color: #20232B;
+    color: #36B8DC;
+    background: #29313D;
+    border-color: #36B8DC;
 }
 
 .lightbox-zatvori {
-    top: 22px;
-    right: 25px;
+    top: 25px;
+    right: 28px;
+    width: 45px;
+    height: 45px;
+    font-size: 17px;
+}
+
+.lightbox-strelica {
+    top: 50%;
+    width: 48px;
+    height: 58px;
+    font-size: 21px;
+    transform: translateY(-50%);
 }
 
 .lightbox-lijevo {
@@ -331,13 +364,43 @@
 
 
 /* =========================================
+   ANIMACIJE
+========================================= */
+
+@keyframes galerijaFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
    TABLETI
 ========================================= */
 
-@media (max-width: 992px) {
+@media (max-width: 900px) {
+    .galerija-uvod {
+        padding: 80px 20px 70px;
+    }
+
+    .galerija-sadrzaj {
+        padding: 70px 20px 90px;
+    }
+
     .galerija-mreza {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        column-gap: 18px;
+    }
+
+    .galerija-kartica {
+        margin-bottom: 18px;
+    }
+
+    .galerija-kartica:first-child {
+        margin-bottom: 22px;
     }
 }
 
@@ -348,66 +411,92 @@
 
 @media (max-width: 576px) {
     .galerija-uvod {
-        padding: 60px 0 45px;
+        padding: 65px 20px 58px;
+    }
+
+    .galerija-uvod .nadnaslov {
+        font-size: 10px;
+        letter-spacing: 2.3px;
+    }
+
+    .galerija-uvod h1 {
+        font-size: 38px;
     }
 
     .galerija-uvod p:not(.nadnaslov) {
-        font-size: 15px;
+        font-size: 13px;
+        line-height: 1.8;
     }
 
     .galerija-sadrzaj {
-        padding: 50px 0 70px;
+        padding: 58px 16px 75px;
     }
 
     .galerija-naslov {
-        margin-bottom: 30px;
+        margin-bottom: 35px;
+    }
+
+    .galerija-naslov h2 {
+        font-size: 27px;
+    }
+
+    .galerija-naslov p {
+        font-size: 13px;
     }
 
     .galerija-filteri {
-        margin-bottom: 28px;
-    }
-
-    .galerija-select-wrapper {
-        max-width: 100%;
-    }
-
-    .galerija-select-wrapper select {
-        min-height: 46px;
-        font-size: 12px;
+        margin-bottom: 32px;
     }
 
     .galerija-mreza {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
+        columns: 1;
+    }
+
+    .galerija-kartica {
+        margin-bottom: 18px;
+    }
+
+    .galerija-kartica:first-child {
+        margin-bottom: 20px;
     }
 
     .galerija-kartica-overlay {
-        padding: 10px;
+        padding: 25px 15px 13px;
         opacity: 1;
     }
 
     .galerija-kartica-overlay span {
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .galerija-lightbox {
-        padding: 60px 40px;
+        padding: 60px 15px;
     }
 
     .lightbox-sadrzaj img {
-        max-height: 70vh;
+        max-height: calc(100vh - 150px);
     }
 
     .lightbox-zatvori {
         top: 12px;
         right: 12px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .lightbox-strelica {
+        top: auto;
+        bottom: 18px;
+        width: 42px;
+        height: 42px;
+        transform: none;
     }
 
     .lightbox-lijevo {
-        left: 8px;
+        left: calc(50% - 52px);
     }
 
     .lightbox-desno {
-        right: 8px;
+        right: calc(50% - 52px);
     }
 }
