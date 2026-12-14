@@ -4,91 +4,151 @@ import "../styles/kviz.css";
 
 const pitanja = [
   {
-    pitanje: "Koja je tambura najmanja, ali ima najviši zvuk?",
-    odgovori: ["Brač", "Bisernica", "Bugarija", "Berde"],
-    tocno: 1,
+    pitanje: "Koji je poznati hrvatski folklorni ansambl osnovan 1949. godine?",
+    odgovori: ["LADO", "Zagreb", "Linđo", "Slavonske lole"],
+    tocno: 0,
     objasnjenje:
-      "Bisernica, poznata i kao prim, najmanja je tambura i često vodi glavnu melodiju.",
-  },
-  {
-    pitanje: "Koji je instrument u tamburaškom sastavu zadužen za akorde i ritmičku pratnju?",
-    odgovori: ["Bisernica", "Brač", "Bugarija", "Berde"],
-    tocno: 2,
-    objasnjenje:
-      "Bugarija, odnosno kontra, najčešće svira akorde i daje ritmičku potporu sastavu.",
-  },
-  {
-    pitanje: "Kako se još naziva tambura koja se često svirala samostalno?",
-    odgovori: ["Berde", "Samica", "Bugarija", "Čelo"],
-    tocno: 1,
-    objasnjenje:
-      "Samica se naziva i dangubica, a njezin je naziv povezan sa solističkim sviranjem.",
-  },
-  {
-    pitanje: "Koji je tamburaški instrument najveći i daje najdublje tonove?",
-    odgovori: ["Brač", "Bisernica", "Berde", "Bugarija"],
-    tocno: 2,
-    objasnjenje:
-      "Berde, poznate i kao begeš ili tamburaški bas, daju najdublju zvučnu osnovu orkestru.",
-  },
-  {
-    pitanje: "U kojim je hrvatskim regijama bećarac posebno ukorijenjen?",
-    odgovori: [
-      "Istra i Dalmacija",
-      "Slavonija, Baranja i Srijem",
-      "Lika i Gorski kotar",
-      "Međimurje i Zagorje",
-    ],
-    tocno: 1,
-    objasnjenje:
-      "Bećarac je tradicijski glazbeni oblik istočne Hrvatske, posebno Slavonije, Baranje i Srijema.",
-  },
-  {
-    pitanje: "Po čemu je bećarac posebno prepoznatljiv?",
-    odgovori: [
-      "Po dugim instrumentalnim uvodima",
-      "Po natpjevavanju i duhovitim deseteračkim stihovima",
-      "Po pjevanju bez instrumenata",
-      "Po isključivo ljubavnim baladama",
-    ],
-    tocno: 1,
-    objasnjenje:
-      "Bećarac je poznat po duhovitim, dosjetljivim deseteračkim stihovima i nadmetanju pjevača.",
+      "Ansambl LADO osnovan je 1949. godine. Njegova je zadaća očuvanje i predstavljanje hrvatske tradicijske glazbe, plesova, pjesama i narodnih nošnji.",
   },
   {
     pitanje:
-      "Koje je godine bećarac upisan na UNESCO-ov popis nematerijalne kulturne baštine čovječanstva?",
-    odgovori: ["2001.", "2005.", "2011.", "2018."],
-    tocno: 2,
+      "Koji je tradicionalni ples posebno poznat u sjeverozapadnoj i središnjoj Hrvatskoj?",
+    odgovori: ["Moreška", "Drmeš", "Linđo", "Poskočica"],
+    tocno: 1,
     objasnjenje:
-      "Bećarac je na UNESCO-ov popis upisan 2011. godine.",
+      "Drmeš je jedan od najpoznatijih tradicijskih plesova sjeverozapadne i središnje Hrvatske, prepoznatljiv po živahnom ritmu i karakterističnom podrhtavanju tijela.",
   },
   {
-    pitanje: "Tko je 1847. u Osijeku osnovao Prvi tamburaški zbor građana?",
+    pitanje:
+      "Koji je hrvatski pjevač dobio nadimak „Slavonski trubadur”?",
     odgovori: [
+      "Miroslav Škoro",
+      "Kićo Slabinac",
+      "Zlatko Pejaković",
+      "Mate Bulić",
+    ],
+    tocno: 1,
+    objasnjenje:
+      "Krunoslav Kićo Slabinac bio je poznat kao Slavonski trubadur. Ostavio je velik trag u hrvatskoj zabavnoj i tamburaškoj glazbi.",
+  },
+  {
+    pitanje:
+      "Kako se naziva tradicionalna narodna pjesma karakteristična za Slavoniju, često šaljivog i dosjetljivog sadržaja?",
+    odgovori: ["Bećarac", "Popevka", "Balada", "Koračnica"],
+    tocno: 0,
+    objasnjenje:
+      "Bećarac je tradicionalni oblik narodnog pjevanja iz Slavonije, Baranje i Srijema. Često se temelji na duhovitim, šaljivim i dosjetljivim stihovima.",
+  },
+  {
+    pitanje:
+      "Koji je poznati hrvatski skladatelj i tamburaš bio jedan od začetnika organiziranog tamburaškog muziciranja u Osijeku?",
+    odgovori: [
+      "Siniša Leopold",
       "Pajo Kolarić",
-      "Ivan pl. Zajc",
-      "Vatroslav Lisinski",
-      "Josip Runjanin",
+      "Julije Njikoš",
+      "Šima Jovanovac",
+    ],
+    tocno: 1,
+    objasnjenje:
+      "Pajo Kolarić bio je hrvatski skladatelj, tamburaš i glazbeni pedagog. Smatra se jednim od najvažnijih začetnika organiziranog tamburaškog muziciranja u Osijeku.",
+  },
+  {
+    pitanje:
+      "Koji je hrvatski festival posebno poznat po tamburaškoj glazbi i pjesmama iz Slavonije?",
+    odgovori: [
+      "Zlatne žice Slavonije",
+      "Krapinski festival",
+      "Vinkovačke jeseni",
+      "Đakovački vezovi",
     ],
     tocno: 0,
     objasnjenje:
-      "Pajo Kolarić bio je važna osoba u razvoju organiziranog tamburaškog muziciranja u Hrvatskoj.",
-  },
-  {
-    pitanje: "Čime tamburaš najčešće trza žice tambure?",
-    odgovori: ["Gudalom", "Trzalicom", "Prstima lijeve ruke", "Palicom"],
-    tocno: 1,
-    objasnjenje:
-      "Tambura je žičani trzalački instrument, a žice se najčešće trzaju trzalicom.",
+      "Zlatne žice Slavonije glazbena su manifestacija u Požegi posvećena tamburaškoj glazbi i pjesmama koje njeguju slavonsku glazbenu tradiciju.",
   },
   {
     pitanje:
-      "Kako se zove tradicionalni ples u kojem plesači često oblikuju zatvoreni krug?",
-    odgovori: ["Valcer", "Tango", "Kolo", "Polka"],
+      "Koji se instrument nalazi u središtu tradicionalnog tamburaškog sastava?",
+    odgovori: ["Violina", "Tambura", "Klarinet", "Mandolina"],
+    tocno: 1,
+    objasnjenje:
+      "Tambura je žičani trzalački instrument i temelj tamburaškog sastava. Postoji više vrsta tambura različitih veličina i tonskih registara.",
+  },
+  {
+    pitanje:
+      "Koja je hrvatska tradicijska glazbena baština upisana na UNESCO-ov popis nematerijalne kulturne baštine?",
+    odgovori: [
+      "Međimurska popevka",
+      "Slavonska polka",
+      "Zagorski drmeš",
+      "Baranjska koračnica",
+    ],
+    tocno: 0,
+    objasnjenje:
+      "Međimurska popevka tradicionalni je oblik narodnog pjevanja iz Međimurja. Upisana je 2018. godine na UNESCO-ov Reprezentativni popis nematerijalne kulturne baštine čovječanstva.",
+  },
+  {
+    pitanje:
+      "Kako se naziva tradicionalni plesni oblik koji se izvodi u kolu, uz pratnju narodne glazbe?",
+    odgovori: ["Valcer", "Tango", "Narodno kolo", "Poloneza"],
     tocno: 2,
     objasnjenje:
-      "Kolo je tradicionalni skupni ples raširen u mnogim krajevima Hrvatske, uz različite lokalne inačice.",
+      "Narodno kolo jedan je od najraširenijih oblika tradicijskog plesa. Plesači se najčešće povezuju u krug ili polukrug, a ples prati narodna glazba.",
+  },
+  {
+    pitanje: "U kojem se gradu održava poznata manifestacija Šokačko sijelo?",
+    odgovori: ["Osijek", "Županja", "Vinkovci", "Đakovo"],
+    tocno: 1,
+    objasnjenje:
+      "Šokačko sijelo održava se u Županji. Manifestacija njeguje šokačku i slavonsku tradiciju kroz pjesmu, ples, narodne nošnje i običaje.",
+  },
+  {
+    pitanje:
+      "Koji instrument proizvodi zvuk pomoću mijeha, a često se koristi u narodnoj glazbi?",
+    odgovori: ["Harmonika", "Bisernica", "Berda", "Cimbal"],
+    tocno: 0,
+    objasnjenje:
+      "Harmonika proizvodi zvuk strujanjem zraka kroz jezičce, a zrak se pokreće širenjem i skupljanjem mijeha. Često se koristi u narodnoj i zabavnoj glazbi.",
+  },
+  {
+    pitanje: "Koji je tamburaški instrument poznat i pod nazivom prim?",
+    odgovori: ["Brač", "Bisernica", "Bugarija", "Berda"],
+    tocno: 1,
+    objasnjenje:
+      "Bisernica, poznata i kao prim, najmanja je tambura u uobičajenom tamburaškom sastavu i najčešće izvodi vodeću melodiju.",
+  },
+  {
+    pitanje:
+      "Gdje je tamburaški sastav Slavonske lole 1981. godine počeo nastupati pod današnjim imenom?",
+    odgovori: ["Vinkovci", "Osijek", "Velika Kopanica", "Đakovo"],
+    tocno: 2,
+    objasnjenje:
+      "Slavonske lole povezane su s Velikom Kopanicom, gdje su 1981. godine počele nastupati pod današnjim imenom.",
+  },
+  {
+    pitanje:
+      "Koji je tamburaški sastav među prvima uspješno uveo bubnjeve u tamburašku glazbu?",
+    odgovori: [
+      "Gazde",
+      "Slavonske lole",
+      "Zlatni dukati",
+      "Najbolji hrvatski tamburaši",
+    ],
+    tocno: 0,
+    objasnjenje:
+      "Gazde su poznate po modernijem pristupu tamburaškoj glazbi i spajanju tradicionalnog tamburaškog zvuka s elementima drugih glazbenih stilova.",
+  },
+  {
+    pitanje:
+      "Tko je jedan od autora prvog udžbenika za tambure, objavljenog 1992. godine, i autor knjige „Tambura u Hrvata”?",
+    odgovori: [
+      "Siniša Leopold",
+      "Pajo Kolarić",
+      "Julije Njikoš",
+      "Šima Jovanovac",
+    ],
+    tocno: 0,
+    objasnjenje:
+      "Siniša Leopold dirigent je, skladatelj, aranžer i glazbeni pedagog. Dugogodišnjim radom s Tamburaškim orkestrom HRT-a te svojim stručnim i pedagoškim djelovanjem dao je velik doprinos hrvatskom tamburaštvu.",
   },
 ];
 
@@ -135,15 +195,22 @@ function Kviz() {
   const postotak = Math.round((bodovi / pitanja.length) * 100);
 
   const porukaRezultata = () => {
-    if (bodovi === 10) {
-      return "Savršeno! Pravi si poznavatelj tamburaške i narodne glazbe.";
+    if (bodovi === pitanja.length) {
+      return "Savršeno! Pravi si poznavatelj narodne i tradicionalne glazbe.";
     }
-    if (bodovi >= 7) {
-      return "Odlično! Dobro poznaješ tamburašku tradiciju.";
+
+    if (bodovi >= 12) {
+      return "Izvanredno! Odlično poznaješ hrvatsku glazbenu tradiciju.";
     }
-    if (bodovi >= 4) {
-      return "Dobar rezultat! Imaš lijepo glazbeno znanje.";
+
+    if (bodovi >= 9) {
+      return "Odlično! Dobro poznaješ domaću glazbenu baštinu.";
     }
+
+    if (bodovi >= 6) {
+      return "Dobar rezultat! Imaš lijepo znanje o našoj tradicijskoj glazbi.";
+    }
+
     return "Vrijeme je za još malo glazbenog istraživanja. Pokušaj ponovno!";
   };
 
@@ -157,6 +224,7 @@ function Kviz() {
                 <span>
                   PITANJE {trenutnoPitanje + 1} / {pitanja.length}
                 </span>
+
                 <span className="kviz-bodovi">Bodovi: {bodovi}</span>
               </div>
 
@@ -193,6 +261,7 @@ function Kviz() {
                       <span className="kviz-slovo">
                         {String.fromCharCode(65 + index)}
                       </span>
+
                       {opcija}
                     </button>
                   );
