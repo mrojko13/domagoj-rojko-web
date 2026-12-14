@@ -391,12 +391,6 @@ function Home() {
 
       {/* KONTAKT */}
 
-   {/* KONTAKT */}
-
-{/* KONTAKT */}
-
-{/* KONTAKT */}
-
 <section className="kontakt-poziv">
   <div className="container">
     <p className="nadnaslov">
@@ -413,7 +407,7 @@ function Home() {
       pitanje ili prijedlog za suradnju.
     </p>
 
-    <Link to="/kontakt" className="kontakt-gumb">
+    <Link to="/kontakt#kontakt-obrazac">
       POŠALJITE UPIT
     </Link>
   </div>

@@ -1,6 +1,6 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -20,16 +20,27 @@ import BlogSingle from "./pages/BlogSingle";
 import Dogadjanja from "./pages/Dogadjanja";
 import Kviz from "./pages/Kviz";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
 
-  useEffect(() => {
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    window.history.scrollRestoration = "manual";
+
+    // Ako je otvorena kontakt stranica s oznakom obrasca,
+    // pozicioniranje prepuštamo samoj kontakt stranici.
+    if (pathname === "/kontakt" && hash === "#kontakt-obrazac") {
+      return;
+    }
+
+    // Sve ostale stranice otvaraju se na vrhu.
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: "instant",
     });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }

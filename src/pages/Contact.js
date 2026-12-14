@@ -1,4 +1,6 @@
 
+import { useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "../styles/contact.css";
 
 const valovi = [
@@ -8,6 +10,25 @@ const valovi = [
 ];
 
 function Contact() {
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    if (location.hash !== "#kontakt-obrazac") return;
+
+    const obrazac = document.getElementById("kontakt-obrazac");
+
+    if (!obrazac) return;
+
+    const pozicija =
+      obrazac.getBoundingClientRect().top + window.scrollY - 110;
+
+    window.scrollTo({
+      top: pozicija,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [location.hash]);
+
   const handleSubmit = (event) => {
     event.preventDefault();
     // Slanje obrasca povezujemo naknadno.
@@ -143,11 +164,10 @@ function Contact() {
                 />
               </div>
 
-                <button type="submit" className="kontakt-gumb">
-                  POŠALJITE UPIT
-                  <span>→</span>
-                </button>
-
+              <button type="submit" className="kontakt-gumb">
+                POŠALJITE UPIT
+                <span>→</span>
+              </button>
 
             </form>
           </div>
@@ -156,7 +176,7 @@ function Contact() {
           <div className="kontakt-sms">
 
             <div className="kontakt-sms-ikona" aria-hidden="true">
-               <span>✉</span>
+              <span>✉</span>
             </div>
 
             <div className="kontakt-sms-tekst">
