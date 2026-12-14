@@ -1,39 +1,178 @@
 
 /* =========================================
-   UVOD
+   OSNOVNI UVOD
 ========================================= */
 
 .kontakt-uvod {
-    padding: 75px 15px 65px;
+    padding: 90px 15px 80px;
     background-color: #29313D;
-    text-align: center;
     color: #F4F0E8;
+    overflow: hidden;
 }
 
 .kontakt-uvod .container {
-    max-width: 850px;
+    max-width: 1080px;
 }
 
 .kontakt-nadnaslov {
     color: #36B8DC;
     font-size: 13px;
     font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin: 0 0 55px;
 }
 
-.kontakt-uvod h1 {
-    font-size: clamp(36px, 5vw, 52px);
+
+/* =========================================
+   UVODNI RASPORED
+========================================= */
+
+.kontakt-hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 30px;
+    min-height: 300px;
+}
+
+.kontakt-hero-tekst {
+    position: relative;
+    z-index: 1;
+}
+
+.kontakt-hero-tekst h1 {
+    max-width: 670px;
+    color: #F4F0E8;
+    font-size: clamp(46px, 5.3vw, 68px);
+    line-height: 1.12;
     font-weight: 800;
-    margin-bottom: 18px;
+    letter-spacing: -2px;
+    margin: 0 0 30px;
 }
 
-.kontakt-uvod p:last-child {
+.kontakt-hero-tekst h1 span {
+    display: block;
+    color: #36B8DC;
+    margin-top: 7px;
+}
+
+.kontakt-uvod-opis {
+    color: #E0E9F1;
+    font-size: 17px;
+    line-height: 1.85;
+    font-weight: 400;
+    max-width: 550px;
+    margin: 0;
+}
+
+
+/* =========================================
+   ZVUČNI VAL
+========================================= */
+
+.kontakt-val-pozadina {
+    position: relative;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.kontakt-val-pozadina::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 320px;
+    height: 210px;
+    background: radial-gradient(
+        ellipse,
+        rgba(54, 184, 220, 0.23) 0%,
+        rgba(54, 184, 220, 0.09) 45%,
+        transparent 75%
+    );
+    filter: blur(18px);
+}
+
+.kontakt-val {
+    width: 100%;
+    height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.kontakt-val span {
+    display: block;
+    flex: 0 1 5px;
+    height: var(--visina);
+    max-height: 100%;
+    background: linear-gradient(
+        180deg,
+        #70E4FA 0%,
+        #36B8DC 48%,
+        #267FC5 100%
+    );
+    opacity: 0.9;
+    animation: zvucniVal 1.8s ease-in-out infinite alternate;
+    animation-delay: var(--kasnjenje);
+    transform-origin: center;
+    box-shadow: 0 0 14px rgba(54, 184, 220, 0.25);
+}
+
+.kontakt-val-tekst {
+    color: #36B8DC;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-top: 22px;
+    text-align: center;
+}
+
+@keyframes zvucniVal {
+    from {
+        transform: scaleY(0.45);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   DODATNI TEKST
+========================================= */
+
+.kontakt-dodatni-tekst {
+    max-width: 850px;
+    margin: 65px auto 0;
+    padding-top: 38px;
+    border-top: 1px solid rgba(220, 232, 242, 0.2);
+    text-align: center;
+}
+
+.kontakt-dodatni-tekst p {
     color: #DCE8F2;
     font-size: 17px;
-    line-height: 1.7;
-    margin: 0 auto;
-    max-width: 760px;
+    line-height: 1.95;
+    font-weight: 400;
+    margin: 0 0 27px;
+}
+
+.kontakt-dodatni-tekst p:last-child {
+    margin-bottom: 0;
+}
+
+.kontakt-dodatni-tekst strong {
+    color: #36B8DC;
+    font-weight: 800;
 }
 
 
@@ -43,7 +182,7 @@
 
 .kontakt-sekcija {
     background-color: #20232B;
-    padding: 70px 15px 85px;
+    padding: 90px 15px 95px;
 }
 
 
@@ -54,32 +193,62 @@
 .kontakt-forma-kartica {
     max-width: 700px;
     margin: 0 auto;
+    padding: 48px 50px 50px;
     background-color: #29313D;
     border: 1px solid #46515F;
-    padding: 40px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    border-top: 2px solid #36B8DC;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.kontakt-forma-nadnaslov {
+    color: #36B8DC;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-align: center;
+    margin: 0 0 12px;
 }
 
 .kontakt-forma-kartica h2 {
+    position: relative;
     color: #F4F0E8;
-    font-size: 28px;
+    font-size: 34px;
     font-weight: 800;
-    margin-bottom: 8px;
+    text-align: center;
+    margin: 0 0 15px;
+    padding-bottom: 20px;
+}
+
+.kontakt-forma-kartica h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background-color: #36B8DC;
+    margin: 18px auto 0;
 }
 
 .kontakt-forma-opis {
-    color: #B9C8D6;
+    color: #D0DCE6;
     font-size: 15px;
-    margin-bottom: 28px;
+    line-height: 1.85;
+    text-align: center;
+    max-width: 490px;
+    margin: 0 auto 38px;
+}
+
+.kontakt-forma-opis span {
+    color: #36B8DC;
+    font-weight: 700;
 }
 
 
 /* =========================================
-   POLJA
+   POLJA OBRASCA
 ========================================= */
 
 .kontakt-polje {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .kontakt-polje label {
@@ -87,42 +256,46 @@
     color: #F4F0E8;
     font-size: 14px;
     font-weight: 700;
-    margin-bottom: 9px;
+    letter-spacing: 0.2px;
+    margin-bottom: 10px;
 }
 
 .kontakt-polje input,
 .kontakt-polje textarea {
     display: block;
     width: 100%;
+    box-sizing: border-box;
     background-color: #20232B;
-    border: 1px solid #46515F;
+    border: 1px solid #526071;
     border-radius: 0;
-    padding: 13px 15px;
+    padding: 16px 17px;
     color: #F4F0E8;
     font-family: inherit;
     font-size: 15px;
-    transition: border-color 0.2s ease;
+    line-height: 1.6;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .kontakt-polje input {
-    min-height: 49px;
+    min-height: 55px;
 }
 
 .kontakt-polje textarea {
-    min-height: 135px;
+    min-height: 155px;
     resize: vertical;
 }
 
 .kontakt-polje input::placeholder,
 .kontakt-polje textarea::placeholder {
-    color: #8F9EAD;
+    color: #A7B4C1;
+    opacity: 1;
 }
 
 .kontakt-polje input:focus,
 .kontakt-polje textarea:focus {
     outline: none;
     border-color: #36B8DC;
-    box-shadow: 0 0 0 2px rgba(54, 184, 220, 0.12);
+    box-shadow: 0 0 0 3px rgba(54, 184, 220, 0.14);
 }
 
 
@@ -135,23 +308,25 @@
     align-items: center;
     justify-content: center;
     gap: 18px;
-    min-height: 50px;
-    padding: 0 25px;
-    margin-top: 5px;
+    min-height: 56px;
+    padding: 0 32px;
+    margin-top: 7px;
     background-color: #36B8DC;
     border: 1px solid #36B8DC;
     border-radius: 0;
     color: #20232B;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
-    letter-spacing: 0.7px;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: all 0.25s ease;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .kontakt-gumb span {
-    font-size: 19px;
+    font-size: 21px;
     line-height: 1;
+    transition: transform 0.25s ease;
 }
 
 .kontakt-gumb:hover {
@@ -160,18 +335,19 @@
     color: #FFFFFF;
 }
 
+.kontakt-gumb:hover span {
+    transform: translateX(4px);
+}
+
 
 /* =========================================
-   LOGO - ZAVRŠNI VIZUAL
+   LOGO
 ========================================= */
 
 .kontakt-logo-okvir {
-    max-width: 620px;
+    max-width: 500px;
     width: 100%;
-    margin: 55px auto 0;
-    overflow: hidden;
-    background-color: #0B1420;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    margin: 50px auto 0;
 }
 
 .kontakt-logo {
@@ -183,31 +359,173 @@
 
 
 /* =========================================
+   TABLETI
+========================================= */
+
+@media (max-width: 900px) {
+
+    .kontakt-hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 15px;
+    }
+
+    .kontakt-hero-tekst h1 {
+        font-size: clamp(40px, 5vw, 52px);
+    }
+
+    .kontakt-val {
+        gap: 4px;
+    }
+}
+
+
+/* =========================================
    MOBITELI
 ========================================= */
 
 @media (max-width: 700px) {
+
     .kontakt-uvod {
-        padding: 55px 15px 45px;
+        padding: 58px 18px 52px;
+    }
+
+    .kontakt-nadnaslov {
+        font-size: 12px;
+        margin-bottom: 35px;
+    }
+
+    .kontakt-hero {
+        grid-template-columns: 1fr;
+        gap: 0;
+        min-height: auto;
+    }
+
+    .kontakt-hero-tekst {
+        text-align: center;
+    }
+
+    .kontakt-hero-tekst h1 {
+        font-size: clamp(36px, 8vw, 45px);
+        line-height: 1.16;
+        letter-spacing: -1px;
+        margin-bottom: 22px;
+    }
+
+    .kontakt-uvod-opis {
+        font-size: 15px;
+        line-height: 1.85;
+        margin: 0 auto;
+    }
+
+    .kontakt-val-pozadina {
+        min-height: 175px;
+    }
+
+    .kontakt-val {
+        height: 100px;
+        gap: 4px;
+    }
+
+    .kontakt-val span {
+        flex-basis: 4px;
+    }
+
+    .kontakt-val-tekst {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-top: 15px;
+    }
+
+    .kontakt-dodatni-tekst {
+        margin-top: 35px;
+        padding-top: 27px;
+    }
+
+    .kontakt-dodatni-tekst p {
+        font-size: 15px;
+        line-height: 1.85;
+        margin-bottom: 22px;
     }
 
     .kontakt-sekcija {
-        padding: 50px 15px 65px;
+        padding: 55px 15px 65px;
     }
 
     .kontakt-forma-kartica {
-        padding: 25px 20px;
+        padding: 34px 23px 36px;
     }
 
     .kontakt-forma-kartica h2 {
-        font-size: 24px;
+        font-size: 28px;
+    }
+
+    .kontakt-forma-opis {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .kontakt-polje {
+        margin-bottom: 20px;
+    }
+
+    .kontakt-polje label {
+        font-size: 13px;
+    }
+
+    .kontakt-polje input,
+    .kontakt-polje textarea {
+        font-size: 14px;
+        padding: 14px 15px;
     }
 
     .kontakt-gumb {
         width: 100%;
+        box-sizing: border-box;
     }
 
     .kontakt-logo-okvir {
-        margin-top: 35px;
+        max-width: 380px;
+        margin-top: 38px;
+    }
+}
+
+
+/* =========================================
+   MANJI MOBITELI
+========================================= */
+
+@media (max-width: 380px) {
+
+    .kontakt-forma-kartica {
+        padding: 27px 17px;
+    }
+
+    .kontakt-hero-tekst h1 {
+        font-size: 35px;
+    }
+
+    .kontakt-val {
+        gap: 3px;
+    }
+
+    .kontakt-val span {
+        flex-basis: 3px;
+    }
+}
+
+
+/* =========================================
+   PRISTUPAČNOST ANIMACIJE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kontakt-val span {
+        animation: none;
+    }
+
+    .kontakt-gumb,
+    .kontakt-gumb span {
+        transition: none;
     }
 }
