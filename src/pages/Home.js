@@ -23,9 +23,7 @@ function Home() {
   const [uvodVidljiv, setUvodVidljiv] = useState(false);
   const [emisijeVidljive, setEmisijeVidljive] = useState(false);
 
-  /* =========================================
-     DOHVAĆANJE PODATAKA IZ WORDPRESSA
-  ========================================= */
+  // DOHVAĆANJE PODATAKA IZ WORDPRESSA
 
   useEffect(() => {
     fetch(`${API_URL}/emisija?_embed&per_page=100`)
@@ -33,7 +31,6 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju emisija.");
         }
-
         return response.json();
       })
       .then((data) => {
@@ -47,7 +44,6 @@ function Home() {
           .sort((a, b) => {
             const redoslijedA =
               Number(a.acf?.redoslijed_prikaza) || 999;
-
             const redoslijedB =
               Number(b.acf?.redoslijed_prikaza) || 999;
 
@@ -68,7 +64,6 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju kategorije.");
         }
-
         return response.json();
       })
       .then((kategorije) => {
@@ -88,7 +83,6 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju članaka.");
         }
-
         return response.json();
       })
       .then((data) => {
@@ -102,9 +96,7 @@ function Home() {
       });
   }, []);
 
-  /* =========================================
-     ANIMACIJA UVODNE SEKCIJE
-  ========================================= */
+  // ANIMACIJA UVODNE SEKCIJE
 
   useEffect(() => {
     const sekcija = document.querySelector(".pocetna-uvod");
@@ -126,9 +118,7 @@ function Home() {
     return () => observer.disconnect();
   }, []);
 
-  /* =========================================
-     ANIMACIJA SEKCIJE EMISIJA
-  ========================================= */
+  // ANIMACIJA SEKCIJE EMISIJA
 
   useEffect(() => {
     const sekcija = document.querySelector(".emisije-sekcija");
@@ -200,7 +190,6 @@ function Home() {
             zanimljivih tema i susreta s gostima, svaka emisija
             donosi drukčiji sadržaj i novu perspektivu.
           </p>
-
         </div>
       </section>
 
@@ -402,22 +391,33 @@ function Home() {
 
       {/* KONTAKT */}
 
-      <section className="kontakt-poziv">
-        <div className="container">
-          <p className="nadnaslov">
-            IMATE PITANJE, PRIJEDLOG ILI GLAZBENU ŽELJU?
-          </p>
+   {/* KONTAKT */}
 
-          <h2>
-            Povežimo se kroz
-            <span> glazbu i priče.</span>
-          </h2>
+{/* KONTAKT */}
 
-          <Link to="/kontakt" className="kontakt-gumb">
-            Kontaktirajte me
-          </Link>
-        </div>
-      </section>
+{/* KONTAKT */}
+
+<section className="kontakt-poziv">
+  <div className="container">
+    <p className="nadnaslov">
+      GLAZBENA ŽELJA ILI SURADNJA
+    </p>
+
+    <h2>
+      Koju pjesmu <span> želite čuti?</span>
+    </h2>
+
+    <p className="kontakt-poziv-opis">
+      Pošaljite glazbenu želju,
+      <br />
+      pitanje ili prijedlog za suradnju.
+    </p>
+
+    <Link to="/kontakt" className="kontakt-gumb">
+      POŠALJITE UPIT
+    </Link>
+  </div>
+</section>
     </main>
   );
 }
