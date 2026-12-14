@@ -19,22 +19,29 @@ function Galerija() {
         setUcitavanje(true);
         setGreska("");
 
-        const [fotografijeOdgovor, kategorijeOdgovor] =
-          await Promise.all([
-            fetch(
-              `${API_URL}/media?per_page=100&media_type=image&_fields=id,source_url,alt_text,title,kategorija_fotografije`
-            ),
-            fetch(
-              `${API_URL}/kategorija_fotografije`
-            ),
-          ]);
+        const fotografijeOdgovor = await fetch(
+          `${API_URL}/media?per_page=100&media_type=image&_fields=id,source_url,alt_text,title,kategorija_fotografije`
+        );
 
-        if (!fotografijeOdgovor.ok || !kategorijeOdgovor.ok) {
-          throw new Error("Podatke nije moguće učitati.");
+        if (!fotografijeOdgovor.ok) {
+          throw new Error("Fotografije nije moguće učitati.");
         }
 
         const fotografijePodaci = await fotografijeOdgovor.json();
-        const kategorijePodaci = await kategorijeOdgovor.json();
+
+        let kategorijePodaci = [];
+
+        try {
+          const kategorijeOdgovor = await fetch(
+            `${API_URL}/kategorija_fotografije`
+          );
+
+          if (kategorijeOdgovor.ok) {
+            kategorijePodaci = await kategorijeOdgovor.json();
+          }
+        } catch (error) {
+          console.error("Kategorije nisu učitane:", error);
+        }
 
         setFotografije(fotografijePodaci);
         setKategorije(kategorijePodaci);
@@ -51,11 +58,14 @@ function Galerija() {
   }, []);
 
   const filtriraneFotografije = fotografije.filter((fotografija) => {
+    const kategorijeFotografije =
+      fotografija.kategorija_fotografije || [];
+
     if (odabranaKategorija === "sve") {
-      return (fotografija.kategorija_fotografije || []).length > 0;
+      return kategorijeFotografije.length > 0;
     }
 
-    return (fotografija.kategorija_fotografije || []).includes(
+    return kategorijeFotografije.includes(
       Number(odabranaKategorija)
     );
   });
@@ -82,8 +92,8 @@ function Galerija() {
     setLightboxOtvoren(false);
   }
 
-  function promijeniKategoriju(id) {
-    setOdabranaKategorija(id);
+  function promijeniKategoriju(event) {
+    setOdabranaKategorija(event.target.value);
     setAktivnaFotografija(0);
   }
 
@@ -95,11 +105,17 @@ function Galerija() {
         zatvoriLightbox();
       }
 
-      if (event.key === "ArrowLeft") {
+      if (
+        event.key === "ArrowLeft" &&
+        filtriraneFotografije.length > 1
+      ) {
         prikaziPrethodnu();
       }
 
-      if (event.key === "ArrowRight") {
+      if (
+        event.key === "ArrowRight" &&
+        filtriraneFotografije.length > 1
+      ) {
         prikaziSljedecu();
       }
     }
@@ -110,6 +126,14 @@ function Galerija() {
       window.removeEventListener("keydown", obradiTipku);
     };
   }, [lightboxOtvoren, filtriraneFotografije.length]);
+
+  useEffect(() => {
+    document.body.style.overflow = lightboxOtvoren ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [lightboxOtvoren]);
 
   const aktivnaSlika = filtriraneFotografije[aktivnaFotografija];
 
@@ -122,9 +146,9 @@ function Galerija() {
           <h1>Galerija</h1>
 
           <p>
-            Glazba i predivni zvuci obilježili su
-            brojne naše emisije. Zavirite u trenutke iz studija i upoznajte
-            izvođače koji su svojim nastupima obogatili naš program i emisije.
+            Glazba i predivni zvuci obilježili su brojne naše emisije.
+            Zavirite u trenutke iz studija i upoznajte izvođače koji
+            su svojim nastupima obogatili naš program i emisije.
           </p>
         </div>
       </header>
@@ -134,7 +158,9 @@ function Galerija() {
 
           <div className="galerija-naslov">
             <span>IZ MOJE ARHIVE</span>
+
             <h2>Glazbena gostovanja</h2>
+
             <p>
               Fotografije s glazbenih gostovanja i susreta
               s izvođačima uživo.
@@ -142,32 +168,29 @@ function Galerija() {
           </div>
 
           <div className="galerija-filteri">
-            <button
-              type="button"
-              className={
-                odabranaKategorija === "sve" ? "aktivan" : ""
-              }
-              onClick={() => promijeniKategoriju("sve")}
-            >
-              Sve fotografije
-            </button>
+            <label htmlFor="galerija-kategorija">
+              Kategorija fotografija
+            </label>
 
-            {kategorije.map((kategorija) => (
-              <button
-                key={kategorija.id}
-                type="button"
-                className={
-                  Number(odabranaKategorija) === kategorija.id
-                    ? "aktivan"
-                    : ""
-                }
-                onClick={() =>
-                  promijeniKategoriju(String(kategorija.id))
-                }
+            <div className="galerija-select-wrapper">
+              <select
+                id="galerija-kategorija"
+                value={odabranaKategorija}
+                onChange={promijeniKategoriju}
+                aria-label="Odaberi kategoriju fotografija"
               >
-                {kategorija.name}
-              </button>
-            ))}
+                <option value="sve">Sve fotografije</option>
+
+                {kategorije.map((kategorija) => (
+                  <option
+                    key={kategorija.id}
+                    value={String(kategorija.id)}
+                  >
+                    {kategorija.name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {ucitavanje && (
@@ -217,7 +240,7 @@ function Galerija() {
                 </div>
               ) : (
                 <p className="galerija-status">
-                  Trenutačno nema fotografija u ovoj kategoriji.
+                  Trenutačno nema fotografija u odabranoj kategoriji.
                 </p>
               )}
             </>
@@ -260,12 +283,14 @@ function Galerija() {
           >
             <img
               src={aktivnaSlika.source_url}
-              alt={aktivnaSlika.alt_text || aktivnaSlika.title?.rendered}
+              alt={
+                aktivnaSlika.alt_text ||
+                aktivnaSlika.title?.rendered ||
+                "Fotografija"
+              }
             />
 
-            <p>
-              {aktivnaSlika.title?.rendered}
-            </p>
+            <p>{aktivnaSlika.title?.rendered}</p>
 
             <span>
               {aktivnaFotografija + 1} / {filtriraneFotografije.length}

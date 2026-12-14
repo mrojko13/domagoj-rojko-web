@@ -80,35 +80,74 @@
 
 
 /* =========================================
-   FILTERI
+   PADAJUĆI IZBORNIK KATEGORIJA
 ========================================= */
 
 .galerija-filteri {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 35px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto 38px;
 }
 
-.galerija-filteri button {
-    padding: 11px 21px;
+.galerija-filteri label {
+    color: #36B8DC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.galerija-select-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+}
+
+.galerija-select-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 19px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #36B8DC;
+    border-bottom: 2px solid #36B8DC;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.galerija-select-wrapper select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 45px 12px 17px;
+    appearance: none;
+    -webkit-appearance: none;
     border: 1px solid #46515F;
     border-radius: 0;
+    outline: none;
     background-color: #29313D;
     color: #DCE8F2;
     font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: border-color 0.25s ease,
+                background-color 0.25s ease;
 }
 
-.galerija-filteri button:hover,
-.galerija-filteri button.aktivan {
+.galerija-select-wrapper select:hover,
+.galerija-select-wrapper select:focus {
     border-color: #36B8DC;
-    background-color: #36B8DC;
-    color: #20232B;
+    background-color: #303B49;
+}
+
+.galerija-select-wrapper select option {
+    background-color: #29313D;
+    color: #DCE8F2;
 }
 
 
@@ -320,14 +359,21 @@
         padding: 50px 0 70px;
     }
 
-    .galerija-filteri {
-        gap: 8px;
-        margin-bottom: 25px;
+    .galerija-naslov {
+        margin-bottom: 30px;
     }
 
-    .galerija-filteri button {
-        padding: 9px 14px;
-        font-size: 11px;
+    .galerija-filteri {
+        margin-bottom: 28px;
+    }
+
+    .galerija-select-wrapper {
+        max-width: 100%;
+    }
+
+    .galerija-select-wrapper select {
+        min-height: 46px;
+        font-size: 12px;
     }
 
     .galerija-mreza {
@@ -350,5 +396,18 @@
 
     .lightbox-sadrzaj img {
         max-height: 70vh;
+    }
+
+    .lightbox-zatvori {
+        top: 12px;
+        right: 12px;
+    }
+
+    .lightbox-lijevo {
+        left: 8px;
+    }
+
+    .lightbox-desno {
+        right: 8px;
     }
 }
