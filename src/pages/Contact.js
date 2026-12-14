@@ -14,31 +14,28 @@ function Contact() {
   };
 
   return (
-    <>
-      <header className="kontakt-uvod">
-        <div className="container">
+    <main className="kontakt-stranica">
 
-          <p className="kontakt-nadnaslov">KONTAKT</p>
+      {/* UVOD */}
+      <section className="kontakt-glavna">
+        <div className="container">
 
           <div className="kontakt-hero">
 
             <div className="kontakt-hero-tekst">
               <h1>
-                Svaka dobra glazbena priča
-                <span>počinje razgovorom.</span>
+                Dobra priča
+                <span>počinje razgovorom</span>
               </h1>
 
               <p className="kontakt-uvod-opis">
                 Imate pjesmu koju biste voljeli čuti u nekoj od mojih
-                emisija? Želite predložiti izvođača ili podijeliti
-                svoje mišljenje? Slobodno mi pišite!
+                emisija? Želite predložiti izvođača, podijeliti svoje
+                mišljenje ili jednostavno razgovarati o glazbi?
               </p>
             </div>
 
-            <div
-              className="kontakt-val-pozadina"
-              aria-hidden="true"
-            >
+            <div className="kontakt-val-pozadina" aria-hidden="true">
               <div className="kontakt-val">
                 {valovi.map((visina, index) => (
                   <span
@@ -52,53 +49,52 @@ function Contact() {
               </div>
 
               <div className="kontakt-val-tekst">
-                GLAZBA NAS POVEZUJE
+                <span>GLAZBA</span>
+                <span>NAS POVEZUJE</span>
               </div>
+
+              <div className="kontakt-val-detalj">♪</div>
             </div>
 
           </div>
 
-          <div className="kontakt-dodatni-tekst">
+          {/* POZIV NA SURADNJU */}
+          <div className="kontakt-poziv">
+            <div className="kontakt-poziv-sadrzaj">
 
-            <p>
-              Posebno me vesele{" "}
-              <strong>nova glazbena poznanstva.</strong>{" "}
-              Ako ste član benda ili se bavite glazbom, volio bih
-              čuti vašu priču, upoznati vaš rad i možda vas
-              <strong> ugostiti u nekoj od svojih emisija.</strong>{" "}
-              Uvijek je lijepo otkriti nove ljude i glazbene priče.
-            </p>
+              <h2>Slobodno mi pišite!</h2>
 
-            <p>
-              Otvoren sam i za{" "}
-              <strong>nove poslovne suradnje, partnerstva i sponzorstva.</strong>{" "}
-              Imate zanimljivu ideju ili prijedlog?
-              Rado ćemo razgovarati i vidjeti što možemo
-              <strong> zajedno ostvariti.</strong>
-            </p>
+              <p>
+                Ako ste član benda, glazbenik ili izvođač, volio bih
+                upoznati vaš rad i čuti vašu priču. Možda upravo vaša
+                priča pronađe svoje mjesto u nekoj od mojih emisija.
+                Otvoren sam i za nove poslovne suradnje,
+                partnerstva i sponzorstva.
+              </p>
 
+            </div>
           </div>
 
         </div>
-      </header>
+      </section>
 
+      {/* KONTAKT OBRAZAC */}
       <section className="kontakt-sekcija">
         <div className="container">
 
-          <div className="kontakt-forma-kartica">
+          <div className="kontakt-forma-uvod">
+            <span>VAŠA PORUKA</span>
 
-            <p className="kontakt-forma-nadnaslov">
-              VAŠA PORUKA
+            <h2>
+              O glazbi, ljudima<span> i dobrim pričama</span>
+            </h2>
+
+            <p>
+              Ispunite obrazac i javite mi se.
             </p>
+          </div>
 
-            <h2>Pošaljite upit</h2>
-
-            <p className="kontakt-forma-opis">
-              Imate pitanje, glazbenu želju ili ideju za suradnju?
-              Ispunite obrazac i pošaljite mi svoju poruku.
-              <span> Rado ću vam odgovoriti!</span>
-            </p>
-
+          <div className="kontakt-forma-kartica" id="kontakt-obrazac">
             <form onSubmit={handleSubmit}>
 
               <div className="kontakt-polje">
@@ -147,13 +143,40 @@ function Contact() {
                 />
               </div>
 
-              <button type="submit" className="kontakt-gumb">
-                POŠALJITE UPIT <span>→</span>
-              </button>
+                <button type="submit" className="kontakt-gumb">
+                  POŠALJITE UPIT
+                  <span>→</span>
+                </button>
+
 
             </form>
           </div>
 
+          {/* SMS KONTAKT */}
+          <div className="kontakt-sms">
+
+            <div className="kontakt-sms-ikona" aria-hidden="true">
+               <span>✉</span>
+            </div>
+
+            <div className="kontakt-sms-tekst">
+              <h3>Radije šaljete SMS?</h3>
+
+              <p>
+                Pošaljite mi kratku poruku.
+              </p>
+
+              <a
+                href="sms:+385995001593"
+                className="kontakt-sms-broj"
+              >
+                +385 99 500 1593
+              </a>
+            </div>
+
+          </div>
+
+          {/* SAMOSTALNI LOGOTIP */}
           <div className="kontakt-logo-okvir">
             <img
               src="https://front6.edukacija.online/backend/wp-content/uploads/2026/12/logo.png"
@@ -164,7 +187,8 @@ function Contact() {
 
         </div>
       </section>
-    </>
+
+    </main>
   );
 }
 
