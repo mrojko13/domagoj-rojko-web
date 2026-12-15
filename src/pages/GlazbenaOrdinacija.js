@@ -1,23 +1,57 @@
 
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import "../styles/glazbena-ordinacija.css";
 
 function GlazbenaOrdinacija() {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const elementi = document.querySelectorAll(".ordinacija-animacija");
+
+    if (!elementi.length) return;
+
+    elementi.forEach((element) => {
+      element.classList.add("animacija-priprema");
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animacija-vidljiva");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px",
+      }
+    );
+
+    elementi.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-    <Helmet>
+      <Helmet>
         <title>Domagoj Rojko | Glazbena ordinacija</title>
         <meta
           name="description"
           content="Glazbena ordinacija s Domagojem Rojkom donosi glazbu, razgovore, zanimljive goste i teme iz svijeta domaće glazbene scene."
         />
       </Helmet>
+
+      {/* UVOD EMISIJE */}
       <header className="glazbena-ordinacija-uvod">
-        <div className="container">
+        <div className="container ordinacija-animacija">
           <p className="nadnaslov">Z1 TELEVIZIJA</p>
 
-          <h1>Glazbena ordinacija</h1>
+          <h1>Glazbena Ordinacija</h1>
 
           <p className="glazbena-ordinacija-opis">
             Glazbeno-zabavna emisija koja svake subote
@@ -33,12 +67,12 @@ function GlazbenaOrdinacija() {
         </div>
       </header>
 
+      {/* GLEDANJE UŽIVO */}
       <section className="ordinacija-livestream">
         <div className="container">
-          <div className="ordinacija-kartica">
+          <div className="ordinacija-kartica ordinacija-animacija">
             <div className="ordinacija-kartica-sadrzaj">
               <p className="ordinacija-kartica-nadnaslov">
-                <span></span>
                 Z1 TELEVIZIJA · UŽIVO
               </p>
 
@@ -56,15 +90,16 @@ function GlazbenaOrdinacija() {
                 className="ordinacija-gumb"
               >
                 <i className="bi bi-play-circle"></i>
-                Gledaj uživo
+                POGLEDAJTE UŽIVO
+                <i className="bi bi-arrow-up-right"></i>
               </a>
             </div>
           </div>
 
-          <div className="ordinacija-povratak">
+          <div className="ordinacija-povratak ordinacija-animacija">
             <Link to="/emisije">
               <i className="bi bi-arrow-left"></i>
-              {" "}Sve emisije
+              SVE EMISIJE
             </Link>
           </div>
         </div>
