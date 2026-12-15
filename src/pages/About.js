@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import Timeline from "../components/Timeline";
-
+import { Helmet } from "react-helmet";
 import "../styles/about.css";
 
 const ABOUT_SLIKA =
@@ -60,6 +60,22 @@ function About() {
 
   return (
     <>
+
+    <Helmet>
+        <title>O meni | Domagoj Rojko</title>
+        <meta
+          name="description"
+          content="Upoznajte Domagoja Rojka, televizijskog i radijskog voditelja. Pročitajte njegovu priču o tamburi, narodnoj glazbi, tradiciji i radu iza mikrofona."
+        />
+        <meta
+          property="og:title"
+          content="Domagoj Rojko | O meni"
+        />
+        <meta
+          property="og:description"
+          content="Upoznajte životni i profesionalni put Domagoja Rojka te ljubav prema tamburi, narodnoj glazbi i hrvatskoj tradiciji."
+        />
+      </Helmet>
       {/* UVOD */}
 
       <header className="o-meni-naslov o-meni-animacija">
