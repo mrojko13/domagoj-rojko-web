@@ -23,6 +23,35 @@
     padding: 40px;
     background: #29313D;
     border: 1px solid rgba(220, 232, 242, 0.12);
+    animation: kvizUlaz 0.8s ease both;
+}
+
+@keyframes kvizUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ANIMACIJA PITANJA */
+
+.kviz-pitanje-sadrzaj {
+    animation: pitanjeUlaz 0.5s ease both;
+}
+
+@keyframes pitanjeUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* INFORMACIJE I NAPREDAK */
@@ -46,12 +75,13 @@
     height: 5px;
     margin: 18px 0 35px;
     background: #171A21;
+    overflow: hidden;
 }
 
 .kviz-napredak-popuna {
     height: 100%;
     background: #36B8DC;
-    transition: width 0.3s ease;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* PITANJE */
@@ -79,19 +109,54 @@
     border: 1px solid rgba(220, 232, 242, 0.2);
     background: #20232B;
     color: #DCE8F2;
+    font-family: "Montserrat", sans-serif;
     font-size: 16px;
     text-align: left;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+    animation: odgovorUlaz 0.45s ease both;
+}
+
+.kviz-odgovor:nth-child(1) {
+    animation-delay: 0.06s;
+}
+
+.kviz-odgovor:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.kviz-odgovor:nth-child(3) {
+    animation-delay: 0.18s;
+}
+
+.kviz-odgovor:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+@keyframes odgovorUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .kviz-odgovor:not(:disabled):hover {
     border-color: #36B8DC;
     background: #303B48;
+    transform: translateX(5px);
 }
 
-.kviz-odgovor:disabled {
-    cursor: default;
+.kviz-odgovor:focus-visible,
+.kviz-gumb:focus-visible {
+    outline: 2px solid #36B8DC;
+    outline-offset: 3px;
 }
 
 .kviz-slovo {
@@ -104,6 +169,7 @@
     background: #354454;
     color: #36B8DC;
     font-weight: 700;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 .kviz-odgovor.tocan {
@@ -127,6 +193,18 @@
     margin-top: 28px;
     padding-top: 22px;
     border-top: 1px solid rgba(220, 232, 242, 0.15);
+    animation: povratnaUlaz 0.45s ease both;
+}
+
+@keyframes povratnaUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .kviz-povratna strong {
@@ -155,12 +233,21 @@
     letter-spacing: 1.5px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .kviz-gumb:hover:not(:disabled) {
     background: #36B8DC;
     color: #20232B;
+    transform: translateY(-2px);
+}
+
+.kviz-gumb:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .kviz-gumb:disabled {
@@ -188,6 +275,18 @@
 .kviz-rezultat {
     padding: 25px 0;
     text-align: center;
+    animation: rezultatUlaz 0.75s ease both;
+}
+
+@keyframes rezultatUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .kviz-rezultat .nadnaslov {
@@ -203,6 +302,19 @@
     color: #36B8DC;
     font-size: 76px;
     font-weight: 700;
+    animation: brojRezultata 0.8s ease both;
+    animation-delay: 0.2s;
+}
+
+@keyframes brojRezultata {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .kviz-rezultat-broj span {
@@ -249,5 +361,24 @@
 
     .kviz-navigacija .kviz-gumb {
         width: 100%;
+    }
+}
+
+/* PRISTUPAČNOST – SMANJENE ANIMACIJE */
+
+@media (prefers-reduced-motion: reduce) {
+    .kviz-kartica,
+    .kviz-pitanje-sadrzaj,
+    .kviz-odgovor,
+    .kviz-povratna,
+    .kviz-rezultat,
+    .kviz-rezultat-broj {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .kviz-odgovor:hover,
+    .kviz-gumb:hover {
+        transform: none;
     }
 }

@@ -156,6 +156,7 @@ function Kviz() {
   const [trenutnoPitanje, setTrenutnoPitanje] = useState(0);
   const [odgovoriKorisnika, setOdgovoriKorisnika] = useState([]);
   const [zavrseno, setZavrseno] = useState(false);
+  const [animacijaPitanja, setAnimacijaPitanja] = useState(0);
 
   const pitanje = pitanja[trenutnoPitanje];
   const odgovor = odgovoriKorisnika[trenutnoPitanje] ?? null;
@@ -177,12 +178,14 @@ function Kviz() {
       setZavrseno(true);
     } else {
       setTrenutnoPitanje((prethodni) => prethodni + 1);
+      setAnimacijaPitanja((prethodni) => prethodni + 1);
     }
   };
 
   const prethodnoPitanje = () => {
     if (trenutnoPitanje > 0) {
       setTrenutnoPitanje((prethodni) => prethodni - 1);
+      setAnimacijaPitanja((prethodni) => prethodni + 1);
     }
   };
 
@@ -190,6 +193,7 @@ function Kviz() {
     setTrenutnoPitanje(0);
     setOdgovoriKorisnika([]);
     setZavrseno(false);
+    setAnimacijaPitanja((prethodni) => prethodni + 1);
   };
 
   const postotak = Math.round((bodovi / pitanja.length) * 100);
@@ -219,12 +223,14 @@ function Kviz() {
       <section className="kviz-sadrzaj">
         <div className="kviz-kartica">
           {!zavrseno ? (
-            <>
+            <div
+              className="kviz-pitanje-sadrzaj"
+              key={animacijaPitanja}
+            >
               <div className="kviz-info">
                 <span>
                   PITANJE {trenutnoPitanje + 1} / {pitanja.length}
                 </span>
-
                 <span className="kviz-bodovi">Bodovi: {bodovi}</span>
               </div>
 
@@ -261,7 +267,6 @@ function Kviz() {
                       <span className="kviz-slovo">
                         {String.fromCharCode(65 + index)}
                       </span>
-
                       {opcija}
                     </button>
                   );
@@ -275,7 +280,6 @@ function Kviz() {
                       ? "Točan odgovor!"
                       : "Ovaj put nije točno."}
                   </strong>
-
                   <p>{pitanje.objasnjenje}</p>
                 </div>
               )}
@@ -301,9 +305,9 @@ function Kviz() {
                     : "Sljedeće →"}
                 </button>
               </div>
-            </>
+            </div>
           ) : (
-            <div className="kviz-rezultat">
+            <div className="kviz-rezultat" key="rezultat">
               <p className="nadnaslov">TVOJ REZULTAT</p>
 
               <div className="kviz-rezultat-broj">
