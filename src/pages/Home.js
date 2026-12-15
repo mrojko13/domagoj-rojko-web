@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
@@ -24,7 +23,10 @@ function Home() {
   const [blogVidljiv, setBlogVidljiv] = useState(false);
   const [kontaktVidljiv, setKontaktVidljiv] = useState(false);
 
+  // DOHVAĆANJE EMISIJA I GLAZBENE EDUKACIJE
   useEffect(() => {
+    let aktivno = true;
+
     fetch(`${API_URL}/emisija?_embed&per_page=100`)
       .then((response) => {
         if (!response.ok) {
@@ -34,6 +36,8 @@ function Home() {
         return response.json();
       })
       .then((data) => {
+        if (!aktivno) return;
+
         const aktivneEmisije = data
           .filter(
             (emisija) =>
@@ -55,6 +59,8 @@ function Home() {
         setUcitavanjeEmisija(false);
       })
       .catch((error) => {
+        if (!aktivno) return;
+
         console.error(error);
         setGreskaEmisije(true);
         setUcitavanjeEmisija(false);
@@ -89,42 +95,61 @@ function Home() {
         return response.json();
       })
       .then((data) => {
+        if (!aktivno) return;
+
         setClanci(data);
         setUcitavanjeClanka(false);
       })
       .catch((error) => {
+        if (!aktivno) return;
+
         console.error(error);
         setGreskaClanci(true);
         setUcitavanjeClanka(false);
       });
+
+    return () => {
+      aktivno = false;
+    };
   }, []);
 
+  // ANIMACIJE SEKCIJA PRI POMAKU STRANICE
   useEffect(() => {
     const promatraci = [];
 
-    const pratiSekciju = (selektor, postaviVidljivost, prag) => {
-      const sekcija = document.querySelector(selektor);
+    const pratiSekciju = (selektor, postaviVidljivost, prag = 0.12) => {
+      const sekcija = document.querySelector(
+        `.home ${selektor}`
+      );
 
       if (!sekcija) return;
+
+      if (!("IntersectionObserver" in window)) {
+        postaviVidljivost(true);
+        return;
+      }
 
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
             postaviVidljivost(true);
-            observer.disconnect();
+            observer.unobserve(sekcija);
           }
         },
-        { threshold: prag }
+        {
+          threshold: prag,
+          rootMargin: "0px",
+        }
       );
 
       observer.observe(sekcija);
       promatraci.push(observer);
     };
 
-    pratiSekciju(".pocetna-uvod", setUvodVidljiv, 0.25);
-    pratiSekciju(".emisije-sekcija", setEmisijeVidljive, 0.15);
-    pratiSekciju(".blog-sekcija", setBlogVidljiv, 0.15);
-    pratiSekciju(".kontakt-poziv", setKontaktVidljiv, 0.2);
+    pratiSekciju(".pocetna-uvod", setUvodVidljiv, 0.12);
+    pratiSekciju(".emisije-sekcija", setEmisijeVidljive, 0.10);
+    pratiSekciju(".blog-sekcija", setBlogVidljiv, 0.10);
+    pratiSekciju(".kontakt-poziv", setKontaktVidljiv, 0.12);
 
     return () => {
       promatraci.forEach((observer) => observer.disconnect());
@@ -190,7 +215,9 @@ function Home() {
               aria-hidden="true"
             ></span>
 
-        
+            <p className="pocetna-uvod-poruka">
+              Televizija. Radio. Glazba.
+            </p>
 
             <p className="pocetna-uvod-opis">
               Od glazbenih nastupa i razgovora s izvođačima do zanimljivih
@@ -199,7 +226,7 @@ function Home() {
             </p>
 
             <Link to="/o-meni" className="pocetna-uvod-cta">
-              Saznajte više <span aria-hidden="true"></span>
+              Saznajte više <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -216,10 +243,9 @@ function Home() {
             <Link
               to="/emisije"
               className="emisije-nadnaslov"
-              aria-label="Pogledajte sve emisije"
+              aria-label="Pogledaj sve emisije"
             >
               <span className="emisije-naslov">Emisije</span>
-
               <span className="emisije-crta"></span>
 
               <span className="emisije-poruka">
@@ -332,7 +358,9 @@ function Home() {
           </div>
 
           {ucitavanjeClanka && (
-            <p className="blog-status">Učitavanje članaka...</p>
+            <p className="blog-status">
+              Učitavanje članaka...
+            </p>
           )}
 
           {greskaClanci && (

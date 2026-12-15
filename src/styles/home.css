@@ -1,6 +1,11 @@
+/* =========================================
+   DOMAGOJ ROJKO – NASLOVNICA
+   ANIMACIJE USKLAĐENE SA STRANICOM O MENI
+========================================= */
+
 
 /* =========================================
-   OSNOVNE POSTAVKE
+   1. OSNOVNE POSTAVKE
 ========================================= */
 
 body {
@@ -19,12 +24,19 @@ code {
     --tekst: #DCE8F2;
     --plava: #36B8DC;
     --prigusena: #AAB6C4;
+    --rub: #46515E;
 
     width: 100%;
     overflow: hidden;
     background: var(--tamna);
     color: var(--bijela);
     font-family: "Montserrat", sans-serif;
+}
+
+.home *,
+.home *::before,
+.home *::after {
+    box-sizing: border-box;
 }
 
 .home h1,
@@ -48,24 +60,33 @@ code {
     text-decoration: none;
 }
 
+.home .container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+}
+
 .home .nadnaslov {
     margin-bottom: 16px;
     color: var(--plava);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
+    line-height: 1.6;
     text-transform: uppercase;
 }
 
 
 /* =========================================
-   ANIMACIJE
+   2. ANIMACIJE
 ========================================= */
+
+/* Isti ulaz kao na stranici O meni */
 
 @keyframes pojavljivanje {
     from {
         opacity: 0;
-        transform: translateY(16px);
+        transform: translateY(24px);
     }
 
     to {
@@ -77,19 +98,34 @@ code {
 @keyframes naslovniUlaz {
     from {
         opacity: 0;
-        transform: translateY(20px);
-        filter: blur(3px);
+        transform: translateY(24px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
-        filter: blur(0);
     }
 }
 
+/* Blagi ulaz fotografije */
+
+@keyframes heroFotografija {
+    from {
+        opacity: 0;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Glazbene note */
+
 @keyframes notaLebdenje {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0) rotate(-5deg);
         opacity: 0.75;
     }
@@ -100,20 +136,26 @@ code {
     }
 }
 
+/* Dekorativne crte */
+
 @keyframes ritamCrtice {
-    0%, 100% {
-        transform: scaleX(0.65);
-        opacity: 0.55;
+    0%,
+    100% {
+        transform: scaleX(0.75);
+        opacity: 0.7;
     }
 
     50% {
-        transform: scaleX(1.15);
+        transform: scaleX(1);
         opacity: 1;
     }
 }
 
+/* Suptilan sjaj naslova */
+
 @keyframes naslovniSjaj {
-    0%, 100% {
+    0%,
+    100% {
         text-shadow: 0 0 0 rgba(54, 184, 220, 0);
     }
 
@@ -124,20 +166,28 @@ code {
 
 
 /* =========================================
-   GUMBI
+   3. ZAJEDNIČKI GUMBI
 ========================================= */
 
 .home .kontakt-poziv a,
 .home .blog-sve a,
 .home .blog-cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 1px solid var(--plava);
+    font-family: inherit;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.5px;
+    line-height: 1.4;
     text-align: center;
     text-transform: uppercase;
-    transition: all 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
 }
 
 .home .kontakt-poziv a {
@@ -152,12 +202,19 @@ code {
     color: var(--tamna);
 }
 
+.home .kontakt-poziv a:focus-visible,
+.home .blog-sve a:focus-visible,
+.home .blog-cta:focus-visible {
+    outline: 2px solid var(--bijela);
+    outline-offset: 4px;
+}
+
 
 /* =========================================
-   HERO SEKCIJA
+   4. HERO SEKCIJA
 ========================================= */
 
-.hero-naslovna {
+.home .hero-naslovna {
     position: relative;
     display: flex;
     align-items: center;
@@ -165,19 +222,21 @@ code {
     min-height: 720px;
     padding: 80px 8%;
     overflow: hidden;
+    isolation: isolate;
     background: var(--tamna);
 }
 
-.hero-slika {
+.home .hero-slika {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
+    overflow: hidden;
     pointer-events: none;
 }
 
-.hero-slika img {
+.home .hero-slika img {
     position: absolute;
     inset: 0;
     display: block;
@@ -185,12 +244,13 @@ code {
     height: 100%;
     object-fit: cover;
     object-position: center 35%;
+    transform-origin: center;
+    animation: heroFotografija 1.5s ease both;
 }
 
-.hero-slika::after {
+.home .hero-slika::after {
     position: absolute;
     inset: 0;
-    z-index: 1;
     content: "";
     background: linear-gradient(
         90deg,
@@ -201,9 +261,9 @@ code {
     );
 }
 
-.hero-sadrzaj {
+.home .hero-sadrzaj {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -213,7 +273,7 @@ code {
     text-align: center;
 }
 
-.hero-nadnaslov {
+.home .hero-nadnaslov {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -227,7 +287,7 @@ code {
     text-transform: uppercase;
 }
 
-.hero-nota {
+.home .hero-nota {
     display: inline-block;
     flex-shrink: 0;
     color: var(--plava);
@@ -238,34 +298,33 @@ code {
     animation: notaLebdenje 3s ease-in-out infinite;
 }
 
-.hero-nota-druga {
+.home .hero-nota-druga {
     font-size: 20px;
     animation-delay: 0.7s;
 }
 
-.hero-sadrzaj h1 {
+.home .hero-sadrzaj h1 {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 8px 12px;
     margin: 0 0 26px;
-    white-space: nowrap;
     font-size: clamp(36px, 4.5vw, 72px);
     font-weight: 800;
     line-height: 1.1;
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
-.ime-domagoj {
+.home .ime-domagoj {
     color: var(--bijela);
 }
 
-.ime-rojko {
+.home .ime-rojko {
     color: var(--plava);
 }
 
-.hero-sadrzaj .hero-opis {
+.home .hero-sadrzaj .hero-opis {
     max-width: 510px;
     margin: 0 auto;
     color: var(--bijela);
@@ -275,63 +334,57 @@ code {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
-.hero-sadrzaj .hero-nadnaslov,
-.hero-sadrzaj h1,
-.hero-sadrzaj .hero-opis {
-    opacity: 0;
-    animation: pojavljivanje 1.5s ease forwards;
+/* Hero animacije – isti ritam kao O meni */
+
+.home .hero-sadrzaj .hero-nadnaslov {
+    animation: naslovniUlaz 0.9s ease 0.25s both;
 }
 
-.hero-sadrzaj .hero-nadnaslov {
-    animation-delay: 0.2s;
-}
-
-.hero-sadrzaj h1 {
+.home .hero-sadrzaj h1 {
     animation:
-        pojavljivanje 1.5s ease 0.6s forwards,
-        naslovniSjaj 3s ease 2.5s 1;
+        naslovniUlaz 0.9s ease 0.5s both,
+        naslovniSjaj 3s ease 1.6s 1;
 }
 
-.hero-sadrzaj .hero-opis {
-    animation-delay: 1s;
+.home .hero-sadrzaj .hero-opis {
+    animation: naslovniUlaz 1s ease 0.75s both;
 }
 
 
 /* =========================================
-   UVOD U MOJ RAD
+   5. UVOD U MOJ RAD
 ========================================= */
 
-.pocetna-uvod {
-    padding: 55px 8% 50px;
+.home .pocetna-uvod {
+    padding: 58px 8% 55px;
     background: var(--tamna-svjetlija);
     text-align: center;
 }
 
-.pocetna-uvod .container {
+.home .pocetna-uvod .container {
     max-width: 900px;
-    margin: 0 auto;
 }
 
-.pocetna-uvod-sadrzaj {
+.home .pocetna-uvod-sadrzaj {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.pocetna-uvod h2 {
+.home .pocetna-uvod h2 {
     margin: 0;
     color: var(--bijela);
-    font-size: clamp(42px, 5vw, 54px);
+    font-size: clamp(38px, 5vw, 54px);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.5px;
 }
 
-.pocetna-uvod h2 span {
+.home .pocetna-uvod h2 span {
     color: var(--plava);
 }
 
-.pocetna-uvod-crta {
+.home .pocetna-uvod-crta {
     display: block;
     width: 68px;
     height: 3px;
@@ -341,7 +394,7 @@ code {
     animation: ritamCrtice 3s ease-in-out infinite;
 }
 
-.pocetna-uvod-poruka {
+.home .pocetna-uvod-poruka {
     margin: 0 0 13px;
     color: var(--plava) !important;
     font-size: clamp(19px, 2vw, 22px);
@@ -350,16 +403,16 @@ code {
     letter-spacing: 0.1px;
 }
 
-.pocetna-uvod .pocetna-uvod-opis {
+.home .pocetna-uvod .pocetna-uvod-opis {
     max-width: 780px;
     margin: 0 auto;
     color: var(--tekst);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 1.85;
 }
 
-.pocetna-uvod-cta {
+.home .pocetna-uvod-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -373,83 +426,70 @@ code {
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
 }
 
-.pocetna-uvod-cta:hover {
+.home .pocetna-uvod-cta:hover {
     background: var(--plava);
     color: var(--tamna);
 }
 
-.pocetna-uvod-cta span {
+.home .pocetna-uvod-cta span {
     font-size: 18px;
     transition: transform 0.3s ease;
 }
 
-.pocetna-uvod-cta:hover span {
+.home .pocetna-uvod-cta:hover span {
     transform: translateX(4px);
 }
 
-.pocetna-uvod-cta:focus-visible {
+.home .pocetna-uvod-cta:focus-visible {
     outline: 2px solid var(--bijela);
     outline-offset: 4px;
 }
 
-.pocetna-uvod h2,
-.pocetna-uvod-crta,
-.pocetna-uvod-poruka,
-.pocetna-uvod-opis,
-.pocetna-uvod-cta {
-    opacity: 0;
+/* Uvod – naslov, poruka, opis i poveznica */
+
+.home .pocetna-uvod.uvod-animacija h2 {
+    animation: naslovniUlaz 0.9s ease both;
 }
 
-.pocetna-uvod.uvod-animacija h2 {
-    animation:
-        naslovniUlaz 1.2s ease 0.2s forwards,
-        naslovniSjaj 3s ease 1.6s 1;
+.home .pocetna-uvod.uvod-animacija .pocetna-uvod-poruka {
+    animation: pojavljivanje 0.9s ease 0.2s both;
 }
 
-.pocetna-uvod.uvod-animacija .pocetna-uvod-crta {
-    animation:
-        pojavljivanje 0.8s ease 0.35s forwards,
-        ritamCrtice 3s ease 1.2s infinite;
+.home .pocetna-uvod.uvod-animacija .pocetna-uvod-opis {
+    animation: pojavljivanje 1s ease 0.4s both;
 }
 
-.pocetna-uvod.uvod-animacija .pocetna-uvod-poruka {
-    animation: pojavljivanje 1s ease 0.45s forwards;
-}
-
-.pocetna-uvod.uvod-animacija .pocetna-uvod-opis {
-    animation: pojavljivanje 1.1s ease 0.6s forwards;
-}
-
-.pocetna-uvod.uvod-animacija .pocetna-uvod-cta {
-    animation: pojavljivanje 1s ease 0.8s forwards;
+.home .pocetna-uvod.uvod-animacija .pocetna-uvod-cta {
+    animation: pojavljivanje 0.9s ease 0.6s both;
 }
 
 
 /* =========================================
-   EMISIJE
+   6. EMISIJE
 ========================================= */
 
-.emisije-sekcija {
-    padding: 55px 6% 65px;
+.home .emisije-sekcija {
+    padding: 65px 6% 70px;
     background: var(--tamna);
 }
 
-.emisije-sekcija .container {
+.home .emisije-sekcija .container {
     max-width: 1400px;
-    margin: 0 auto;
 }
 
-.emisije-uvod {
+.home .emisije-uvod {
     max-width: 900px;
     margin: 0 auto 48px;
     text-align: center;
 }
 
-.emisije-nadnaslov {
+.home .emisije-nadnaslov {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -459,16 +499,16 @@ code {
     text-decoration: none;
 }
 
-.emisije-naslov {
+.home .emisije-naslov {
     color: var(--bijela);
-    font-size: clamp(42px, 5vw, 54px);
+    font-size: clamp(38px, 5vw, 54px);
     font-weight: 800;
     letter-spacing: -1.5px;
     line-height: 1.15;
     transition: color 0.3s ease;
 }
 
-.emisije-crta {
+.home .emisije-crta {
     display: block;
     width: 68px;
     height: 3px;
@@ -478,8 +518,8 @@ code {
     animation: ritamCrtice 3s ease-in-out infinite;
 }
 
-.emisije-poruka {
-    margin-bottom: 13px;
+.home .emisije-poruka {
+    margin: 0 0 13px;
     color: var(--plava);
     font-size: clamp(19px, 2vw, 22px);
     font-weight: 700;
@@ -487,35 +527,32 @@ code {
     letter-spacing: 0.1px;
 }
 
-.emisije-opis {
+.home .emisije-opis {
     display: block;
     max-width: 780px;
     margin: 0 auto;
     color: var(--tekst);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 1.85;
 }
 
-.emisije-nadnaslov:hover .emisije-naslov {
+.home .emisije-nadnaslov:hover .emisije-naslov {
     color: var(--plava);
 }
 
-.emisije-nadnaslov:focus-visible {
+.home .emisije-nadnaslov:focus-visible {
     outline: 2px solid var(--plava);
     outline-offset: 7px;
 }
 
-
-/* KARTICE EMISIJA */
-
-.emisije-grid {
+.home .emisije-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 38px 34px;
 }
 
-.emisija-kartica {
+.home .emisija-kartica {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -527,13 +564,13 @@ code {
         box-shadow 0.35s ease;
 }
 
-.emisija-kartica:hover {
+.home .emisija-kartica:hover {
     border-color: rgba(54, 184, 220, 0.65);
     transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
 }
 
-.emisija-slika-link {
+.home .emisija-slika-link {
     position: relative;
     display: block;
     width: 100%;
@@ -543,7 +580,7 @@ code {
     color: var(--bijela);
 }
 
-.emisija-slika-link::after {
+.home .emisija-slika-link::after {
     position: absolute;
     inset: 0;
     content: "";
@@ -553,9 +590,10 @@ code {
         rgba(32, 35, 43, 0.25) 55%,
         rgba(32, 35, 43, 0.94) 100%
     );
+    pointer-events: none;
 }
 
-.emisija-slika-link img {
+.home .emisija-slika-link img {
     display: block;
     width: 100%;
     height: 100%;
@@ -564,11 +602,11 @@ code {
     transition: transform 0.7s ease;
 }
 
-.emisija-kartica:hover .emisija-slika-link img {
+.home .emisija-kartica:hover .emisija-slika-link img {
     transform: scale(1.045);
 }
 
-.emisija-slika-sadrzaj {
+.home .emisija-slika-sadrzaj {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -577,7 +615,7 @@ code {
     padding: 30px;
 }
 
-.emisija-medij {
+.home .emisija-medij {
     display: inline-block;
     margin-bottom: 12px;
     padding-bottom: 7px;
@@ -589,13 +627,13 @@ code {
     text-transform: uppercase;
 }
 
-.emisija-slika-sadrzaj h3 {
+.home .emisija-slika-sadrzaj h3 {
     display: -webkit-box;
     min-height: 2.4em;
     margin: 0 0 12px;
     overflow: hidden;
     color: var(--bijela);
-    font-size: clamp(23px, 2.4vw, 30px);
+    font-size: clamp(22px, 2.4vw, 30px);
     font-weight: 800;
     line-height: 1.2;
     -webkit-line-clamp: 2;
@@ -604,11 +642,11 @@ code {
     transition: color 0.3s ease;
 }
 
-.emisija-kartica:hover .emisija-slika-sadrzaj h3 {
+.home .emisija-kartica:hover .emisija-slika-sadrzaj h3 {
     color: #FFFFFF;
 }
 
-.emisija-pogledaj {
+.home .emisija-pogledaj {
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -620,21 +658,21 @@ code {
     transition: color 0.3s ease;
 }
 
-.emisija-pogledaj span {
+.home .emisija-pogledaj span {
     color: var(--plava);
     font-size: 19px;
     transition: transform 0.3s ease;
 }
 
-.emisija-kartica:hover .emisija-pogledaj {
+.home .emisija-kartica:hover .emisija-pogledaj {
     color: var(--plava);
 }
 
-.emisija-kartica:hover .emisija-pogledaj span {
+.home .emisija-kartica:hover .emisija-pogledaj span {
     transform: translateX(5px);
 }
 
-.emisija-bez-slike {
+.home .emisija-bez-slike {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -646,76 +684,92 @@ code {
     font-size: 14px;
 }
 
-.emisije-status,
-.blog-status {
+.home .emisije-status,
+.home .blog-status {
+    padding: 20px 0;
     color: var(--tekst);
     text-align: center;
+    line-height: 1.7;
 }
 
+/* Animacija uvoda i kartica emisija */
 
-/* ANIMACIJE EMISIJA */
-
-.emisije-animacija .emisije-uvod {
+.home .emisije-animacija .emisije-uvod {
     animation: pojavljivanje 0.9s ease both;
 }
 
-.emisije-animacija .emisija-kartica {
+.home .emisije-animacija .emisija-kartica {
     animation: pojavljivanje 0.9s ease both;
 }
 
-.emisije-animacija .emisija-kartica:nth-child(1) {
+.home .emisije-animacija .emisija-kartica:nth-of-type(1) {
     animation-delay: 0.15s;
 }
 
-.emisije-animacija .emisija-kartica:nth-child(2) {
+.home .emisije-animacija .emisija-kartica:nth-of-type(2) {
     animation-delay: 0.3s;
 }
 
-.emisije-animacija .emisija-kartica:nth-child(3) {
+.home .emisije-animacija .emisija-kartica:nth-of-type(3) {
     animation-delay: 0.45s;
 }
 
-.emisije-animacija .emisija-kartica:nth-child(4) {
+.home .emisije-animacija .emisija-kartica:nth-of-type(4) {
     animation-delay: 0.6s;
 }
 
-.emisije-animacija .emisija-kartica:nth-child(5) {
+.home .emisije-animacija .emisija-kartica:nth-of-type(5) {
     animation-delay: 0.75s;
 }
 
-.emisije-animacija .emisija-kartica:nth-child(6) {
+.home .emisije-animacija .emisija-kartica:nth-of-type(6) {
     animation-delay: 0.9s;
 }
 
 
 /* =========================================
-   GLAZBENA EDUKACIJA
+   7. GLAZBENA EDUKACIJA
 ========================================= */
 
-.blog-sekcija {
+/* Sekcija je uvijek u dokumentu i nikad se ne skriva.
+   Animiraju se samo njezini unutarnji elementi. */
+
+.home .blog-sekcija {
+    display: block;
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
     padding: 85px 8%;
     background: var(--tamna-svjetlija);
+    opacity: 1;
+    visibility: visible;
 }
 
-.blog-sekcija .container {
+.home .blog-sekcija .container {
+    display: block;
+    width: 100%;
     max-width: 1400px;
-    margin: 0 auto;
+    margin-right: auto;
+    margin-left: auto;
 }
 
-.blog-uvod {
+.home .blog-uvod {
+    display: block;
     max-width: 750px;
     margin: 0 auto 50px;
     text-align: center;
 }
 
-.blog-uvod .nadnaslov,
-.blog-uvod h2,
-.blog-uvod p:not(.nadnaslov) {
-    opacity: 0;
+.home .blog-uvod .nadnaslov {
+    margin-bottom: 16px;
 }
 
-.blog-uvod h2 {
-    margin-bottom: 22px;
+.home .blog-uvod h2 {
+    margin: 0 0 22px;
     color: var(--bijela);
     font-size: clamp(30px, 4vw, 46px);
     font-weight: 800;
@@ -723,7 +777,7 @@ code {
     letter-spacing: -1px;
 }
 
-.blog-uvod h2::after {
+.home .blog-uvod h2::after {
     display: block;
     width: 48px;
     height: 2px;
@@ -739,33 +793,21 @@ code {
     animation: ritamCrtice 3s ease-in-out infinite;
 }
 
-.blog-uvod p:not(.nadnaslov) {
+.home .blog-uvod p:not(.nadnaslov) {
+    margin: 0;
     color: var(--tekst);
     font-size: 16px;
     line-height: 1.8;
 }
 
-.blog-animacija .blog-uvod .nadnaslov {
-    animation: naslovniUlaz 0.9s ease 0.1s both;
-}
-
-.blog-animacija .blog-uvod h2 {
-    animation:
-        naslovniUlaz 1s ease 0.25s both,
-        naslovniSjaj 3s ease 1.4s 1;
-}
-
-.blog-animacija .blog-uvod p:not(.nadnaslov) {
-    animation: pojavljivanje 1s ease 0.45s both;
-}
-
-.blog-grid {
+.home .blog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 28px;
 }
 
-.blog-kartica {
+.home .blog-kartica {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -777,36 +819,21 @@ code {
         box-shadow 0.35s ease;
 }
 
-.blog-animacija .blog-kartica {
-    animation: pojavljivanje 0.9s ease both;
-}
-
-.blog-animacija .blog-kartica:nth-child(1) {
-    animation-delay: 0.2s;
-}
-
-.blog-animacija .blog-kartica:nth-child(2) {
-    animation-delay: 0.35s;
-}
-
-.blog-animacija .blog-kartica:nth-child(3) {
-    animation-delay: 0.5s;
-}
-
-.blog-kartica:hover {
+.home .blog-kartica:hover {
     transform: translateY(-5px);
     border-color: var(--plava);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
 }
 
-.blog-slika-link {
+.home .blog-slika-link {
     display: block;
+    width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--tamna);
 }
 
-.blog-slika-link img {
+.home .blog-slika-link img {
     display: block;
     width: 100%;
     height: 100%;
@@ -815,11 +842,11 @@ code {
     transition: transform 0.5s ease;
 }
 
-.blog-kartica:hover .blog-slika-link img {
+.home .blog-kartica:hover .blog-slika-link img {
     transform: scale(1.04);
 }
 
-.blog-bez-slike {
+.home .blog-bez-slike {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -830,7 +857,7 @@ code {
     font-size: 14px;
 }
 
-.blog-info {
+.home .blog-info {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -838,27 +865,26 @@ code {
     border-top: 2px solid var(--plava);
 }
 
-.blog-tekst-link {
+.home .blog-tekst-link {
     color: inherit;
 }
 
-.blog-info h3 {
-    margin-bottom: 15px;
+.home .blog-info h3 {
+    margin: 0 0 15px;
     color: var(--bijela);
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.4;
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition: color 0.3s ease;
 }
 
-.blog-tekst-link:hover h3 {
+.home .blog-tekst-link:hover h3 {
     color: var(--plava);
-    transform: translateX(3px);
 }
 
-.blog-info p {
+.home .blog-info p {
     display: -webkit-box;
-    margin-bottom: 25px;
+    margin: 0 0 25px;
     overflow: hidden;
     color: var(--tekst);
     font-size: 14px;
@@ -868,7 +894,7 @@ code {
     -webkit-box-orient: vertical;
 }
 
-.blog-cta {
+.home .blog-cta {
     width: 100%;
     max-width: 190px;
     align-self: center;
@@ -878,74 +904,75 @@ code {
     color: var(--plava);
 }
 
-.blog-cta:hover {
+.home .blog-cta:hover {
     background: var(--plava);
     color: var(--tamna);
 }
 
-.blog-sve {
+.home .blog-sve {
     margin-top: 50px;
     text-align: center;
 }
 
-.blog-sve a {
+.home .blog-sve a {
     padding: 14px 30px;
     background: var(--plava);
     color: var(--tamna);
 }
 
-.blog-sve a:hover {
+.home .blog-sve a:hover {
     background: transparent;
     color: var(--plava);
 }
 
-.blog-animacija .blog-sve {
-    animation: pojavljivanje 0.9s ease 0.65s both;
+/* Glazbena edukacija – animacija pri ulasku u vidno polje */
+
+.home .blog-animacija .blog-uvod {
+    animation: pojavljivanje 0.9s ease both;
+}
+
+.home .blog-animacija .blog-kartica {
+    animation: pojavljivanje 0.9s ease both;
+}
+
+.home .blog-animacija .blog-kartica:nth-of-type(1) {
+    animation-delay: 0.2s;
+}
+
+.home .blog-animacija .blog-kartica:nth-of-type(2) {
+    animation-delay: 0.4s;
+}
+
+.home .blog-animacija .blog-kartica:nth-of-type(3) {
+    animation-delay: 0.6s;
+}
+
+.home .blog-animacija .blog-sve {
+    animation: pojavljivanje 0.9s ease 0.8s both;
 }
 
 
 /* =========================================
-   KONTAKTNA SEKCIJA NASLOVNICE
+   8. KONTAKTNA SEKCIJA
 ========================================= */
 
-.kontakt-poziv {
+.home .kontakt-poziv {
     padding: 85px 8%;
     background: var(--tamna);
     text-align: center;
 }
 
-.kontakt-poziv .nadnaslov,
-.kontakt-poziv h2,
-.kontakt-poziv .kontakt-poziv-opis,
-.kontakt-poziv a {
-    opacity: 0;
+.home .kontakt-poziv .container {
+    max-width: 850px;
 }
 
-.kontakt-animacija .nadnaslov {
-    animation: naslovniUlaz 0.9s ease 0.1s both;
-}
-
-.kontakt-animacija h2 {
-    animation:
-        naslovniUlaz 1s ease 0.25s both,
-        naslovniSjaj 3s ease 1.4s 1;
-}
-
-.kontakt-animacija .kontakt-poziv-opis {
-    animation: pojavljivanje 1s ease 0.45s both;
-}
-
-.kontakt-animacija a {
-    animation: pojavljivanje 1s ease 0.65s both;
-}
-
-.kontakt-poziv .nadnaslov {
+.home .kontakt-poziv .nadnaslov {
     max-width: 650px;
     margin: 0 auto 20px;
 }
 
-.kontakt-poziv h2 {
-    margin-bottom: 22px;
+.home .kontakt-poziv h2 {
+    margin: 0 0 22px;
     color: var(--bijela);
     font-size: clamp(30px, 4vw, 46px);
     font-weight: 800;
@@ -953,11 +980,11 @@ code {
     letter-spacing: -1px;
 }
 
-.kontakt-poziv h2 span {
+.home .kontakt-poziv h2 span {
     color: var(--plava);
 }
 
-.kontakt-poziv h2::after {
+.home .kontakt-poziv h2::after {
     display: block;
     width: 48px;
     height: 2px;
@@ -973,92 +1000,114 @@ code {
     animation: ritamCrtice 3s ease-in-out infinite;
 }
 
-.kontakt-poziv .kontakt-poziv-opis {
+.home .kontakt-poziv .kontakt-poziv-opis {
+    max-width: 700px;
     margin: 0 auto 32px;
     color: var(--tekst);
     font-size: 16px;
     line-height: 1.8;
 }
 
+/* Kontakt – završna animacija */
+
+.home .kontakt-animacija .nadnaslov {
+    animation: pojavljivanje 0.9s ease both;
+}
+
+.home .kontakt-animacija h2 {
+    animation:
+        pojavljivanje 0.9s ease 0.2s both,
+        naslovniSjaj 3s ease 1.4s 1;
+}
+
+.home .kontakt-animacija .kontakt-poziv-opis {
+    animation: pojavljivanje 1s ease 0.4s both;
+}
+
+.home .kontakt-animacija a {
+    animation: pojavljivanje 0.9s ease 0.6s both;
+}
+
 
 /* =========================================
-   TABLETI
+   9. TABLETI I MANJI LAPTOPI
 ========================================= */
 
 @media (max-width: 1100px) {
-    .hero-naslovna {
+    .home .hero-naslovna {
         min-height: 680px;
         padding-right: 6%;
         padding-left: 6%;
     }
 
-    .hero-sadrzaj {
+    .home .hero-sadrzaj {
         width: 60%;
     }
 
-    .emisije-sekcija,
-    .blog-sekcija {
+    .home .emisije-sekcija,
+    .home .blog-sekcija {
         padding-right: 6%;
         padding-left: 6%;
     }
 
-    .emisije-grid {
+    .home .emisije-grid {
         gap: 30px 24px;
     }
 
-    .blog-grid {
+    .home .blog-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 
 /* =========================================
-   MOBITELI
+   10. MOBITELI
 ========================================= */
 
 @media (max-width: 700px) {
-    .hero-naslovna {
+    .home .hero-naslovna {
         min-height: 620px;
         padding: 65px 6%;
+        justify-content: center;
     }
 
-    .hero-sadrzaj {
+    .home .hero-sadrzaj {
         width: 100%;
         max-width: 550px;
     }
 
-    .hero-nadnaslov {
+    .home .hero-nadnaslov {
         gap: 8px;
         margin-bottom: 22px;
         font-size: 10px;
         letter-spacing: 2px;
     }
 
-    .hero-nota {
+    .home .hero-nota {
         font-size: 21px;
     }
 
-    .hero-nota-druga {
+    .home .hero-nota-druga {
         font-size: 18px;
     }
 
-    .hero-sadrzaj h1 {
-        gap: 8px;
+    .home .hero-sadrzaj h1 {
+        gap: 7px;
         margin-bottom: 22px;
-        font-size: 42px;
+        font-size: clamp(34px, 8vw, 42px);
     }
 
-    .hero-sadrzaj .hero-opis {
+    .home .hero-sadrzaj .hero-opis {
         max-width: 420px;
         font-size: 15px;
         line-height: 1.8;
     }
 
-    .hero-slika img {
+    .home .hero-slika img {
         object-position: 60% center;
     }
 
-    .hero-slika::after {
+    .home .hero-slika::after {
         background: linear-gradient(
             90deg,
             rgba(32, 35, 43, 0.65) 0%,
@@ -1067,161 +1116,211 @@ code {
         );
     }
 
-    .pocetna-uvod,
-    .emisije-sekcija,
-    .blog-sekcija,
-    .kontakt-poziv {
+    .home .pocetna-uvod,
+    .home .emisije-sekcija,
+    .home .blog-sekcija,
+    .home .kontakt-poziv {
         padding-right: 6%;
         padding-left: 6%;
     }
 
-    .pocetna-uvod {
+    .home .pocetna-uvod {
         padding-top: 43px;
         padding-bottom: 42px;
     }
 
-    .pocetna-uvod h2 {
+    .home .pocetna-uvod h2 {
         font-size: 38px;
     }
 
-    .pocetna-uvod-crta {
+    .home .pocetna-uvod-crta {
         width: 55px;
         margin: 15px auto;
     }
 
-    .pocetna-uvod-poruka {
+    .home .pocetna-uvod-poruka {
         font-size: 18px;
     }
 
-    .pocetna-uvod .pocetna-uvod-opis {
+    .home .pocetna-uvod .pocetna-uvod-opis {
         font-size: 14px;
         line-height: 1.75;
     }
 
-    .pocetna-uvod-cta {
+    .home .pocetna-uvod-cta {
         margin-top: 22px;
         padding: 13px 22px;
     }
 
-    .emisije-sekcija {
-        padding-top: 40px;
-        padding-bottom: 45px;
+    .home .emisije-sekcija {
+        padding-top: 45px;
+        padding-bottom: 50px;
     }
 
-    .emisije-uvod {
+    .home .emisije-uvod {
         margin-bottom: 32px;
     }
 
-    .emisije-naslov {
+    .home .emisije-naslov {
         font-size: 40px;
     }
 
-    .emisije-crta {
+    .home .emisije-crta {
         width: 55px;
         margin: 15px auto;
     }
 
-    .emisije-poruka {
+    .home .emisije-poruka {
         max-width: 400px;
         margin-bottom: 10px;
         font-size: 18px;
     }
 
-    .emisije-opis {
+    .home .emisije-opis {
         font-size: 14px;
         line-height: 1.75;
     }
 
-    .emisije-grid,
-    .blog-grid {
+    .home .emisije-grid {
         grid-template-columns: 1fr;
         gap: 28px;
     }
 
-    .emisija-slika-sadrzaj {
+    .home .emisija-slika-sadrzaj {
         padding: 22px 20px;
     }
 
-    .emisija-slika-sadrzaj h3 {
+    .home .emisija-slika-sadrzaj h3 {
         font-size: 25px;
     }
 
-    .blog-info {
+    .home .blog-sekcija {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .home .blog-uvod {
+        margin-bottom: 35px;
+    }
+
+    .home .blog-uvod h2 {
+        font-size: 34px;
+    }
+
+    .home .blog-uvod p:not(.nadnaslov) {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .home .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .home .blog-info {
         padding: 22px;
     }
 
-    .blog-sekcija,
-    .kontakt-poziv {
+    .home .blog-info h3 {
+        font-size: 19px;
+    }
+
+    .home .blog-sve {
+        margin-top: 35px;
+    }
+
+    .home .kontakt-poziv {
         padding-top: 65px;
         padding-bottom: 65px;
+    }
+
+    .home .kontakt-poziv h2 {
+        font-size: 34px;
+    }
+
+    .home .kontakt-poziv .kontakt-poziv-opis {
+        font-size: 14px;
+        line-height: 1.75;
     }
 }
 
 
 /* =========================================
-   MANJI MOBITELI
+   11. MANJI MOBITELI
 ========================================= */
 
 @media (max-width: 400px) {
-    .hero-naslovna {
+    .home .hero-naslovna {
         min-height: 560px;
     }
 
-    .hero-nadnaslov {
+    .home .hero-nadnaslov {
         gap: 6px;
         font-size: 9px;
         letter-spacing: 1.5px;
     }
 
-    .hero-sadrzaj h1 {
+    .home .hero-sadrzaj h1 {
         gap: 6px;
         font-size: 35px;
     }
 
-    .hero-sadrzaj .hero-opis {
+    .home .hero-sadrzaj .hero-opis {
         font-size: 14px;
     }
 
-    .hero-slika img {
+    .home .hero-slika img {
         object-position: 60% center;
     }
 
-    .pocetna-uvod h2 {
+    .home .pocetna-uvod h2 {
         font-size: 34px;
     }
 
-    .pocetna-uvod-poruka {
+    .home .pocetna-uvod-poruka {
         font-size: 17px;
     }
 
-    .pocetna-uvod .pocetna-uvod-opis {
+    .home .pocetna-uvod .pocetna-uvod-opis {
         font-size: 13px;
     }
 
-    .emisije-naslov {
+    .home .emisije-naslov {
         font-size: 36px;
     }
 
-    .emisije-poruka {
+    .home .emisije-poruka {
         font-size: 17px;
     }
 
-    .emisije-opis {
+    .home .emisije-opis {
         font-size: 13px;
     }
 
-    .emisija-slika-sadrzaj {
+    .home .emisija-slika-sadrzaj {
         padding: 18px;
     }
 
-    .emisija-slika-sadrzaj h3 {
+    .home .emisija-slika-sadrzaj h3 {
         font-size: 21px;
+    }
+
+    .home .blog-uvod h2 {
+        font-size: 30px;
+    }
+
+    .home .blog-info {
+        padding: 19px;
+    }
+
+    .home .kontakt-poziv h2 {
+        font-size: 30px;
     }
 }
 
 
 /* =========================================
-   PRISTUPAČNOST I SIDRA
+   12. PRISTUPAČNOST – SMANJENO KRETANJE
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1234,30 +1333,17 @@ code {
         transition-duration: 0.01ms !important;
     }
 
-    .hero-sadrzaj .hero-nadnaslov,
-    .hero-sadrzaj h1,
-    .hero-sadrzaj .hero-opis,
-    .pocetna-uvod h2,
-    .pocetna-uvod-crta,
-    .pocetna-uvod-poruka,
-    .pocetna-uvod-opis,
-    .pocetna-uvod-cta,
-    .blog-uvod .nadnaslov,
-    .blog-uvod h2,
-    .blog-uvod p,
-    .blog-kartica,
-    .blog-sve,
-    .emisija-kartica,
-    .emisije-uvod,
-    .kontakt-poziv .nadnaslov,
-    .kontakt-poziv h2,
-    .kontakt-poziv .kontakt-poziv-opis,
-    .kontakt-poziv a {
+    .home * {
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
     }
 }
+
+
+/* =========================================
+   13. SIDRA
+========================================= */
 
 #kontakt-obrazac {
     scroll-margin-top: 110px;
