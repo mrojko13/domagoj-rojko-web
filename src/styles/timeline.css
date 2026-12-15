@@ -17,21 +17,12 @@
     text-align: center;
 }
 
-.timeline-uvod .nadnaslov {
-    margin-bottom: 15px;
-    color: #36B8DC;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
 .timeline-uvod h2 {
     margin: 0;
     color: #F4F0E8;
     font-size: clamp(30px, 4vw, 42px);
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: 0;
 }
 
 .timeline-naslov-crta {
@@ -59,7 +50,7 @@
     padding: 10px 0;
 }
 
-/* SREDIŠNJA LINIJA */
+/* SREDIŠNJA LINIJA - ANIMACIJA SKROLA */
 
 .timeline::before {
     content: "";
@@ -69,15 +60,22 @@
     left: 50%;
     width: 2px;
     background-color: rgba(54, 184, 220, 0.65);
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleY(var(--timeline-progress, 0));
+    transform-origin: top;
+    will-change: transform;
 }
 
-/* POJEDINAČNA STAVKA */
+/* POJEDINAČNE STAVKE */
 
 .timeline-stavka {
     position: relative;
     width: 50%;
     padding: 0 45px 55px 0;
+    opacity: 0;
+    transform: translateX(-35px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
 }
 
 /* DESNA STRANA */
@@ -85,9 +83,17 @@
 .timeline-stavka:nth-child(even) {
     margin-left: 50%;
     padding: 0 0 55px 45px;
+    transform: translateX(35px);
 }
 
-/* TOČKICE NA VREMENSKOJ CRTI */
+/* POJAVLJIVANJE KARTICA */
+
+.timeline-stavka-vidljiva {
+    opacity: 1;
+    transform: translateX(0) !important;
+}
+
+/* TOČKICE */
 
 .timeline-tocka {
     position: absolute;
@@ -100,11 +106,21 @@
     background-color: #36B8DC;
     box-shadow: 0 0 0 2px #36B8DC;
     z-index: 2;
+    transform: scale(0.5);
+    opacity: 0;
+    transition:
+        transform 0.5s ease 0.2s,
+        opacity 0.5s ease 0.2s;
 }
 
 .timeline-stavka:nth-child(even) .timeline-tocka {
     right: auto;
     left: -9px;
+}
+
+.timeline-stavka-vidljiva .timeline-tocka {
+    transform: scale(1);
+    opacity: 1;
 }
 
 /* KARTICE */
@@ -114,8 +130,9 @@
     background-color: #29313D;
     border: 1px solid rgba(54, 184, 220, 0.18);
     border-left: 3px solid #36B8DC;
-    transition: border-color 0.25s ease,
-                transform 0.25s ease;
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .timeline-stavka:nth-child(even) .timeline-kartica {
@@ -128,7 +145,7 @@
     border-color: rgba(54, 184, 220, 0.7);
 }
 
-/* MEDIJ / NADNASLOV */
+/* NADNASLOV */
 
 .timeline-kategorija {
     display: inline-block;
@@ -156,7 +173,6 @@
     font-size: 21px;
     line-height: 1.35;
     font-weight: 700;
-    letter-spacing: 0;
 }
 
 /* OPIS */
@@ -228,7 +244,7 @@
 
     .timeline::before {
         left: 9px;
-        transform: none;
+        transform: scaleY(var(--timeline-progress, 0));
     }
 
     .timeline-stavka,
@@ -236,6 +252,12 @@
         width: 100%;
         margin-left: 0;
         padding: 0 0 30px 0;
+        transform: translateY(25px);
+    }
+
+    .timeline-stavka-vidljiva,
+    .timeline-stavka:nth-child(even).timeline-stavka-vidljiva {
+        transform: translateY(0) !important;
     }
 
     .timeline-tocka,
@@ -270,5 +292,27 @@
 
     .timeline-zakljucak p {
         font-size: 15px;
+    }
+}
+
+/* =========================================
+   PRISTUPAČNOST
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline::before {
+        transform: none;
+    }
+
+    .timeline-stavka {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .timeline-tocka {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }

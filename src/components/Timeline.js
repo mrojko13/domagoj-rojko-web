@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import "../styles/timeline.css";
 
 const dogadaji = [
@@ -89,12 +90,65 @@ const dogadaji = [
 ];
 
 function Timeline() {
+  useEffect(() => {
+    const timeline = document.querySelector(".timeline");
+    const stavke = document.querySelectorAll(".timeline-stavka");
+
+    if (!timeline) return;
+
+    // Postupno iscrtavanje središnje linije
+    const azurirajLiniju = () => {
+      const rect = timeline.getBoundingClientRect();
+
+      const napredak =
+        (window.innerHeight - rect.top) /
+        (rect.height + window.innerHeight * 0.1);
+
+      const postotak = Math.min(1, Math.max(0, napredak));
+
+      timeline.style.setProperty(
+        "--timeline-progress",
+        postotak
+      );
+    };
+
+    azurirajLiniju();
+
+    window.addEventListener("scroll", azurirajLiniju, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", azurirajLiniju);
+
+    // Pojavljivanje kartica pri dolasku u vidljivi dio ekrana
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("timeline-stavka-vidljiva");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -8% 0px",
+      }
+    );
+
+    stavke.forEach((stavka) => observer.observe(stavka));
+
+    return () => {
+      window.removeEventListener("scroll", azurirajLiniju);
+      window.removeEventListener("resize", azurirajLiniju);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <section className="vremenska-crta">
       <div className="container">
         <div className="timeline-uvod">
-    
-
           <h2>Moj profesionalni put</h2>
 
           <span className="timeline-naslov-crta"></span>
