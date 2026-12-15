@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import "../styles/home.css";
 
-const API_URL =
-  "https://front6.edukacija.online/backend/wp-json/wp/v2";
+const API_URL = "https://front6.edukacija.online/backend/wp-json/wp/v2";
 
 const HERO_SLIKA =
   "https://front6.edukacija.online/backend/wp-content/uploads/2026/12/domagoj-naslovna.jpg";
@@ -22,8 +21,8 @@ function Home() {
 
   const [uvodVidljiv, setUvodVidljiv] = useState(false);
   const [emisijeVidljive, setEmisijeVidljive] = useState(false);
-
-  // DOHVAĆANJE PODATAKA IZ WORDPRESSA
+  const [blogVidljiv, setBlogVidljiv] = useState(false);
+  const [kontaktVidljiv, setKontaktVidljiv] = useState(false);
 
   useEffect(() => {
     fetch(`${API_URL}/emisija?_embed&per_page=100`)
@@ -31,6 +30,7 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju emisija.");
         }
+
         return response.json();
       })
       .then((data) => {
@@ -44,6 +44,7 @@ function Home() {
           .sort((a, b) => {
             const redoslijedA =
               Number(a.acf?.redoslijed_prikaza) || 999;
+
             const redoslijedB =
               Number(b.acf?.redoslijed_prikaza) || 999;
 
@@ -64,6 +65,7 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju kategorije.");
         }
+
         return response.json();
       })
       .then((kategorije) => {
@@ -83,6 +85,7 @@ function Home() {
         if (!response.ok) {
           throw new Error("Greška pri dohvaćanju članaka.");
         }
+
         return response.json();
       })
       .then((data) => {
@@ -96,48 +99,36 @@ function Home() {
       });
   }, []);
 
-  // ANIMACIJA UVODNE SEKCIJE
-
   useEffect(() => {
-    const sekcija = document.querySelector(".pocetna-uvod");
+    const promatraci = [];
 
-    if (!sekcija) return;
+    const pratiSekciju = (selektor, postaviVidljivost, prag) => {
+      const sekcija = document.querySelector(selektor);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setUvodVidljiv(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
+      if (!sekcija) return;
 
-    observer.observe(sekcija);
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            postaviVidljivost(true);
+            observer.disconnect();
+          }
+        },
+        { threshold: prag }
+      );
 
-    return () => observer.disconnect();
-  }, []);
+      observer.observe(sekcija);
+      promatraci.push(observer);
+    };
 
-  // ANIMACIJA SEKCIJE EMISIJA
+    pratiSekciju(".pocetna-uvod", setUvodVidljiv, 0.25);
+    pratiSekciju(".emisije-sekcija", setEmisijeVidljive, 0.15);
+    pratiSekciju(".blog-sekcija", setBlogVidljiv, 0.15);
+    pratiSekciju(".kontakt-poziv", setKontaktVidljiv, 0.2);
 
-  useEffect(() => {
-    const sekcija = document.querySelector(".emisije-sekcija");
-
-    if (!sekcija) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setEmisijeVidljive(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(sekcija);
-
-    return () => observer.disconnect();
+    return () => {
+      promatraci.forEach((observer) => observer.disconnect());
+    };
   }, []);
 
   return (
@@ -146,55 +137,77 @@ function Home() {
         <title>Domagoj Rojko | Početna</title>
         <meta
           name="description"
-          content="Službena stranica Domagoja Rojka. Televizijske i radijske emisije, glazba i zanimljivi susreti."
+          content="Službena stranica Domagoja Rojka, televizijskog i radijskog voditelja i producenta. Upoznajte njegove emisije, glazbene projekte i zanimljive susrete."
         />
       </Helmet>
 
       {/* HERO */}
-
       <header className="hero-naslovna">
         <div className="hero-slika">
           <img
             src={HERO_SLIKA}
-            alt="Domagoj Rojko"
+            alt="Domagoj Rojko, televizijski i radijski voditelj"
             fetchPriority="high"
           />
         </div>
 
         <div className="hero-sadrzaj">
-          <h1>Domagoj Rojko</h1>
-          <h2>Glazba, ljudi i priče koje ostaju</h2>
+          <p className="hero-nadnaslov">
+            TELEVIZIJA
+            <span className="hero-nota">♫</span>
+            RADIO
+            <span className="hero-nota hero-nota-druga">♪</span>
+            GLAZBA
+          </p>
+
+          <h1>
+            <span className="ime-domagoj">Domagoj</span>
+            <span className="ime-rojko">Rojko</span>
+          </h1>
 
           <p className="hero-opis">
-            Moj profesionalni put obilježili su susreti s ljudima,
-            rad pred kamerama i mikrofonom te želja da zanimljive
-            priče približim publici.
+            Dobro došli na službenu web-stranicu Domagoja Rojka,
+            televizijskog i radijskog voditelja. Kroz televiziju, radio
+            i glazbu donosim zanimljive priče koje nas povezuju.
           </p>
         </div>
       </header>
 
       {/* UVOD U MOJ RAD */}
-
       <section
         className={`pocetna-uvod ${
           uvodVidljiv ? "uvod-animacija" : ""
         }`}
       >
         <div className="container">
-          <h2>
-            Upoznajte <span>moj rad</span>
-          </h2>
+          <div className="pocetna-uvod-sadrzaj">
+            <h2>
+              Upoznajte <span>moj rad</span>
+            </h2>
 
-          <p>
-            Od glazbenih nastupa i razgovora s izvođačima do
-            zanimljivih tema i susreta s gostima, svaka emisija
-            donosi drukčiji sadržaj i novu perspektivu.
-          </p>
+            <span
+              className="pocetna-uvod-crta"
+              aria-hidden="true"
+            ></span>
+
+            <p className="pocetna-uvod-poruka">
+              Televizija. Radio. Glazba.
+            </p>
+
+            <p className="pocetna-uvod-opis">
+              Od glazbenih nastupa i razgovora s izvođačima do zanimljivih
+              tema i susreta s gostima, kroz svaku emisiju predstavljam
+              različite glazbene priče i ljude koji ih stvaraju.
+            </p>
+
+            <Link to="/o-meni" className="pocetna-uvod-cta">
+              Saznajte više <span aria-hidden="true"></span>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* EMISIJE */}
-
       <section
         className={`emisije-sekcija ${
           emisijeVidljive ? "emisije-animacija" : ""
@@ -202,7 +215,24 @@ function Home() {
       >
         <div className="container">
           <div className="emisije-uvod">
-            <p className="emisije-nadnaslov">EMISIJE</p>
+            <Link
+              to="/emisije"
+              className="emisije-nadnaslov"
+              aria-label="Pogledajte sve emisije"
+            >
+              <span className="emisije-naslov">Emisije</span>
+
+              <span className="emisije-crta"></span>
+
+              <span className="emisije-poruka">
+                Glazba koja okuplja. Priče koje povezuju.
+              </span>
+
+              <span className="emisije-opis">
+                Kroz televizijske i radijske emisije predstavljam glazbu,
+                izvođače, zanimljive goste i priče iz različitih krajeva.
+              </span>
+            </Link>
           </div>
 
           {ucitavanjeEmisija && (
@@ -272,7 +302,7 @@ function Home() {
                       <h3>{naslov}</h3>
 
                       <span className="emisija-pogledaj">
-                        Pogledaj emisiju <span>→</span>
+                        Pogledajte emisiju <span>→</span>
                       </span>
                     </div>
                   </Link>
@@ -284,8 +314,11 @@ function Home() {
       </section>
 
       {/* GLAZBENA EDUKACIJA */}
-
-      <section className="blog-sekcija">
+      <section
+        className={`blog-sekcija ${
+          blogVidljiv ? "blog-animacija" : ""
+        }`}
+      >
         <div className="container">
           <div className="blog-uvod">
             <p className="nadnaslov">
@@ -295,16 +328,13 @@ function Home() {
             <h2>Glazbena edukacija</h2>
 
             <p>
-              Upoznajte zanimljive priče, činjenice i manje
-              poznate detalje iz svijeta glazbe i hrvatske
-              glazbene tradicije.
+              Upoznajte zanimljive priče, činjenice i manje poznate
+              detalje iz svijeta glazbe i hrvatske glazbene tradicije.
             </p>
           </div>
 
           {ucitavanjeClanka && (
-            <p className="blog-status">
-              Učitavanje članaka...
-            </p>
+            <p className="blog-status">Učitavanje članaka...</p>
           )}
 
           {greskaClanci && (
@@ -317,7 +347,8 @@ function Home() {
             !greskaClanci &&
             clanci.length === 0 && (
               <p className="blog-status">
-                Trenutačno nema objavljenih članaka u kategoriji Glazbena edukacija.
+                Trenutačno nema objavljenih članaka u kategoriji
+                Glazbena edukacija.
               </p>
             )}
 
@@ -371,10 +402,7 @@ function Home() {
                       {opis && <p>{opis}</p>}
                     </Link>
 
-                    <Link
-                      to={poveznica}
-                      className="blog-cta"
-                    >
+                    <Link to={poveznica} className="blog-cta">
                       PROČITAJ VIŠE
                     </Link>
                   </div>
@@ -390,28 +418,31 @@ function Home() {
       </section>
 
       {/* KONTAKT */}
+      <section
+        className={`kontakt-poziv ${
+          kontaktVidljiv ? "kontakt-animacija" : ""
+        }`}
+      >
+        <div className="container">
+          <p className="nadnaslov">
+            GLAZBENA ŽELJA ILI SURADNJA
+          </p>
 
-<section className="kontakt-poziv">
-  <div className="container">
-    <p className="nadnaslov">
-      GLAZBENA ŽELJA ILI SURADNJA
-    </p>
+          <h2>
+            Koju pjesmu <span>želite čuti?</span>
+          </h2>
 
-    <h2>
-      Koju pjesmu <span> želite čuti?</span>
-    </h2>
+          <p className="kontakt-poziv-opis">
+            Pošaljite glazbenu želju,
+            <br />
+            pitanje ili prijedlog za suradnju.
+          </p>
 
-    <p className="kontakt-poziv-opis">
-      Pošaljite glazbenu želju,
-      <br />
-      pitanje ili prijedlog za suradnju.
-    </p>
-
-    <Link to="/kontakt#kontakt-obrazac">
-      POŠALJITE UPIT
-    </Link>
-  </div>
-</section>
+          <Link to="/kontakt#kontakt-obrazac">
+            POŠALJITE UPIT
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
