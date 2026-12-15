@@ -1,4 +1,3 @@
-
 import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import "../styles/contact.css";
@@ -54,6 +53,13 @@ function Contact() {
                 emisija? Želite predložiti izvođača, podijeliti svoje
                 mišljenje ili jednostavno razgovarati o glazbi?
               </p>
+
+              <p className="kontakt-uvod-opis kontakt-suradnja-opis">
+                Ako ste član benda, glazbenik ili izvođač, volio bih
+                upoznati vaš rad i čuti vašu priču. Možda upravo vaša
+                priča pronađe svoje mjesto u nekoj od mojih emisija.
+  
+              </p>
             </div>
 
             <div className="kontakt-val-pozadina" aria-hidden="true">
@@ -78,24 +84,6 @@ function Contact() {
             </div>
 
           </div>
-
-          {/* POZIV NA SURADNJU */}
-          <div className="kontakt-poziv">
-            <div className="kontakt-poziv-sadrzaj">
-
-              <h2>Slobodno mi pišite!</h2>
-
-              <p>
-                Ako ste član benda, glazbenik ili izvođač, volio bih
-                upoznati vaš rad i čuti vašu priču. Možda upravo vaša
-                priča pronađe svoje mjesto u nekoj od mojih emisija.
-                Otvoren sam i za nove poslovne suradnje,
-                partnerstva i sponzorstva.
-              </p>
-
-            </div>
-          </div>
-
         </div>
       </section>
 

@@ -1,13 +1,26 @@
-
 /* =========================================
    OSNOVA
 ========================================= */
 
 .kontakt-stranica {
-    background: #20232B;
-    color: #DCE8F2;
+    --tamna: #20232B;
+    --tamna-svjetlija: #29313D;
+    --bijela: #F4F0E8;
+    --tekst: #DCE8F2;
+    --plava: #36B8DC;
+    --prigusena: #AAB6C4;
+    --rub: #46515E;
+
+    background: var(--tamna);
+    color: var(--tekst);
     font-family: "Montserrat", sans-serif;
     overflow: hidden;
+}
+
+.kontakt-stranica *,
+.kontakt-stranica *::before,
+.kontakt-stranica *::after {
+    box-sizing: border-box;
 }
 
 .kontakt-stranica .container {
@@ -27,7 +40,7 @@
             rgba(54, 184, 220, 0.08),
             transparent 38%
         ),
-        #20232B;
+        var(--tamna);
 }
 
 .kontakt-hero {
@@ -43,28 +56,38 @@
     position: relative;
     z-index: 2;
     max-width: 650px;
+    animation: kontaktUlaz 0.85s ease both;
 }
 
 .kontakt-hero-tekst h1 {
     margin: 0 0 25px;
-    color: #F4F0E8;
-    font-size: clamp(36px, 5vw, 58px);
-    font-weight: 700;
+    color: var(--bijela);
+    font-size: clamp(42px, 5vw, 54px);
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.5px;
 }
 
 .kontakt-hero-tekst h1 span {
     display: block;
-    color: #36B8DC;
+    color: var(--plava);
 }
 
 .kontakt-uvod-opis {
     max-width: 570px;
     margin: 0;
-    color: #DCE8F2;
-    font-size: 16px;
-    line-height: 1.9;
+    color: var(--tekst);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.85;
+    animation: kontaktTekstUlaz 0.9s ease both;
+    animation-delay: 0.2s;
+}
+
+/* Razmak između uvodnog teksta i poziva na suradnju */
+
+.kontakt-suradnja-opis {
+    margin-top: 14px;
 }
 
 
@@ -80,6 +103,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    animation: kontaktValoviUlaz 1s ease both;
+    animation-delay: 0.25s;
 }
 
 .kontakt-val {
@@ -100,7 +125,7 @@
     background: linear-gradient(
         180deg,
         rgba(54, 184, 220, 0.25),
-        #36B8DC,
+        var(--plava),
         rgba(54, 184, 220, 0.25)
     );
     animation: kontaktVal 1.5s ease-in-out infinite alternate;
@@ -112,6 +137,7 @@
         transform: scaleY(0.55);
         opacity: 0.45;
     }
+
     to {
         transform: scaleY(1);
         opacity: 1;
@@ -124,58 +150,25 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    color: #F4F0E8;
+    color: var(--bijela);
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 5px;
     line-height: 1.8;
-    text-shadow: 0 2px 12px #20232B;
+    text-shadow: 0 2px 12px var(--tamna);
 }
 
 .kontakt-val-tekst span:last-child {
-    color: #36B8DC;
+    color: var(--plava);
 }
 
 .kontakt-val-detalj {
     position: absolute;
     right: 12px;
     bottom: 8px;
-    color: #36B8DC;
+    color: var(--plava);
     font-size: 34px;
     opacity: 0.8;
-}
-
-
-/* =========================================
-   POZIV NA SURADNJU
-========================================= */
-
-.kontakt-poziv {
-    max-width: 1080px;
-    margin: 65px auto 0;
-    padding: 42px 55px;
-    background: #29313D;
-    border-left: 4px solid #36B8DC;
-}
-
-.kontakt-poziv-sadrzaj {
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.kontakt-poziv h2 {
-    margin: 0 0 20px;
-    color: #F4F0E8;
-    font-size: 30px;
-    font-weight: 600;
-}
-
-.kontakt-poziv p {
-    margin: 0;
-    color: #DCE8F2;
-    font-size: 15px;
-    line-height: 1.95;
 }
 
 
@@ -185,39 +178,51 @@
 
 .kontakt-sekcija {
     padding: 65px 0 80px;
-    background: #20232B;
+    background: var(--tamna);
 }
+
+
+/* =========================================
+   UVOD U KONTAKT OBRAZAC
+========================================= */
 
 .kontakt-forma-uvod {
     margin: 0 auto 35px;
     text-align: center;
+    animation: kontaktSekcijaUlaz 0.8s ease both;
 }
 
 .kontakt-forma-uvod > span {
     display: block;
-    margin-bottom: 15px;
-    color: #36B8DC;
+    margin-bottom: 16px;
+    color: var(--plava);
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 4px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    text-transform: uppercase;
 }
 
 .kontakt-forma-uvod h2 {
     margin: 0 0 15px;
-    color: #F4F0E8;
-    font-size: clamp(27px, 4vw, 38px);
-    font-weight: 600;
-    line-height: 1.3;
+    color: var(--bijela);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
 }
 
 .kontakt-forma-uvod h2 span {
-    color: #36B8DC;
+    color: var(--plava);
 }
 
 .kontakt-forma-uvod p {
-    margin: 0;
-    color: #DCE8F2;
-    font-size: 14px;
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--tekst);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
 }
 
 
@@ -231,8 +236,10 @@
     margin: 0 auto;
     padding: 45px 50px;
     box-sizing: border-box;
-    background: #29313D;
-    border: 1px solid #46515F;
+    background: var(--tamna-svjetlija);
+    border: 1px solid var(--rub);
+    animation: kontaktFormaUlaz 0.9s ease both;
+    animation-delay: 0.12s;
 }
 
 .kontakt-polje {
@@ -242,9 +249,10 @@
 .kontakt-polje label {
     display: block;
     margin-bottom: 10px;
-    color: #F4F0E8;
+    color: var(--bijela);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
 .kontakt-polje input,
@@ -253,14 +261,18 @@
     width: 100%;
     padding: 15px 16px;
     box-sizing: border-box;
-    border: 1px solid #46515F;
+    border: 1px solid var(--rub);
     border-radius: 0;
     outline: none;
-    background: #20232B;
-    color: #F4F0E8;
+    background: var(--tamna);
+    color: var(--bijela);
     font-family: "Montserrat", sans-serif;
     font-size: 14px;
-    transition: border-color 0.25s ease;
+    font-weight: 400;
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .kontakt-polje input {
@@ -279,7 +291,9 @@
 
 .kontakt-polje input:focus,
 .kontakt-polje textarea:focus {
-    border-color: #36B8DC;
+    border-color: var(--plava);
+    background: #242B35;
+    box-shadow: 0 0 0 2px rgba(54, 184, 220, 0.08);
 }
 
 .kontakt-forma-dno {
@@ -292,14 +306,14 @@
 
 .kontakt-forma-dno p {
     margin: 0;
-    color: #AEBBC8;
+    color: var(--prigusena);
     font-size: 12px;
     line-height: 1.7;
 }
 
 .kontakt-forma-dno p span {
     margin-right: 7px;
-    color: #36B8DC;
+    color: var(--plava);
 }
 
 .kontakt-gumb {
@@ -308,21 +322,26 @@
     justify-content: center;
     gap: 15px;
     padding: 15px 22px;
-    border: 1px solid #36B8DC;
+    border: 1px solid var(--plava);
     border-radius: 0;
-    background: #36B8DC;
-    color: #20232B;
+    background: var(--plava);
+    color: var(--tamna);
     font-family: "Montserrat", sans-serif;
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: background 0.25s ease, color 0.25s ease;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .kontakt-gumb:hover {
     background: transparent;
-    color: #36B8DC;
+    color: var(--plava);
+    transform: translateY(-2px);
 }
 
 .kontakt-gumb span {
@@ -345,8 +364,10 @@
     align-items: center;
     justify-content: center;
     gap: 24px;
-    background: #29313D;
-    border-left: 3px solid #36B8DC;
+    background: var(--tamna-svjetlija);
+    border-left: 3px solid var(--plava);
+    animation: kontaktSekcijaUlaz 0.85s ease both;
+    animation-delay: 0.2s;
 }
 
 .kontakt-sms-ikona {
@@ -356,8 +377,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #20232B;
-    color: #36B8DC;
+    background: var(--tamna);
+    color: var(--plava);
     font-size: 27px;
 }
 
@@ -367,30 +388,31 @@
 
 .kontakt-sms-tekst h3 {
     margin: 0 0 6px;
-    color: #F4F0E8;
+    color: var(--bijela);
     font-size: 19px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.35;
 }
 
 .kontakt-sms-tekst p {
     margin: 0 0 9px;
-    color: #AEBBC8;
+    color: var(--prigusena);
     font-size: 13px;
     line-height: 1.6;
 }
 
 .kontakt-sms-broj {
     display: inline-block;
-    color: #36B8DC;
+    color: var(--plava);
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .kontakt-sms-broj:hover {
-    color: #F4F0E8;
+    color: var(--bijela);
 }
 
 
@@ -405,6 +427,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    animation: kontaktLogoUlaz 1s ease both;
+    animation-delay: 0.25s;
 }
 
 .kontakt-logo {
@@ -413,6 +437,83 @@
     max-width: 560px;
     height: auto;
     object-fit: contain;
+}
+
+
+/* =========================================
+   ANIMACIJE
+========================================= */
+
+@keyframes kontaktUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kontaktTekstUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kontaktValoviUlaz {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes kontaktSekcijaUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kontaktFormaUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kontaktLogoUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
@@ -434,11 +535,6 @@
     .kontakt-val-pozadina {
         width: 280px;
         min-width: 230px;
-    }
-
-    .kontakt-poziv {
-        margin-top: 45px;
-        padding: 38px 35px;
     }
 
     .kontakt-logo-okvir {
@@ -474,13 +570,19 @@
     }
 
     .kontakt-hero-tekst h1 {
-        font-size: 37px;
-        letter-spacing: -0.8px;
+        font-size: 40px;
+        line-height: 1.15;
+        letter-spacing: -1.2px;
     }
 
     .kontakt-uvod-opis {
         font-size: 14px;
-        line-height: 1.8;
+        line-height: 1.75;
+        margin: 0 auto;
+    }
+
+    .kontakt-suradnja-opis {
+        margin-top: 12px;
     }
 
     .kontakt-val-pozadina {
@@ -503,20 +605,6 @@
         font-size: 15px;
     }
 
-    .kontakt-poziv {
-        margin-top: 35px;
-        padding: 32px 23px;
-    }
-
-    .kontakt-poziv h2 {
-        font-size: 25px;
-    }
-
-    .kontakt-poziv p {
-        font-size: 13px;
-        line-height: 1.85;
-    }
-
     .kontakt-sekcija {
         padding: 50px 0 60px;
     }
@@ -526,7 +614,12 @@
     }
 
     .kontakt-forma-uvod h2 {
-        font-size: 28px;
+        font-size: 32px;
+    }
+
+    .kontakt-forma-uvod p {
+        font-size: 14px;
+        line-height: 1.75;
     }
 
     .kontakt-forma-kartica {
@@ -585,7 +678,6 @@
         max-width: 100%;
         margin-top: 45px;
         padding: 0 12px;
-        box-sizing: border-box;
     }
 
     .kontakt-logo {
@@ -602,7 +694,11 @@
 @media (max-width: 380px) {
 
     .kontakt-hero-tekst h1 {
-        font-size: 32px;
+        font-size: 36px;
+    }
+
+    .kontakt-forma-uvod h2 {
+        font-size: 30px;
     }
 
     .kontakt-forma-kartica {
@@ -628,6 +724,43 @@
         margin-top: 35px;
     }
 }
+
+
+/* =========================================
+   SKOK NA KONTAKT OBRAZAC
+========================================= */
+
 #kontakt-obrazac {
     scroll-margin-top: 110px;
+}
+
+
+/* =========================================
+   PRISTUPAČNOST – SMANJENO KRETANJE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kontakt-hero-tekst,
+    .kontakt-uvod-opis,
+    .kontakt-val-pozadina,
+    .kontakt-forma-uvod,
+    .kontakt-forma-kartica,
+    .kontakt-sms,
+    .kontakt-logo-okvir {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .kontakt-val span {
+        animation: none !important;
+    }
+
+    .kontakt-gumb,
+    .kontakt-polje input,
+    .kontakt-polje textarea,
+    .kontakt-sms-broj {
+        transition: none !important;
+    }
 }
