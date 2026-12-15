@@ -764,3 +764,33 @@
         transition: none !important;
     }
 }
+
+/* ========================================
+   STATUS SLANJA KONTAKT OBRASCA
+======================================== */
+
+.kontakt-status {
+    margin: 22px 0 0;
+    padding: 14px 18px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.kontakt-status-uspjeh {
+    color: #DCE8F2;
+    border-left: 3px solid #36B8DC;
+    background: rgba(54, 184, 220, 0.08);
+}
+
+.kontakt-status-greska {
+    color: #F4F0E8;
+    border-left: 3px solid #d6b36a;
+    background: rgba(214, 179, 106, 0.08);
+}
+
+.kontakt-gumb:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
