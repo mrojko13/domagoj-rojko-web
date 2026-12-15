@@ -46,6 +46,8 @@ function Shows() {
   const [greska, setGreska] = useState("");
 
   useEffect(() => {
+    let aktivan = true;
+
     async function dohvatiEmisije() {
       try {
         setUcitavanje(true);
@@ -69,18 +71,59 @@ function Shows() {
               Number(b.acf?.redoslijed_prikaza ?? 999)
           );
 
-        setEmisije(aktivneEmisije);
+        if (aktivan) {
+          setEmisije(aktivneEmisije);
+        }
       } catch (error) {
-        setGreska(
-          "Trenutačno nije moguće učitati emisije. Pokušajte ponovno kasnije."
-        );
+        if (aktivan) {
+          setGreska(
+            "Trenutačno nije moguće učitati emisije. Pokušajte ponovno kasnije."
+          );
+        }
       } finally {
-        setUcitavanje(false);
+        if (aktivan) {
+          setUcitavanje(false);
+        }
       }
     }
 
     dohvatiEmisije();
+
+    return () => {
+      aktivan = false;
+    };
   }, []);
+
+  useEffect(() => {
+    const uvod = document.querySelector(".emisije-uvod");
+
+    if (uvod) {
+      uvod.classList.add("emisije-uvod-vidljiv");
+    }
+
+    const stavke = document.querySelectorAll(".emisija-red");
+
+    if (!stavke.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle(
+            "emisija-red-vidljiv",
+            entry.isIntersecting
+          );
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -7% 0px",
+      }
+    );
+
+    stavke.forEach((stavka) => observer.observe(stavka));
+
+    return () => observer.disconnect();
+  }, [emisije]);
 
   return (
     <>
@@ -92,7 +135,9 @@ function Shows() {
 
           <h1>Emisije</h1>
 
-          <p>
+          <span className="emisije-uvod-crta"></span>
+
+          <p className="emisije-uvod-opis">
             Pregled emisija i projekata u kojima sudjelujem.
           </p>
         </div>
@@ -100,7 +145,6 @@ function Shows() {
 
       <section className="popis-emisija">
         <div className="container">
-
           {ucitavanje && (
             <p className="emisije-status">
               Učitavanje emisija...
@@ -136,7 +180,6 @@ function Shows() {
                   ?.source_url;
 
               const konfiguracija = pronadiRutu(naslov);
-
               const ruta = konfiguracija?.ruta;
 
               const rezervnaSlika =
@@ -145,20 +188,22 @@ function Shows() {
               const prikazanaSlika =
                 slika || rezervnaSlika;
 
-              return (
-                <div className="emisija-red" key={emisija.id}>
-                  <div className="row align-items-center g-4">
+              const okomitaSlika =
+                konfiguracija?.naziv === "zvuci moga kraja";
 
+              return (
+                <article className="emisija-red" key={emisija.id}>
+                  <div className="row align-items-center g-4">
                     <div className="col-12 col-md-5">
                       {ruta ? (
                         <Link
                           to={ruta}
                           className="emisija-vizual-link"
+                          aria-label={`Saznaj više o emisiji ${naslov}`}
                         >
                           <div
                             className={`emisija-vizual ${
-                              konfiguracija?.naziv ===
-                              "zvuci moga kraja"
+                              okomitaSlika
                                 ? "emisija-vizual-okomita"
                                 : ""
                             }`}
@@ -167,7 +212,6 @@ function Shows() {
                               <img
                                 src={prikazanaSlika}
                                 alt={naslov}
-                                className="img-fluid"
                                 loading="lazy"
                               />
                             )}
@@ -179,7 +223,6 @@ function Shows() {
                             <img
                               src={prikazanaSlika}
                               alt={naslov}
-                              className="img-fluid"
                               loading="lazy"
                             />
                           )}
@@ -187,7 +230,7 @@ function Shows() {
                       )}
                     </div>
 
-                    <div className="col-12 col-md-7">
+                    <div className="col-12 col-md-7 emisija-tekst">
                       {medij && (
                         <p className="nadnaslov">
                           {medij}
@@ -207,24 +250,22 @@ function Shows() {
                         )}
                       </h2>
 
-                      {opis && <p>{opis}</p>}
+                      {opis && <p className="emisija-opis">{opis}</p>}
 
                       {ruta && (
                         <Link
                           to={ruta}
                           className="emisija-link"
                         >
-                          Saznaj više{" "}
-                          <i className="bi bi-arrow-right"></i>
+                          Saznajte više
+            
                         </Link>
                       )}
                     </div>
-
                   </div>
-                </div>
+                </article>
               );
             })}
-
         </div>
       </section>
     </>
