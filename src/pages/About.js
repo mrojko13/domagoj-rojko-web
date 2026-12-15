@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import Timeline from "../components/Timeline";
 
 import "../styles/about.css";
