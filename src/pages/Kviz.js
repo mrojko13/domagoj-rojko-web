@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import "../styles/kviz.css";
 
 const pitanja = [
@@ -219,121 +220,131 @@ function Kviz() {
   };
 
   return (
-    <div className="kviz-stranica">
-      <section className="kviz-sadrzaj">
-        <div className="kviz-kartica">
-          {!zavrseno ? (
-            <div
-              className="kviz-pitanje-sadrzaj"
-              key={animacijaPitanja}
-            >
-              <div className="kviz-info">
-                <span>
-                  PITANJE {trenutnoPitanje + 1} / {pitanja.length}
-                </span>
-                <span className="kviz-bodovi">Bodovi: {bodovi}</span>
-              </div>
+    <>
+      <Helmet>
+        <title>Domagoj Rojko | Glazbeni kviz</title>
+        <meta
+          name="description"
+          content="Provjerite svoje znanje o hrvatskoj glazbi, tamburici, glazbenim instrumentima, izvođačima i narodnoj tradiciji kroz zanimljiv glazbeni kviz."
+        />
+      </Helmet>
 
-              <div className="kviz-napredak">
-                <div
-                  className="kviz-napredak-popuna"
-                  style={{
-                    width: `${
-                      ((trenutnoPitanje + 1) / pitanja.length) * 100
-                    }%`,
-                  }}
-                />
-              </div>
-
-              <h2>{pitanje.pitanje}</h2>
-
-              <div className="kviz-odgovori">
-                {pitanje.odgovori.map((opcija, index) => {
-                  let klasa = "";
-
-                  if (odgovor !== null && index === pitanje.tocno) {
-                    klasa = "tocan";
-                  } else if (odgovor === index) {
-                    klasa = "netocan";
-                  }
-
-                  return (
-                    <button
-                      type="button"
-                      key={index}
-                      className={`kviz-odgovor ${klasa}`}
-                      onClick={() => odaberiOdgovor(index)}
-                    >
-                      <span className="kviz-slovo">
-                        {String.fromCharCode(65 + index)}
-                      </span>
-                      {opcija}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {odgovor !== null && (
-                <div className="kviz-povratna">
-                  <strong>
-                    {odgovor === pitanje.tocno
-                      ? "Točan odgovor!"
-                      : "Ovaj put nije točno."}
-                  </strong>
-                  <p>{pitanje.objasnjenje}</p>
+      <div className="kviz-stranica">
+        <section className="kviz-sadrzaj">
+          <div className="kviz-kartica">
+            {!zavrseno ? (
+              <div
+                className="kviz-pitanje-sadrzaj"
+                key={animacijaPitanja}
+              >
+                <div className="kviz-info">
+                  <span>
+                    PITANJE {trenutnoPitanje + 1} / {pitanja.length}
+                  </span>
+                  <span className="kviz-bodovi">Bodovi: {bodovi}</span>
                 </div>
-              )}
 
-              <div className="kviz-navigacija">
-                <button
-                  type="button"
-                  className="kviz-gumb kviz-gumb-natrag"
-                  onClick={prethodnoPitanje}
-                  disabled={trenutnoPitanje === 0}
-                >
-                  ← Prethodno
-                </button>
+                <div className="kviz-napredak">
+                  <div
+                    className="kviz-napredak-popuna"
+                    style={{
+                      width: `${
+                        ((trenutnoPitanje + 1) / pitanja.length) * 100
+                      }%`,
+                    }}
+                  />
+                </div>
+
+                <h2>{pitanje.pitanje}</h2>
+
+                <div className="kviz-odgovori">
+                  {pitanje.odgovori.map((opcija, index) => {
+                    let klasa = "";
+
+                    if (odgovor !== null && index === pitanje.tocno) {
+                      klasa = "tocan";
+                    } else if (odgovor === index) {
+                      klasa = "netocan";
+                    }
+
+                    return (
+                      <button
+                        type="button"
+                        key={index}
+                        className={`kviz-odgovor ${klasa}`}
+                        onClick={() => odaberiOdgovor(index)}
+                      >
+                        <span className="kviz-slovo">
+                          {String.fromCharCode(65 + index)}
+                        </span>
+                        {opcija}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {odgovor !== null && (
+                  <div className="kviz-povratna">
+                    <strong>
+                      {odgovor === pitanje.tocno
+                        ? "Točan odgovor!"
+                        : "Ovaj put nije točno."}
+                    </strong>
+                    <p>{pitanje.objasnjenje}</p>
+                  </div>
+                )}
+
+                <div className="kviz-navigacija">
+                  <button
+                    type="button"
+                    className="kviz-gumb kviz-gumb-natrag"
+                    onClick={prethodnoPitanje}
+                    disabled={trenutnoPitanje === 0}
+                  >
+                    ← Prethodno
+                  </button>
+
+                  <button
+                    type="button"
+                    className="kviz-gumb"
+                    onClick={sljedecePitanje}
+                    disabled={odgovor === null}
+                  >
+                    {trenutnoPitanje === pitanja.length - 1
+                      ? "Rezultat →"
+                      : "Sljedeće →"}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="kviz-rezultat" key="rezultat">
+                <p className="nadnaslov">TVOJ REZULTAT</p>
+
+                <div className="kviz-rezultat-broj">
+                  {bodovi}
+                  <span> / {pitanja.length}</span>
+                </div>
+
+                <h2>{porukaRezultata()}</h2>
+
+                <p>
+                  Točno si odgovorio/la na {bodovi} od {pitanja.length} pitanja.
+                  Uspješnost: {postotak}%.
+                </p>
 
                 <button
                   type="button"
                   className="kviz-gumb"
-                  onClick={sljedecePitanje}
-                  disabled={odgovor === null}
+                  onClick={ponoviKviz}
                 >
-                  {trenutnoPitanje === pitanja.length - 1
-                    ? "Rezultat →"
-                    : "Sljedeće →"}
+                  Igraj ponovno
                 </button>
               </div>
-            </div>
-          ) : (
-            <div className="kviz-rezultat" key="rezultat">
-              <p className="nadnaslov">TVOJ REZULTAT</p>
-
-              <div className="kviz-rezultat-broj">
-                {bodovi}
-                <span> / {pitanja.length}</span>
-              </div>
-
-              <h2>{porukaRezultata()}</h2>
-
-              <p>
-                Točno si odgovorio/la na {bodovi} od {pitanja.length} pitanja.
-                Uspješnost: {postotak}%.
-              </p>
-
-              <button
-                type="button"
-                className="kviz-gumb"
-                onClick={ponoviKviz}
-              >
-                Igraj ponovno
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-    </div>
+            )}
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
 

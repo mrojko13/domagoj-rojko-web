@@ -1,6 +1,7 @@
 
 import { useLayoutEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import "../styles/contact.css";
 
 const WEB3FORMS_KEY = "a4546f97-3a71-4423-a39b-51e715677fed";

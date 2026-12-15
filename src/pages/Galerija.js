@@ -1,5 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react";
+import { Helmet } from "react-helmet-async";
 import "../styles/galerija.css";
 
 const API_URL = "https://front6.edukacija.online/backend/wp-json/wp/v2";

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import Timeline from "../components/Timeline";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import "../styles/about.css";
 
 const ABOUT_SLIKA =

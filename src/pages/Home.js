@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import "../styles/home.css";
 
 const API_URL = "https://front6.edukacija.online/backend/wp-json/wp/v2";
@@ -159,13 +159,12 @@ function Home() {
   return (
     <main className="home">
       <Helmet>
-        <title>Domagoj Rojko | Početna</title>
-        <meta
-          name="description"
-          content="Službena stranica Domagoja Rojka, televizijskog i radijskog voditelja i producenta. Upoznajte njegove emisije, glazbene projekte i zanimljive susrete."
-        />
-      </Helmet>
-
+  <title>Domagoj Rojko | Službena stranica</title>
+  <meta
+    name="description"
+    content="Službena stranica Domagoja Rojka, televizijskog i radijskog voditelja. Upoznajte njegove emisije, glazbene projekte, gostovanja i zanimljive priče iz svijeta glazbe."
+  />
+</Helmet>
       {/* HERO */}
       <header className="hero-naslovna">
         <div className="hero-slika">
