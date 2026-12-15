@@ -130,10 +130,14 @@ function Galerija() {
   ]);
 
   useEffect(() => {
-    document.body.style.overflow = lightboxOtvoren ? "hidden" : "";
+    const prethodniOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = lightboxOtvoren
+      ? "hidden"
+      : prethodniOverflow;
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prethodniOverflow;
     };
   }, [lightboxOtvoren]);
 
@@ -147,7 +151,12 @@ function Galerija() {
 
           <h1>Galerija</h1>
 
-          <p>
+          <span
+            className="galerija-uvod-crta"
+            aria-hidden="true"
+          ></span>
+
+          <p className="galerija-uvodni-tekst">
             Glazba i predivni zvuci obilježili su brojne naše emisije.
             Zavirite u trenutke iz studija i upoznajte izvođače koji
             su svojim nastupima obogatili naš program i emisije.
@@ -157,17 +166,6 @@ function Galerija() {
 
       <section className="galerija-sadrzaj">
         <div className="container">
-          <div className="galerija-naslov">
-            <span>IZ MOJE ARHIVE</span>
-
-            <h2>Glazbena gostovanja</h2>
-
-            <p>
-              Fotografije s glazbenih gostovanja i susreta
-              s izvođačima uživo.
-            </p>
-          </div>
-
           <div className="galerija-filteri">
             <label htmlFor="galerija-kategorija">
               Kategorija fotografija
@@ -282,6 +280,7 @@ function Galerija() {
             onClick={(event) => event.stopPropagation()}
           >
             <img
+              key={aktivnaSlika.id}
               src={aktivnaSlika.source_url}
               alt={
                 aktivnaSlika.alt_text ||
