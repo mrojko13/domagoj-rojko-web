@@ -102,15 +102,15 @@ function Contact() {
               </h1>
 
               <p className="kontakt-uvod-opis">
-                Imate pjesmu koju biste voljeli čuti u nekoj od mojih
-                emisija? Želite predložiti izvođača, podijeliti svoje
+                Imate pjesmu koju biste voljeli čuti uživo? 
+                Želite predložiti izvođača, podijeliti svoje
                 mišljenje ili jednostavno razgovarati o glazbi?
               </p>
 
               <p className="kontakt-uvod-opis kontakt-suradnja-opis">
                 Ako ste član benda, glazbenik ili izvođač, volio bih
-                upoznati vaš rad i čuti vašu priču. Možda upravo vaša
-                priča pronađe svoje mjesto u nekoj od mojih emisija.
+                upoznati vaš rad. Možda upravo vaša
+                priča pronađe mjesto u mojim emisijama.
               </p>
             </div>
 
