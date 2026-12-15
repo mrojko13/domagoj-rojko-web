@@ -128,6 +128,13 @@ function Shows() {
 
   return (
     <>
+    <Helmet>
+  <title>Domagoj Rojko | Emisije</title>
+  <meta
+    name="description"
+    content="Upoznajte televizijske i radijske emisije Domagoja Rojka. Otkrijte glazbene razgovore, gostovanja, izvođače i priče koje povezuju ljubitelje domaće glazbe."
+  />
+</Helmet>
       <header className="emisije-uvod">
         <div className="container">
           <p className="nadnaslov">

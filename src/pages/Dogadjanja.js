@@ -31,6 +31,13 @@ function Dogadjanja() {
 
   return (
     <main className="dogadjanja-stranica">
+      <Helmet>
+  <title>Domagoj Rojko | Događanja i nastupi</title>
+  <meta
+    name="description"
+    content="Pratite nastupe, susrete, gostovanja i glazbena događanja Domagoja Rojka. Otkrijte nadolazeće aktivnosti i mjesta glazbenih susreta."
+  />
+</Helmet>
 
       {/* UVOD */}
 

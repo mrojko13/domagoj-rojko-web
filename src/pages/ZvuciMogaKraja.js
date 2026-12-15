@@ -6,6 +6,13 @@ import "../styles/zvuci-moga-kraja.css";
 function ZvuciMogaKraja() {
   return (
     <>
+    <Helmet>
+  <title>Domagoj Rojko | Zvuci moga kraja</title>
+  <meta
+    name="description"
+    content="Zvuci moga kraja na Radiju Banovina posvećeni su domaćoj glazbi, tamburici, narodnoj tradiciji i pjesmama koje čuvaju duh naših krajeva."
+  />
+</Helmet>
       {/* UVOD EMISIJE */}
       <header className="zvuci-moga-kraja-uvod">
         <div className="container">

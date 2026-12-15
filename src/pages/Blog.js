@@ -261,6 +261,13 @@ function Blog() {
   if (loading) {
     return (
       <>
+      <Helmet>
+  <title>Domagoj Rojko | Glazbeni blog</title>
+  <meta
+    name="description"
+    content="Čitajte glazbene priče, zanimljivosti, edukativne tekstove i sadržaje o tamburici, hrvatskoj glazbenoj tradiciji, izvođačima i glazbenoj kulturi."
+  />
+</Helmet>
         <BlogUvod />
 
         <section className="blog-objave">
@@ -279,6 +286,13 @@ function Blog() {
   if (error) {
     return (
       <>
+      <Helmet>
+  <title>Domagoj Rojko | Glazbeni blog</title>
+  <meta
+    name="description"
+    content="Čitajte glazbene priče, zanimljivosti, edukativne tekstove i sadržaje o tamburici, hrvatskoj glazbenoj tradiciji, izvođačima i glazbenoj kulturi."
+  />
+</Helmet>
         <BlogUvod />
 
         <section className="blog-objave">
@@ -315,6 +329,14 @@ function Blog() {
 
   return (
     <>
+
+    <Helmet>
+  <title>Domagoj Rojko | Glazbeni blog</title>
+  <meta
+    name="description"
+    content="Čitajte glazbene priče, zanimljivosti, edukativne tekstove i sadržaje o tamburici, hrvatskoj glazbenoj tradiciji, izvođačima i glazbenoj kulturi."
+  />
+</Helmet>
       <BlogUvod />
 
       <section className="blog-objave">

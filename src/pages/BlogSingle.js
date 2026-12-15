@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import "../styles/blog-single.css";
 
 const API_URL =
@@ -92,6 +93,22 @@ function BlogSingle() {
 
   return (
     <article className="blog-single">
+      <Helmet>
+  <title>
+    {post.title.rendered.replace(/<[^>]*>/g, "")} | Domagoj Rojko
+  </title>
+  <meta
+    name="description"
+    content={
+      post.excerpt?.rendered
+        ?.replace(/<[^>]*>/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 155) ||
+      "Pročitajte glazbenu priču na blogu Domagoja Rojka."
+    }
+  />
+</Helmet>
       <div className="container">
         <Link to="/blog" className="blog-povratak">
           ← POVRATAK NA BLOG

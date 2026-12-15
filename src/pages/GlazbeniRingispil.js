@@ -6,6 +6,13 @@ import "../styles/glazbeni-ringispil.css";
 function GlazbeniRingispil() {
   return (
     <>
+    <Helmet>
+  <title>Domagoj Rojko | Glazbeni ringišpil</title>
+  <meta
+    name="description"
+    content="Glazbeni ringišpil s Domagojem Rojkom spaja razgovore s gostima, glazbene videospotove, vijesti sa scene i zabavnu, narodnu i tamburašku glazbu."
+  />
+</Helmet>
       <header className="ringispil-uvod">
         <div className="container">
           <p className="nadnaslov">DMC TELEVIZIJA</p>

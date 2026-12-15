@@ -75,6 +75,13 @@ function UhvatiRitam() {
 
   return (
     <>
+    <Helmet>
+  <title>Domagoj Rojko | Uhvati ritam uz Domagoja Rojka</title>
+  <meta
+    name="description"
+    content="Uhvati ritam uz Domagoja Rojka donosi nastupe bendova, glazbene goste i domaću narodnu, tradicionalnu i zabavnu glazbu iz Hrvatske i susjednih krajeva."
+  />
+</Helmet>
       {/* UVOD EMISIJE */}
 
       <header className="uhvati-uvod">

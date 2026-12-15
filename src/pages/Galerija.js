@@ -146,6 +146,13 @@ function Galerija() {
 
   return (
     <>
+    <Helmet>
+  <title>Domagoj Rojko | Galerija</title>
+  <meta
+    name="description"
+    content="Pogledajte fotografije Domagoja Rojka s televizijskih i radijskih gostovanja, snimanja emisija, glazbenih susreta i nastupa."
+  />
+</Helmet>
       <header className="galerija-uvod">
         <div className="container">
           <p className="nadnaslov">TRENUCI ZA PAMĆENJE</p>

@@ -6,6 +6,13 @@ import "../styles/glazbena-ordinacija.css";
 function GlazbenaOrdinacija() {
   return (
     <>
+    <Helmet>
+        <title>Domagoj Rojko | Glazbena ordinacija</title>
+        <meta
+          name="description"
+          content="Glazbena ordinacija s Domagojem Rojkom donosi glazbu, razgovore, zanimljive goste i teme iz svijeta domaće glazbene scene."
+        />
+      </Helmet>
       <header className="glazbena-ordinacija-uvod">
         <div className="container">
           <p className="nadnaslov">Z1 TELEVIZIJA</p>

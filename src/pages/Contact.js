@@ -88,7 +88,16 @@ function Contact() {
   };
 
   return (
-    <main className="kontakt-stranica">
+
+      <main className="kontakt-stranica">
+
+  <Helmet>
+    <title>Domagoj Rojko | Kontakt</title>
+    <meta
+      name="description"
+      content="Kontaktirajte Domagoja Rojka za poslovne upite, glazbene suradnje, gostovanja, prijedloge i pitanja. Javite se i započnimo razgovor."
+    />
+  </Helmet>
 
       {/* UVOD */}
       <section className="kontakt-glavna">

@@ -182,8 +182,17 @@ function GlazbenaKarta() {
   const imaFotografijuUSadrzaju = /<img\b/i.test(sadrzajObjave);
 
   return (
-    <>
-      {/* UVOD */}
+  <>
+    <Helmet>
+      <title>Domagoj Rojko | Glazbena karta Hrvatske</title>
+      <meta
+        name="description"
+        content="Istražite glazbenu kartu Hrvatske i upoznajte bogatstvo glazbene tradicije, tamburaške baštine, izvođača i posebnosti različitih hrvatskih krajeva."
+      />
+    </Helmet>
+
+    {/* UVOD */}
+   
       <header className="glazbena-hrvatska-uvod">
         <div className="container">
         
