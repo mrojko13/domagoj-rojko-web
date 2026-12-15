@@ -190,9 +190,7 @@ function Home() {
               aria-hidden="true"
             ></span>
 
-            <p className="pocetna-uvod-poruka">
-              Televizija. Radio. Glazba.
-            </p>
+        
 
             <p className="pocetna-uvod-opis">
               Od glazbenih nastupa i razgovora s izvođačima do zanimljivih
