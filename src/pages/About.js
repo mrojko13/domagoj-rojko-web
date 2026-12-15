@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Timeline from "../components/Timeline";
 
@@ -8,14 +9,63 @@ const ABOUT_SLIKA =
   "https://front6.edukacija.online/backend/wp-content/uploads/2026/12/domagoj-naslovna2.png";
 
 function About() {
+  const [pricaVidljiva, setPricaVidljiva] = useState(false);
+  const [zavrsetakVidljiv, setZavrsetakVidljiv] = useState(false);
+
+  useEffect(() => {
+    const promatraci = [];
+
+    const pratiSekciju = (selektor, postaviVidljivost, prag = 0.15) => {
+      const sekcija = document.querySelector(selektor);
+
+      if (!sekcija) return;
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            postaviVidljivost(true);
+            observer.disconnect();
+          }
+        },
+        { threshold: prag }
+      );
+
+      observer.observe(sekcija);
+      promatraci.push(observer);
+    };
+
+    pratiSekciju(".moja-prica-glavna", setPricaVidljiva, 0.12);
+    pratiSekciju(".moja-prica-zavrsetak", setZavrsetakVidljiv, 0.15);
+
+    const timeline = document.querySelector(".vremenska-crta");
+
+    if (timeline) {
+      const timelineObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            timeline.classList.add("timeline-animacija");
+            timelineObserver.disconnect();
+          }
+        },
+        { threshold: 0.1 }
+      );
+
+      timelineObserver.observe(timeline);
+      promatraci.push(timelineObserver);
+    }
+
+    return () => {
+      promatraci.forEach((observer) => observer.disconnect());
+    };
+  }, []);
+
   return (
     <>
       {/* UVOD */}
 
-      <header className="o-meni-naslov">
+      <header className="o-meni-naslov o-meni-animacija">
         <div className="o-meni-hero">
           <div className="o-meni-tekst">
-
             <h1>
               Domagoj <span>Rojko</span>
             </h1>
@@ -28,8 +78,6 @@ function About() {
               tambura, narodna pjesma i tradicija, vrijednosti koje
               nas povezuju i podsjećaju na to tko smo i odakle dolazimo.
             </p>
-
-          
           </div>
 
           <div className="o-meni-fotografija">
@@ -44,7 +92,11 @@ function About() {
 
       {/* MOJA PRIČA */}
 
-      <section className="moja-prica">
+      <section
+        className={`moja-prica moja-prica-glavna ${
+          pricaVidljiva ? "moja-prica-animacija" : ""
+        }`}
+      >
         <div className="container">
           <div className="moja-prica-sadrzaj">
             <div className="moja-prica-naslov">
@@ -54,7 +106,6 @@ function About() {
             </div>
 
             <div className="moja-prica-tekst">
-
               <div className="moja-prica-blok">
                 <h3>Od prvih koraka do ljubavi prema radiju</h3>
 
@@ -130,7 +181,6 @@ function About() {
                   našeg identiteta i uspomena koje vrijedi sačuvati.
                 </p>
               </div>
-
             </div>
           </div>
         </div>
@@ -142,10 +192,13 @@ function About() {
 
       {/* ZAVRŠNI DIO */}
 
-      <section className="moja-prica moja-prica-zavrsetak">
+      <section
+        className={`moja-prica moja-prica-zavrsetak ${
+          zavrsetakVidljiv ? "zavrsetak-animacija" : ""
+        }`}
+      >
         <div className="container">
           <div className="moja-prica-sadrzaj">
-
             <div className="moja-prica-naslov">
               <p className="nadnaslov">GLAZBA KOJA POVEZUJE</p>
               <h2>Priča se nastavlja</h2>
@@ -177,9 +230,7 @@ function About() {
                 mikrofonom. Mjeri se osjećajem koji ostaje
                 kada pjesma završi.
               </p>
-
             </div>
-
           </div>
         </div>
       </section>
