@@ -728,3 +728,264 @@
         font-size: 23px;
     }
 }
+
+/* =========================================
+   ANIMACIJE – GLAZBENA KARTA HRVATSKE
+========================================= */
+
+/* UVOD */
+
+.glazbena-hrvatska-uvod h1 {
+    animation: kartaNaslovUlaz 0.8s ease both;
+}
+
+.glazbena-hrvatska-uvod .uvod-opis {
+    animation: kartaOpisUlaz 0.8s ease both;
+    animation-delay: 0.18s;
+}
+
+@keyframes kartaNaslovUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kartaOpisUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GLAVNI RASPORED */
+
+.karta-glavni-stupac {
+    animation: kartaSadrzajUlaz 0.9s ease both;
+    animation-delay: 0.15s;
+}
+
+.regije-stupac {
+    animation: kartaSadrzajUlaz 0.9s ease both;
+    animation-delay: 0.3s;
+}
+
+@keyframes kartaSadrzajUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NASLOV KARTE */
+
+.karta-naslov {
+    animation: kartaNaslovPojava 0.7s ease both;
+    animation-delay: 0.4s;
+}
+
+@keyframes kartaNaslovPojava {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* REGIJE NA SVG KARTI */
+
+.glazbena-svg .glazbena-regija {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: regijaUlaz 0.65s ease both;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(1) {
+    animation-delay: 0.25s;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(2) {
+    animation-delay: 0.32s;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(3) {
+    animation-delay: 0.39s;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(4) {
+    animation-delay: 0.46s;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(5) {
+    animation-delay: 0.53s;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(6) {
+    animation-delay: 0.60s;
+}
+
+.glazbena-svg .glazbena-regija:nth-of-type(7) {
+    animation-delay: 0.67s;
+}
+
+@keyframes regijaUlaz {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* NAZIVI REGIJA */
+
+.glazbena-svg .naziv-regije {
+    animation: naziviRegijaUlaz 0.8s ease both;
+    animation-delay: 0.7s;
+}
+
+@keyframes naziviRegijaUlaz {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* POPIS REGIJA */
+
+.popis-regija .regija-izbornik {
+    animation: izbornikRegijaUlaz 0.55s ease both;
+}
+
+.popis-regija .regija-izbornik:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.popis-regija .regija-izbornik:nth-child(2) {
+    animation-delay: 0.32s;
+}
+
+.popis-regija .regija-izbornik:nth-child(3) {
+    animation-delay: 0.39s;
+}
+
+.popis-regija .regija-izbornik:nth-child(4) {
+    animation-delay: 0.46s;
+}
+
+.popis-regija .regija-izbornik:nth-child(5) {
+    animation-delay: 0.53s;
+}
+
+.popis-regija .regija-izbornik:nth-child(6) {
+    animation-delay: 0.60s;
+}
+
+.popis-regija .regija-izbornik:nth-child(7) {
+    animation-delay: 0.67s;
+}
+
+@keyframes izbornikRegijaUlaz {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* POZIV NA ODABIR */
+
+.regionalni-pocetak {
+    animation: regionalniPocetakUlaz 0.75s ease both;
+}
+
+@keyframes regionalniPocetakUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SKOČNI PROZOR – SADRŽAJ */
+
+.regionalni-clanak-zaglavlje,
+.regionalni-sadrzaj,
+.regionalna-fotografija-kraj {
+    animation: regionalniSadrzajUlaz 0.65s ease both;
+}
+
+.regionalni-clanak-zaglavlje {
+    animation-delay: 0.08s;
+}
+
+.regionalni-sadrzaj {
+    animation-delay: 0.16s;
+}
+
+.regionalna-fotografija-kraj {
+    animation-delay: 0.25s;
+}
+
+@keyframes regionalniSadrzajUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PRISTUPAČNOST */
+
+@media (prefers-reduced-motion: reduce) {
+    .glazbena-hrvatska-uvod h1,
+    .glazbena-hrvatska-uvod .uvod-opis,
+    .karta-glavni-stupac,
+    .regije-stupac,
+    .karta-naslov,
+    .glazbena-svg .glazbena-regija,
+    .glazbena-svg .naziv-regije,
+    .popis-regija .regija-izbornik,
+    .regionalni-pocetak,
+    .regionalni-clanak-zaglavlje,
+    .regionalni-sadrzaj,
+    .regionalna-fotografija-kraj {
+        animation: none !important;
+        transition: none !important;
+    }
+}
