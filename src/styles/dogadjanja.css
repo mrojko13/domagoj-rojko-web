@@ -4,10 +4,41 @@
 ========================================= */
 
 .dogadjanja-stranica {
+    --tamna: #20232B;
+    --tamna-svjetlija: #29313D;
+    --bijela: #F4F0E8;
+    --tekst: #DCE8F2;
+    --plava: #36B8DC;
+    --prigusena: #AAB6C4;
+
     width: 100%;
     overflow: hidden;
-    background: #20232B;
-    color: #DCE8F2;
+    background: var(--tamna);
+    color: var(--tekst);
+    font-family: "Montserrat", sans-serif;
+}
+
+.dogadjanja-stranica *,
+.dogadjanja-stranica *::before,
+.dogadjanja-stranica *::after {
+    box-sizing: border-box;
+}
+
+.dogadjanja-stranica h1,
+.dogadjanja-stranica h2,
+.dogadjanja-stranica h3,
+.dogadjanja-stranica p {
+    margin-top: 0;
+}
+
+.dogadjanja-stranica h1,
+.dogadjanja-stranica h2,
+.dogadjanja-stranica h3 {
+    color: var(--bijela);
+}
+
+.dogadjanja-stranica p {
+    color: var(--tekst);
 }
 
 .dogadjanja-stranica .container {
@@ -21,31 +52,32 @@
 
 .dogadjanja-nadnaslov {
     display: block;
-    margin-bottom: 18px;
-    color: #36B8DC;
-    font-family: "Montserrat", sans-serif;
+    margin: 0 0 18px;
+    color: var(--plava);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.5;
-    letter-spacing: 2.5px;
+    letter-spacing: 3px;
     text-align: center;
+    text-transform: uppercase;
 }
 
 
 /* =========================================
-   UVOD
+   UVODNA HERO SEKCIJA
 ========================================= */
 
 .dogadjanja-hero {
     position: relative;
-    padding: 110px 20px 105px;
+    padding: 90px 20px 82px;
+    overflow: hidden;
     background:
         radial-gradient(
             ellipse at center,
             rgba(54, 184, 220, 0.11) 0%,
             transparent 68%
         ),
-        #20232B;
+        var(--tamna);
     text-align: center;
 }
 
@@ -67,31 +99,31 @@
 }
 
 .dogadjanja-hero-tekst {
-    max-width: 850px;
+    max-width: 900px;
     margin: 0 auto;
     text-align: center;
 }
 
 .dogadjanja-hero h1 {
-    margin: 0 0 24px;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
-    font-size: clamp(46px, 6vw, 70px);
-    font-weight: 700;
+    margin: 0 0 22px;
+    color: var(--bijela);
+    font-size: clamp(42px, 5vw, 54px);
+    font-weight: 800;
     line-height: 1.15;
-    letter-spacing: -2px;
+    letter-spacing: -1.5px;
 }
 
 .dogadjanja-hero h1 span {
-    color: #36B8DC;
+    color: var(--plava);
 }
 
 .dogadjanja-hero-opis {
-    max-width: 680px;
+    max-width: 780px;
     margin: 0 auto;
-    color: #B9C6D3;
-    font-size: 19px;
-    line-height: 1.8;
+    color: var(--tekst);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.85;
 }
 
 
@@ -113,17 +145,16 @@
 .dogadjanja-naslov-red h2,
 .dogadjanja-rezervacije-tekst h2 {
     margin: 0;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
-    font-size: clamp(34px, 4vw, 44px);
-    font-weight: 600;
-    line-height: 1.25;
+    color: var(--bijela);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
     letter-spacing: -1px;
 }
 
 .dogadjanja-naslov-red h2 span,
 .dogadjanja-rezervacije-tekst h2 span {
-    color: #36B8DC;
+    color: var(--plava);
 }
 
 
@@ -133,7 +164,7 @@
 
 .dogadjanja-nadolazeca {
     padding: 85px 20px 95px;
-    background: #29313D;
+    background: var(--tamna-svjetlija);
 }
 
 .dogadjanja-prazno {
@@ -144,7 +175,7 @@
     gap: 22px;
     min-height: 290px;
     padding: 50px 35px;
-    background: #20232B;
+    background: var(--tamna);
     border: 1px solid rgba(54, 184, 220, 0.22);
     text-align: center;
 }
@@ -157,11 +188,11 @@
 }
 
 .dogadjanja-prazno-oznaka {
-    color: #36B8DC;
-    font-family: "Montserrat", sans-serif;
+    color: var(--plava);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 .dogadjanja-prazno-ikona {
@@ -171,7 +202,7 @@
     width: 65px;
     height: 65px;
     border: 1px solid rgba(54, 184, 220, 0.4);
-    color: #36B8DC;
+    color: var(--plava);
     font-size: 35px;
 }
 
@@ -182,16 +213,16 @@
 
 .dogadjanja-prazno-tekst h3 {
     margin: 0 0 14px;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
+    color: var(--bijela);
     font-size: 25px;
-    font-weight: 600;
+    font-weight: 800;
+    line-height: 1.3;
 }
 
 .dogadjanja-prazno-tekst p {
     margin: 0;
-    color: #B9C6D3;
-    font-size: 17px;
+    color: var(--tekst);
+    font-size: 16px;
     line-height: 1.8;
 }
 
@@ -202,7 +233,7 @@
 
 .dogadjanja-rezervacije {
     padding: 90px 20px;
-    background: #20232B;
+    background: var(--tamna);
 }
 
 .dogadjanja-rezervacije-okvir {
@@ -211,7 +242,7 @@
     justify-content: center;
     min-height: 390px;
     padding: 70px 50px;
-    background: #29313D;
+    background: var(--tamna-svjetlija);
     border: 1px solid rgba(54, 184, 220, 0.22);
 }
 
@@ -231,10 +262,10 @@
 }
 
 .dogadjanja-rezervacije-tekst > p {
-    max-width: 700px;
+    max-width: 780px;
     margin: 0 auto 35px;
-    color: #C0CBD6;
-    font-size: 18px;
+    color: var(--tekst);
+    font-size: 16px;
     line-height: 1.85;
 }
 
@@ -253,29 +284,28 @@
     gap: 10px;
     min-width: 190px;
     padding: 15px 18px;
-    background: #20232B;
+    background: var(--tamna);
     border: 1px solid rgba(54, 184, 220, 0.2);
 }
 
 .dogadjanja-rezervacije-pogodnosti span {
-    color: #36B8DC;
+    color: var(--plava);
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .dogadjanja-rezervacije-pogodnosti p {
     margin: 0;
-    color: #DCE8F2;
+    color: var(--tekst);
     font-size: 14px;
     font-weight: 500;
 }
 
 .dogadjanja-rezervacije-napomena {
     display: block;
-    color: #36B8DC;
-    font-family: "Montserrat", sans-serif;
+    color: var(--plava);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.7;
     letter-spacing: 1.5px;
     text-align: center;
@@ -288,14 +318,14 @@
 
 .dogadjanja-kalendar {
     padding: 85px 20px 105px;
-    background: #29313D;
+    background: var(--tamna-svjetlija);
 }
 
 .dogadjanja-kalendar-okvir {
     display: grid;
     grid-template-columns: 0.75fr 1.25fr;
     min-height: 390px;
-    background: #20232B;
+    background: var(--tamna);
     border: 1px solid rgba(54, 184, 220, 0.22);
 }
 
@@ -312,17 +342,17 @@
 
 .dogadjanja-kalendar-lijevo h3 {
     margin: 0;
-    color: #F4F0E8;
-    font-family: "Montserrat", sans-serif;
+    color: var(--bijela);
     font-size: 39px;
-    font-weight: 600;
+    font-weight: 800;
+    line-height: 1.2;
 }
 
 .dogadjanja-kalendar-lijevo > p {
     margin: 8px 0 30px;
-    color: #36B8DC;
+    color: var(--plava);
     font-size: 21px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .dogadjanja-kalendar-kontrole {
@@ -341,15 +371,25 @@
     padding: 0 13px;
     background: transparent;
     border: 1px solid rgba(54, 184, 220, 0.45);
-    color: #DCE8F2;
+    color: var(--tekst);
     font-size: 16px;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .dogadjanja-kalendar-kontrole button:hover {
-    background: #36B8DC;
-    color: #20232B;
+    background: var(--plava);
+    color: var(--tamna);
+    transform: translateY(-2px);
+}
+
+.dogadjanja-kalendar-kontrole button:focus-visible {
+    outline: 2px solid var(--bijela);
+    outline-offset: 3px;
 }
 
 .dogadjanja-kalendar-desno {
@@ -367,10 +407,9 @@
 
 .dogadjanja-kalendar-dan {
     padding: 10px 0;
-    color: #36B8DC;
-    font-family: "Montserrat", sans-serif;
+    color: var(--plava);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     text-align: center;
     letter-spacing: 1px;
 }
@@ -381,8 +420,8 @@
     justify-content: center;
     aspect-ratio: 1 / 1;
     min-height: 38px;
-    background: #29313D;
-    color: #DCE8F2;
+    background: var(--tamna-svjetlija);
+    color: var(--tekst);
     font-size: 15px;
     transition: background 0.2s ease;
 }
@@ -392,9 +431,9 @@
 }
 
 .dogadjanja-kalendar-datum.danas {
-    background: #36B8DC;
-    color: #20232B;
-    font-weight: 700;
+    background: var(--plava);
+    color: var(--tamna);
+    font-weight: 800;
 }
 
 .dogadjanja-kalendar-legenda {
@@ -410,14 +449,217 @@
     flex-shrink: 0;
     width: 10px;
     height: 10px;
-    background: #36B8DC;
+    background: var(--plava);
 }
 
 .dogadjanja-kalendar-legenda p {
     margin: 0;
-    color: #AEBBC8;
+    color: var(--prigusena);
     font-size: 13px;
     line-height: 1.6;
+}
+
+
+/* =========================================
+   ANIMACIJE – HERO
+========================================= */
+
+.dogadjanja-hero .dogadjanja-nadnaslov {
+    animation: dogadjanjaUlaz 0.7s ease both;
+}
+
+.dogadjanja-hero h1 {
+    animation: dogadjanjaNaslovUlaz 1s ease both;
+    animation-delay: 0.15s;
+}
+
+.dogadjanja-hero-opis {
+    animation: dogadjanjaUlaz 0.8s ease both;
+    animation-delay: 0.35s;
+}
+
+@keyframes dogadjanjaUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dogadjanjaNaslovUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================
+   ANIMACIJE – SEKCIJE
+========================================= */
+
+.dogadjanja-naslov-red {
+    animation: dogadjanjaSekcijaUlaz 0.8s ease both;
+}
+
+.dogadjanja-prazno {
+    animation: dogadjanjaOkvirUlaz 0.9s ease both;
+    animation-delay: 0.15s;
+}
+
+.dogadjanja-prazno-oznaka {
+    animation: dogadjanjaUlaz 0.7s ease both;
+    animation-delay: 0.3s;
+}
+
+.dogadjanja-prazno-ikona {
+    animation: dogadjanjaIkonaUlaz 0.8s ease both;
+    animation-delay: 0.4s;
+}
+
+.dogadjanja-prazno-tekst {
+    animation: dogadjanjaUlaz 0.8s ease both;
+    animation-delay: 0.5s;
+}
+
+@keyframes dogadjanjaSekcijaUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dogadjanjaOkvirUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dogadjanjaIkonaUlaz {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   ANIMACIJE – REZERVACIJE
+========================================= */
+
+.dogadjanja-rezervacije-okvir {
+    animation: dogadjanjaOkvirUlaz 0.9s ease both;
+}
+
+.dogadjanja-rezervacije-tekst > .dogadjanja-nadnaslov {
+    animation: dogadjanjaUlaz 0.7s ease both;
+    animation-delay: 0.1s;
+}
+
+.dogadjanja-rezervacije-tekst h2 {
+    animation: dogadjanjaNaslovUlaz 0.8s ease both;
+    animation-delay: 0.2s;
+}
+
+.dogadjanja-rezervacije-tekst > p {
+    animation: dogadjanjaUlaz 0.8s ease both;
+    animation-delay: 0.3s;
+}
+
+.dogadjanja-rezervacije-pogodnosti > div {
+    animation: dogadjanjaPogodnostUlaz 0.65s ease both;
+}
+
+.dogadjanja-rezervacije-pogodnosti > div:nth-child(1) {
+    animation-delay: 0.35s;
+}
+
+.dogadjanja-rezervacije-pogodnosti > div:nth-child(2) {
+    animation-delay: 0.45s;
+}
+
+.dogadjanja-rezervacije-pogodnosti > div:nth-child(3) {
+    animation-delay: 0.55s;
+}
+
+.dogadjanja-rezervacije-napomena {
+    animation: dogadjanjaUlaz 0.7s ease both;
+    animation-delay: 0.65s;
+}
+
+@keyframes dogadjanjaPogodnostUlaz {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   ANIMACIJE – KALENDAR
+========================================= */
+
+.dogadjanja-kalendar-okvir {
+    animation: dogadjanjaOkvirUlaz 0.9s ease both;
+}
+
+.dogadjanja-kalendar-lijevo {
+    animation: dogadjanjaUlaz 0.8s ease both;
+    animation-delay: 0.15s;
+}
+
+.dogadjanja-kalendar-desno {
+    animation: dogadjanjaUlaz 0.8s ease both;
+    animation-delay: 0.3s;
+}
+
+.dogadjanja-kalendar-mreza {
+    animation: dogadjanjaDatumiUlaz 0.8s ease both;
+    animation-delay: 0.4s;
+}
+
+@keyframes dogadjanjaDatumiUlaz {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 
@@ -425,8 +667,14 @@
    TABLETI
 ========================================= */
 
-@media (max-width: 991px) {
+@media (max-width: 1100px) {
+    .dogadjanja-hero {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+}
 
+@media (max-width: 991px) {
     .dogadjanja-rezervacije-okvir {
         min-height: 360px;
         padding: 55px 35px;
@@ -451,39 +699,34 @@
    MOBITELI
 ========================================= */
 
-@media (max-width: 576px) {
-
+@media (max-width: 700px) {
     .dogadjanja-hero {
-        padding: 80px 20px 75px;
+        padding: 65px 6% 60px;
     }
 
     .dogadjanja-hero h1 {
-        font-size: 43px;
+        font-size: 40px;
         letter-spacing: -1px;
     }
 
     .dogadjanja-hero-opis {
-        font-size: 16px;
-    }
-
-    .dogadjanja-nadnaslov {
-        font-size: 10px;
-        letter-spacing: 2px;
+        font-size: 14px;
+        line-height: 1.75;
     }
 
     .dogadjanja-nadolazeca,
     .dogadjanja-rezervacije,
     .dogadjanja-kalendar {
-        padding: 60px 16px;
+        padding: 65px 6%;
     }
 
     .dogadjanja-naslov-red {
-        margin-bottom: 30px;
+        margin-bottom: 32px;
     }
 
     .dogadjanja-naslov-red h2,
     .dogadjanja-rezervacije-tekst h2 {
-        font-size: 32px;
+        font-size: 40px;
     }
 
     .dogadjanja-prazno {
@@ -492,20 +735,22 @@
     }
 
     .dogadjanja-prazno-tekst h3 {
-        font-size: 21px;
+        font-size: 23px;
     }
 
     .dogadjanja-prazno-tekst p {
-        font-size: 15px;
+        font-size: 14px;
+        line-height: 1.75;
     }
 
     .dogadjanja-rezervacije-okvir {
         min-height: auto;
-        padding: 45px 20px;
+        padding: 45px 25px;
     }
 
     .dogadjanja-rezervacije-tekst > p {
-        font-size: 16px;
+        font-size: 14px;
+        line-height: 1.75;
     }
 
     .dogadjanja-rezervacije-pogodnosti {
@@ -550,5 +795,87 @@
 
     .dogadjanja-kalendar-legenda p {
         font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   MANJI MOBITELI
+========================================= */
+
+@media (max-width: 400px) {
+    .dogadjanja-hero {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .dogadjanja-hero h1 {
+        font-size: 36px;
+    }
+
+    .dogadjanja-hero-opis {
+        font-size: 13px;
+    }
+
+    .dogadjanja-nadnaslov {
+        font-size: 10px;
+        letter-spacing: 2.3px;
+    }
+
+    .dogadjanja-naslov-red h2,
+    .dogadjanja-rezervacije-tekst h2 {
+        font-size: 36px;
+    }
+
+    .dogadjanja-prazno-tekst h3 {
+        font-size: 21px;
+    }
+
+    .dogadjanja-prazno-tekst p,
+    .dogadjanja-rezervacije-tekst > p {
+        font-size: 13px;
+    }
+
+    .dogadjanja-kalendar-lijevo h3 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================================
+   PRISTUPAČNOST – SMANJENO KRETANJE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dogadjanja-stranica *,
+    .dogadjanja-stranica *::before,
+    .dogadjanja-stranica *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .dogadjanja-hero .dogadjanja-nadnaslov,
+    .dogadjanja-hero h1,
+    .dogadjanja-hero-opis,
+    .dogadjanja-naslov-red,
+    .dogadjanja-prazno,
+    .dogadjanja-prazno-oznaka,
+    .dogadjanja-prazno-ikona,
+    .dogadjanja-prazno-tekst,
+    .dogadjanja-rezervacije-okvir,
+    .dogadjanja-rezervacije-tekst > .dogadjanja-nadnaslov,
+    .dogadjanja-rezervacije-tekst h2,
+    .dogadjanja-rezervacije-tekst > p,
+    .dogadjanja-rezervacije-pogodnosti > div,
+    .dogadjanja-rezervacije-napomena,
+    .dogadjanja-kalendar-okvir,
+    .dogadjanja-kalendar-lijevo,
+    .dogadjanja-kalendar-desno,
+    .dogadjanja-kalendar-mreza {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
     }
 }
