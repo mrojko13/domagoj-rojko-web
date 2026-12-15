@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import "../styles/uhvati-ritam.css";
@@ -73,22 +73,57 @@ const epizode = [
 function UhvatiRitam() {
   const [aktivniVideo, setAktivniVideo] = useState(null);
 
+  useEffect(() => {
+    const elementi = document.querySelectorAll(
+      ".istaknuta-epizoda, .arhiva-naslov, .epizoda-kartica"
+    );
+
+    if (!elementi.length) return;
+
+    // Ako preglednik ne podržava observer, sadržaj ostaje vidljiv.
+    if (!("IntersectionObserver" in window)) return;
+
+    elementi.forEach((element) => {
+      element.classList.add("animacija-priprema");
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle(
+            "animacija-vidljiva",
+            entry.isIntersecting
+          );
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -6% 0px"
+      }
+    );
+
+    elementi.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-    <Helmet>
-  <title>Domagoj Rojko | Uhvati ritam uz Domagoja Rojka</title>
-  <meta
-    name="description"
-    content="Uhvati ritam uz Domagoja Rojka donosi nastupe bendova, glazbene goste i domaću narodnu, tradicionalnu i zabavnu glazbu iz Hrvatske i susjednih krajeva."
-  />
-</Helmet>
+      <Helmet>
+        <title>Domagoj Rojko | Uhvati ritam uz Domagoja Rojka</title>
+        <meta
+          name="description"
+          content="Uhvati ritam uz Domagoja Rojka donosi nastupe bendova, glazbene goste i domaću narodnu, tradicionalnu i zabavnu glazbu iz Hrvatske i susjednih krajeva."
+        />
+      </Helmet>
+
       {/* UVOD EMISIJE */}
 
       <header className="uhvati-uvod">
         <div className="container">
           <p className="nadnaslov">Z1 TELEVIZIJA</p>
 
-          <h1>Uhvati ritam uz Domagoja Rojka</h1>
+          <h1>Uhvati Ritam uz Domagoja Rojka</h1>
 
           <p className="uhvati-opis">
             Glazbeno-zabavna emisija koja svake nedjelje
@@ -113,7 +148,7 @@ function UhvatiRitam() {
       >
         <div className="container">
           <div className="sekcija-nadnaslov">
-            <span className="nadnaslov">IZDVOJENO IZ ARHIVE</span>
+            <span className="nadnaslov">IZDVOJENO</span>
           </div>
 
           <div className="row align-items-center g-4">
@@ -163,6 +198,15 @@ function UhvatiRitam() {
                   Rojka” otvorili su sjajni dečki iz grupe
                   Novi Sjaj!
                 </p>
+
+                <button
+                  type="button"
+                  className="uhvati-cta"
+                  onClick={() => setAktivniVideo("pJIpoTuFTyA")}
+                >
+                  POGLEDAJTE
+                  <i className="bi bi-arrow-right"></i>
+                </button>
               </div>
             </div>
           </div>
@@ -238,7 +282,7 @@ function UhvatiRitam() {
                     className="epizoda-link"
                     onClick={() => setAktivniVideo(epizoda.video)}
                   >
-                    POGLEDAJ EMISIJU
+                    POGLEDAJTE
                     <i className="bi bi-arrow-right"></i>
                   </button>
                 </div>
@@ -249,7 +293,7 @@ function UhvatiRitam() {
           <div className="arhiva-povratak">
             <Link to="/emisije" className="emisija-link">
               <i className="bi bi-arrow-left"></i>
-              Sve emisije
+              SVE EMISIJE
             </Link>
           </div>
         </div>

@@ -4,10 +4,15 @@
 ========================================= */
 
 .uhvati-uvod {
+    position: relative;
     padding: 85px 0 65px;
     background-color: #20232B;
     color: #DCE8F2;
     text-align: center;
+}
+
+.uhvati-uvod .container {
+    animation: uhvati-uvod-ulaz 0.9s ease both;
 }
 
 .uhvati-uvod .nadnaslov {
@@ -87,8 +92,9 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: 1px solid rgba(54, 184, 220, 0.4);
+    border: 1px solid rgba(54, 184, 220, 0.45);
     background-color: #171A21;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
 .istaknuti-video iframe {
@@ -154,14 +160,16 @@
 ========================================= */
 
 .istaknuti-opis {
-    padding-left: 15px;
+    padding: 28px 25px 28px 30px;
+    border-left: 2px solid #36B8DC;
+    background-color: #29313D;
 }
 
 .istaknuti-opis .broj-epizode {
     margin-bottom: 14px;
     color: #36B8DC;
     font-family: "Montserrat", sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 900;
     letter-spacing: 2px;
 }
@@ -178,7 +186,7 @@
 
 .istaknuti-opis p {
     color: #DCE8F2;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.8;
 }
 
@@ -189,6 +197,66 @@
 .istaknuti-gosti strong {
     color: #36B8DC;
     font-weight: 700;
+}
+
+
+/* =========================================
+   CTA GUMBI – STIL NASLOVNICE
+========================================= */
+
+.uhvati-cta,
+.epizoda-link,
+.emisija-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 12px 19px;
+    border: 1px solid rgba(54, 184, 220, 0.65);
+    border-radius: 0;
+    background-color: transparent;
+    color: #36B8DC;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.uhvati-cta:hover,
+.epizoda-link:hover,
+.emisija-link:hover {
+    border-color: #36B8DC;
+    background-color: #36B8DC;
+    color: #20232B;
+    transform: translateY(-2px);
+}
+
+.uhvati-cta {
+    margin-top: 12px;
+}
+
+.uhvati-cta i,
+.epizoda-link i,
+.emisija-link i {
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+
+.uhvati-cta:hover i,
+.epizoda-link:hover i {
+    transform: translateX(4px);
+}
+
+.emisija-link:hover i {
+    transform: translateX(-4px);
 }
 
 
@@ -256,12 +324,16 @@
     overflow: hidden;
     border: 1px solid #414751;
     background-color: #29313D;
-    transition: border-color 0.3s ease, transform 0.3s ease;
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .epizoda-kartica:hover {
     border-color: #36B8DC;
     transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
 
@@ -348,6 +420,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
+    align-items: flex-start;
     padding: 25px;
 }
 
@@ -356,10 +429,13 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
+    width: 100%;
     margin-bottom: 17px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(220, 232, 242, 0.12);
     color: #36B8DC;
     font-family: "Montserrat", sans-serif;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.8px;
 }
@@ -383,32 +459,11 @@
 }
 
 .epizoda-link {
-    display: inline-flex;
-    align-items: center;
     align-self: flex-start;
-    gap: 10px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #36B8DC;
-    font-family: "Montserrat", sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
-    cursor: pointer;
-    transition: color 0.3s ease;
-}
-
-.epizoda-link:hover {
-    color: #F4F0E8;
-}
-
-.epizoda-link i {
-    transition: transform 0.3s ease;
-}
-
-.epizoda-link:hover i {
-    transform: translateX(4px);
+    margin-top: auto;
+    font-size: 10px;
+    min-height: 42px;
+    padding: 10px 15px;
 }
 
 
@@ -428,9 +483,58 @@
 
 .istaknuti-pokreni:focus-visible,
 .epizoda-pokreni:focus-visible,
-.epizoda-link:focus-visible {
+.uhvati-cta:focus-visible,
+.epizoda-link:focus-visible,
+.emisija-link:focus-visible {
     outline: 2px solid #F4F0E8;
-    outline-offset: -4px;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   ANIMACIJE STRANICE
+========================================= */
+
+@keyframes uhvati-uvod-ulaz {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animacija-priprema {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: opacity, transform;
+}
+
+.animacija-priprema.animacija-vidljiva {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.istaknuta-epizoda.animacija-priprema {
+    transform: translateY(34px);
+}
+
+.arhiva-naslov.animacija-priprema {
+    transform: translateY(24px);
+}
+
+.epizoda-kartica.animacija-priprema:nth-child(3n + 2) {
+    transition-delay: 0.10s;
+}
+
+.epizoda-kartica.animacija-priprema:nth-child(3n + 3) {
+    transition-delay: 0.20s;
 }
 
 
@@ -444,7 +548,7 @@
     }
 
     .istaknuti-opis {
-        padding-left: 0;
+        margin-top: 5px;
     }
 
     .arhiva-mreza {
@@ -499,7 +603,8 @@
     }
 
     .istaknuti-opis {
-        padding-top: 8px;
+        margin-top: 8px;
+        padding: 23px 20px;
     }
 
     .istaknuti-opis h2 {
@@ -508,6 +613,11 @@
 
     .istaknuti-opis p {
         font-size: 15px;
+    }
+
+    .uhvati-cta {
+        width: 100%;
+        justify-content: center;
     }
 
     .sve-epizode {
@@ -554,7 +664,53 @@
         height: 62px;
     }
 
+    .epizoda-link {
+        width: 100%;
+        justify-content: center;
+    }
+
     .arhiva-povratak {
         margin-top: 40px;
+    }
+
+    .emisija-link {
+        width: 100%;
+    }
+
+    .animacija-priprema {
+        transform: translateY(20px);
+        transition-duration: 0.6s;
+    }
+
+    .epizoda-kartica.animacija-priprema:nth-child(n) {
+        transition-delay: 0s;
+    }
+}
+
+
+/* =========================================
+   SMANJENE ANIMACIJE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .uhvati-uvod .container {
+        animation: none;
+    }
+
+    .animacija-priprema,
+    .animacija-priprema.animacija-vidljiva {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+
+    .epizoda-kartica,
+    .epizoda-kartica:hover,
+    .uhvati-cta,
+    .epizoda-link,
+    .emisija-link {
+        transition: none;
+        transform: none;
     }
 }

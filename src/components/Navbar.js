@@ -76,7 +76,7 @@ function Navbar() {
                     to="/emisije/uhvati-ritam-uz-domagoja-rojka"
                     onClick={closeMenu}
                   >
-                    Uhvati ritam uz Domagoja Rojka
+                    Uhvati Ritam uz Domagoja Rojka
                   </NavLink>
                 </li>
 
@@ -85,7 +85,7 @@ function Navbar() {
                     to="/emisije/glazbena-ordinacija"
                     onClick={closeMenu}
                   >
-                    Glazbena ordinacija
+                    Glazbena Ordinacija
                   </NavLink>
                 </li>
 
@@ -94,7 +94,7 @@ function Navbar() {
                     to="/emisije/glazbeni-ringispil"
                     onClick={closeMenu}
                   >
-                    Glazbeni ringišpil
+                    Glazbeni Ringišpil
                   </NavLink>
                 </li>
 
@@ -103,7 +103,7 @@ function Navbar() {
                     to="/emisije/zvuci-moga-kraja"
                     onClick={closeMenu}
                   >
-                    Zvuci moga kraja
+                    Zvuci Moga Kraja
                   </NavLink>
                 </li>
               </ul>
